@@ -29,7 +29,11 @@ function Lista() {
     <>
       <Cabecera
         titulo="Organizaciones"
-        descripcion="Los clientes con los que hay o hubo proyectos. Se crean solas al convertir una solicitud ganada en proyecto."
+        descripcion={
+          <>
+            Los clientes con los que hay o hubo proyectos. Se crean solas al convertir una solicitud ganada en proyecto. <a href="/admin/manual/proyectos/organizaciones">Cómo funciona</a>
+          </>
+        }
         acciones={
           puede('proyectos.editar') && (
             <Boton variante="primario" aria-expanded={nueva} onClick={() => setNueva(!nueva)}>

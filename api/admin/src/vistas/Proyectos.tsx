@@ -58,7 +58,11 @@ export default function Proyectos() {
     <>
       <Cabecera
         titulo="Proyectos"
-        descripcion="El trabajo con cada cliente después de ganar la solicitud: etapas, tareas, entregables y bitácora."
+        descripcion={
+          <>
+            El trabajo con cada cliente después de ganar la solicitud: etapas, tareas, entregables y bitácora. <a href="/admin/manual/proyectos">Cómo funciona</a>
+          </>
+        }
         acciones={
           <>
             <a class="btn btn-fantasma" href="/admin/api/proyectos.csv" download>

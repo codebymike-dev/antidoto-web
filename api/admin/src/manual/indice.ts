@@ -44,6 +44,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Solicitudes'),
   },
   {
+    clave: 'proyectos',
+    titulo: 'Proyectos, organizaciones y portal',
+    resumen: 'El trabajo con cada cliente después de la venta, la ficha de cada empresa y el portal donde el cliente revisa y aprueba.',
+    icono: 'proyectos',
+    permiso: 'proyectos.ver',
+    pantalla: { href: '/admin/proyectos', texto: 'Ir a Proyectos' },
+    cargar: () => import('./capitulos/Proyectos'),
+  },
+  {
     clave: 'finanzas',
     titulo: 'Finanzas con Alegra',
     resumen: 'Ventas, gastos, caja, cartera, cuentas por pagar y estados financieros con los datos de Alegra, de solo lectura.',

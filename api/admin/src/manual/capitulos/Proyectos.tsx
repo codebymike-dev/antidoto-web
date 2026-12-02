@@ -398,7 +398,7 @@ const DUDAS: [string, string][] = [
   ['El cliente dice que no ve un entregable.', 'Revisa que tenga marcada la casilla Visible en el portal y que el proyecto no esté cancelado.'],
   ['El cliente no recibió el correo de revisión.', 'El correo sale solo a quienes tienen acceso activo, y solo cuando el entregable visible entra a revisión. Que revise el spam, o avísale por WhatsApp con el enlace del portal.'],
   ['No llegó el aviso de que el cliente aprobó.', 'Llega al responsable del proyecto. Revisa quién es en Datos del proyecto.'],
-  ['Se creó una organización repetida.', 'Pasa cuando el nombre no es idéntico. Corrige el nombre de una y mueve sus proyectos eligiéndola de nuevo en cada proyecto, o pídele ayuda al equipo técnico.'],
+  ['Se creó una organización repetida.', 'Pasa cuando el nombre no es idéntico. Desde el panel no se puede mover un proyecto de organización: ponle a la repetida un nombre que la distinga y pídele al equipo técnico que la una con la buena.'],
   ['¿Puedo borrar un proyecto?', 'No. Márcalo Cancelado: sale de la lista de activos y desaparece del portal del cliente.'],
   ['El video pesa más de 50 MB.', 'Súbelo a un servicio de archivos y pega el enlace en una nota visible para el cliente.'],
   ['¿El cliente ve el valor del proyecto?', 'Nunca. Tampoco las tareas ni las notas internas.'],

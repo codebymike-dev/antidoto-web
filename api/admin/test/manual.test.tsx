@@ -6,8 +6,10 @@ import { SesionCtx, type Yo } from '../src/sesion';
 import Manual from '../src/vistas/Manual';
 import { lecciones, Portada } from '../src/manual/capitulos/Finanzas';
 import * as Solicitudes from '../src/manual/capitulos/Solicitudes';
+import * as Proyectos from '../src/manual/capitulos/Proyectos';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
+import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -22,6 +24,7 @@ const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'pro
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
   ['solicitudes', Solicitudes],
+  ['proyectos', Proyectos],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -123,6 +126,17 @@ describe('manual del panel', () => {
     fireEvent.click(perdido);
     expect(perdido.getAttribute('aria-pressed')).toBe('true');
     expect(container.textContent).toContain('Pide el motivo de pérdida.');
+  });
+
+  test('las casillas de visibilidad cambian lo que ve el cliente', () => {
+    const { container, getByRole } = render(<VisibilidadInteractiva />);
+    const portal = () => container.querySelector('.visibilidad-portal')!.textContent!;
+    expect(portal()).toContain('Corte 1 del video');
+    expect(portal()).not.toContain('Confirmamos el rodaje');
+    fireEvent.click(getByRole('checkbox', { name: /Nota/ }));
+    expect(portal()).toContain('Confirmamos el rodaje');
+    fireEvent.click(getByRole('checkbox', { name: /Entregable/ }));
+    expect(portal()).not.toContain('Corte 1 del video');
   });
 
   test('con movimiento reducido las escenas quedan en su estado final, sin animar ni botón de repetir', () => {
