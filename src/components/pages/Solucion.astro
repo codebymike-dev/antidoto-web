@@ -1,10 +1,12 @@
 ---
 // Página de una solución por área: los retos de esa área con su respuesta (de los dolores de la
 // home), las ofertas recomendadas y, si los hay, los clientes autorizados del sector y los casos.
+// La de ARL suma sus bloques propios (solucion/Arl.astro) y un cierre con su mensaje.
 import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../CabeceraPagina.astro';
 import TarjetaIndice from '../TarjetaIndice.astro';
 import BloqueCta from '../BloqueCta.astro';
+import Arl from '../solucion/Arl.astro';
 import { obtenerServicios } from '../../data/servicios';
 import { obtenerOfertas, obtenerCasos, ofertaPath, casoPath } from '../../data/contenido';
 import { SOLUCIONES, solucionPath, type Solucion } from '../../data/soluciones';
@@ -31,6 +33,7 @@ const clientes = solucion.sectorClientes ? (await obtenerClientes()).filter((c) 
 const casos = (await obtenerCasos()).filter((c) => c.es.solucion === solucion.clave);
 const otras = SOLUCIONES.filter((x) => x.clave !== solucion.clave);
 const ruta = solucionPath(solucion, locale);
+const arl = solucion.clave === 'arl' ? p.soluciones.arl : undefined;
 const migas: Array<[string, string]> = [
   [p.inicio, rutas.inicio[locale]],
   [s.nav.soluciones, rutas.soluciones[locale]],
@@ -69,8 +72,10 @@ const migas: Array<[string, string]> = [
     </section>
   )}
 
+  {arl && <Arl locale={locale} />}
+
   {ofertas.length > 0 && (
-    <section class="bloque bloque-mist" aria-labelledby="ofertas-t">
+    <section class:list={['bloque', { 'bloque-mist': !arl }]} aria-labelledby="ofertas-t">
       <div class="wrap">
         <div class="cab-izq">
           <h2 id="ofertas-t">{p.soluciones.ofertas[0]}<span class="resaltado">{p.soluciones.ofertas[1]}</span></h2>
@@ -115,7 +120,7 @@ const migas: Array<[string, string]> = [
     </div>
   </section>
 
-  <BloqueCta locale={locale} />
+  {arl ? <BloqueCta locale={locale} titulo={arl.ctaTitulo} lead={arl.ctaLead} mensaje={s.inicio.arl.wa} /> : <BloqueCta locale={locale} />}
 </Base>
 
 <style>

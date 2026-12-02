@@ -50,6 +50,13 @@ export const FAQ: Pregunta[] = [
     pt: ['Posso contratar vários serviços para o mesmo evento?', 'Sim. Os serviços são contratados separadamente ou como um só evento, com uma só equipe responsável.'],
   },
   {
+    clave: 'arl',
+    tema: 'general',
+    es: ['¿Pueden llevar el plan de prevención de una ARL a sus empresas afiliadas?', 'Sí. Tenemos licencia de SST para capacitación y gestión del SG-SST, y llevamos formación vivencial, video, catering y actividades digitales con resultados por equipo a una o a varias empresas, en todo el país, con un solo equipo a cargo.'],
+    en: ['Can you deliver an occupational risk insurer’s (ARL) prevention plan to its member companies?', 'Yes. We hold an OHS license for training and OHS management system work, and we deliver experiential training, video, catering and digital activities with results by team to one or several companies across the country, with one team in charge.'],
+    pt: ['Vocês podem levar o plano de prevenção de uma ARL às suas empresas afiliadas?', 'Sim. Temos licença de SST para capacitação e gestão do SG-SST, e levamos treinamento vivencial, vídeo, catering e atividades digitais com resultados por equipe a uma ou a várias empresas, em todo o país, com uma só equipe responsável.'],
+  },
+  {
     clave: 'virtual',
     tema: 'formaciones',
     destacada: true,

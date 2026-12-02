@@ -36,7 +36,11 @@ export default function Solicitudes({ params }: { params: string[] }) {
     <>
       <Cabecera
         titulo="Solicitudes"
-        descripcion="Lo que llega desde el cotizador del sitio. Mueve cada solicitud por el embudo y deja notas para el equipo."
+        descripcion={
+          <>
+            Lo que llega desde el cotizador del sitio. Mueve cada solicitud por el embudo y deja notas para el equipo. <a href="/admin/manual/solicitudes">Cómo funciona</a>
+          </>
+        }
         acciones={
           puede('leads.exportar') && (
             <BotonEnlace href="/admin/leads.csv" download>

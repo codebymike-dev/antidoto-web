@@ -332,7 +332,7 @@ export function EscenaFiltros() {
         <div class="es-chips">
           <span class="es-chip es-todas">Todas</span>
           <span class="es-chip">Por cobrar</span>
-          <span class="es-chip es-vencidas">Vencidas</span>
+          <span class="es-chip es-elegido">Vencidas</span>
           <span class="es-chip">Pagadas</span>
         </div>
         <p class="es-conteo">

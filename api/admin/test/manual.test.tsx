@@ -5,8 +5,10 @@ import type { Permiso } from '@api/permisos';
 import { SesionCtx, type Yo } from '../src/sesion';
 import Manual from '../src/vistas/Manual';
 import { lecciones, Portada } from '../src/manual/capitulos/Finanzas';
+import * as Solicitudes from '../src/manual/capitulos/Solicitudes';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
-import { CAPITULOS } from '../src/manual/indice';
+import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
+import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
   cleanup();
@@ -15,22 +17,34 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar'];
+const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver'];
+// Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
+const MODULOS: [string, ModuloCapitulo][] = [
+  ['finanzas', { lecciones, Portada }],
+  ['solicitudes', Solicitudes],
+];
+const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
 const GUIONES = new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`);
 
 describe('manual del panel', () => {
+  test('cada capítulo del índice tiene su módulo en estas pruebas', () => {
+    expect(CAPITULOS.map((c) => c.clave).sort()).toEqual(MODULOS.map(([c]) => c).sort());
+  });
+
   test('las lecciones tienen id único y los enlaces internos llevan a lecciones que existen', () => {
-    const ids = lecciones.map((l) => l.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const l of lecciones) {
-      const { container } = con(TODO, <l.Contenido />);
-      for (const a of container.querySelectorAll('a[href^="/admin/manual/"]')) {
-        const [, , , cap, leccion] = a.getAttribute('href')!.split('/');
-        expect(cap).toBe('finanzas');
-        expect(ids).toContain(leccion);
+    for (const [clave, m] of MODULOS) {
+      const ids = m.lecciones.map((l) => l.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const l of m.lecciones) {
+        const { container } = con(TODO, <l.Contenido />);
+        for (const a of container.querySelectorAll('a[href^="/admin/manual/"]')) {
+          const [, , , cap, leccion] = a.getAttribute('href')!.split('/');
+          expect(cap).toBe(clave);
+          expect(ids).toContain(leccion);
+        }
+        cleanup();
       }
-      cleanup();
     }
   });
 
@@ -58,11 +72,14 @@ describe('manual del panel', () => {
 
   test('cada capítulo pide el permiso de su módulo y el índice lo respeta', () => {
     expect(CAPITULOS.find((c) => c.clave === 'finanzas')?.permiso).toBe('finanzas.ver');
+    expect(CAPITULOS.find((c) => c.clave === 'solicitudes')?.permiso).toBe('leads.ver');
     const sin = con([], <Manual params={[]} />);
     expect(sin.container.textContent).not.toContain('Finanzas con Alegra');
+    expect(sin.container.querySelector('a[href="/admin/manual/solicitudes"]')).toBeNull();
     cleanup();
-    const conPermiso = con(['finanzas.ver'], <Manual params={[]} />);
-    expect(conPermiso.container.querySelector('a[href="/admin/manual/finanzas"]')).not.toBeNull();
+    const conPermiso = con(['leads.ver'], <Manual params={[]} />);
+    expect(conPermiso.container.querySelector('a[href="/admin/manual/solicitudes"]')).not.toBeNull();
+    expect(conPermiso.container.querySelector('a[href="/admin/manual/finanzas"]')).toBeNull();
   });
 
   test('sin el permiso, abrir el capítulo o una lección por su dirección no la muestra', () => {
@@ -90,9 +107,27 @@ describe('manual del panel', () => {
     expect(container.textContent).toContain('Los mismos días del año pasado');
   });
 
+  test('el botón a Proyectos de la lección de Solicitudes solo sale a quien ve proyectos', async () => {
+    const sin = con(['leads.ver'], <Manual params={['solicitudes', 'proyecto']} />);
+    await waitFor(() => expect(sin.container.querySelector('.leccion')).not.toBeNull());
+    expect(sin.container.querySelector('a.btn[href="/admin/proyectos"]')).toBeNull();
+    cleanup();
+    const conP = con(['leads.ver', 'proyectos.ver'], <Manual params={['solicitudes', 'proyecto']} />);
+    await waitFor(() => expect(conP.container.querySelector('a.btn[href="/admin/proyectos"]')).not.toBeNull());
+  });
+
+  test('el selector de estados explica cada estado de una solicitud', () => {
+    const { container, getByRole } = render(<EstadosInteractivo />);
+    expect(container.textContent).toContain('Llegó y nadie le ha respondido.');
+    const perdido = getByRole('button', { name: 'Perdido' });
+    fireEvent.click(perdido);
+    expect(perdido.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Pide el motivo de pérdida.');
+  });
+
   test('con movimiento reducido las escenas quedan en su estado final, sin animar ni botón de repetir', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }));
-    for (const C of [Portada, ...lecciones.map((l) => l.Contenido)]) {
+    for (const C of todas()) {
       const { container } = con(TODO, <C />);
       expect(container.querySelectorAll('.anima')).toHaveLength(0);
       expect(container.textContent).not.toContain('Ver de nuevo');
@@ -102,8 +137,8 @@ describe('manual del panel', () => {
   });
 
   test('los textos del manual no usan guiones largos ni semilargos', () => {
-    let todo = lecciones.map((l) => l.titulo + l.resumen).join(' ');
-    for (const C of [Portada, ...lecciones.map((l) => l.Contenido)]) {
+    let todo = MODULOS.flatMap(([, m]) => m.lecciones.map((l) => l.titulo + l.resumen)).join(' ') + CAPITULOS.map((c) => c.titulo + c.resumen).join(' ');
+    for (const C of todas()) {
       const { container } = con(TODO, <C />);
       todo += container.textContent + [...container.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' ');
       cleanup();

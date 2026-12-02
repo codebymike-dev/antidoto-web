@@ -17,7 +17,7 @@ export const paginas = {
     navEmpresa: 'La empresa',
     navRecursos: 'Recursos',
     descNav: {
-      soluciones: 'Por área: SST, talento humano, comunicaciones y educación.',
+      soluciones: 'Por área: SST, talento humano, comunicaciones, educación y ARL.',
       sgsst: 'Licencia SST, capacitación, sistemas de gestión y auditorías.',
       nosotros: 'Quiénes somos y de dónde venimos.',
       comoTrabajamos: 'Tres pasos, del reto al informe final.',
@@ -76,6 +76,35 @@ export const paginas = {
       ofertas: ['Lo que ', 'recomendamos'],
       clientes: 'Han confiado en nosotros',
       contexto: 'Soluciones de Antídoto, estudio creativo empresarial de Bogotá.',
+      /** Bloques propios de la página para ARL (/soluciones/arl/). */
+      arl: {
+        porQue: ['Por qué ', 'Antídoto'],
+        diferenciales: [
+          ['Licencia de SST', (res: string, entidad: string) => `Res. ${res} de la ${entidad}, para capacitación en SST y para el diseño, la administración y la ejecución del SG-SST.`],
+          ['Criterio de ingeniería', () => 'La fundadora es ingeniera civil y especialista en Gerencia de SST: el contenido técnico no se improvisa.'],
+          ['Un solo proveedor', () => 'Formación, video, catering y plataforma digital en un mismo contrato, para una sede o para varias en todo el país.'],
+          ['Evidencia medible', () => 'Asistencia, evaluación y resultados por equipo en cada actividad, listos para tu informe.'],
+        ],
+        jornada: ['Una jornada completa, ', 'un solo proveedor'],
+        jornadaLead: 'Arma la jornada de prevención de tus afiliadas con las piezas que necesites. Se contratan juntas o por separado.',
+        piezas: [
+          ['Formación vivencial en SST', 'Talleres donde el equipo aprende haciendo, presenciales o por videollamada.'],
+          ['Video del plan de emergencia o de inducción', 'Lo que la empresa necesita repetir, contado una vez y bien.'],
+          ['Juego digital con resultados', 'Trivias y retos desde el celular, con resultados por equipo para el informe.'],
+          ['Catering de la jornada', 'Desayunos, refrigerios y almuerzos sin salir de la sede.'],
+        ],
+        verPieza: 'Ver más',
+        calendario: ['Los momentos del año ', 'que ya conoces'],
+        calendarioLead: 'Las fechas en que tus afiliadas buscan proveedor. Llega antes, con la propuesta lista.',
+        momentos: [
+          ['Inicio de año', 'Plan anual de trabajo del SG-SST: el momento de dejar agendadas las formaciones del año.'],
+          ['Semana de la salud', 'Cada empresa fija la suya. La llenamos con juegos, catering y retos en equipo.'],
+          ['Simulacros', 'Formación previa y video del plan de emergencia, antes del simulacro nacional o del propio.'],
+          ['Cierre de año', 'Evidencia de lo ejecutado para la autoevaluación de estándares mínimos y el plan del año siguiente.'],
+        ],
+        ctaTitulo: 'Llevemos tu plan de prevención a tus afiliadas',
+        ctaLead: 'Cuéntanos cuántas empresas, en qué ciudades y qué temas quieres cubrir, y te enviamos una propuesta.',
+      },
     },
 
     portafolio: {
@@ -221,7 +250,7 @@ export const paginas = {
     navEmpresa: 'The company',
     navRecursos: 'Resources',
     descNav: {
-      soluciones: 'By team: health and safety, HR, communications and education.',
+      soluciones: 'By team: health and safety, HR, communications, education and ARL.',
       sgsst: 'OHS license, training, management systems and audits.',
       nosotros: 'Who we are and where we come from.',
       comoTrabajamos: 'Three steps, from challenge to final report.',
@@ -279,6 +308,34 @@ export const paginas = {
       ofertas: ['What we ', 'recommend'],
       clientes: 'They have trusted us',
       contexto: 'Solutions by Antídoto, a creative studio from Bogotá.',
+      arl: {
+        porQue: ['Why ', 'Antídoto'],
+        diferenciales: [
+          ['OHS license', (res: string, entidad: string) => `Res. ${res} from the ${entidad}, for occupational health and safety training and for designing, managing and running the OHS management system.`],
+          ['Engineering judgment', () => 'Our founder is a civil engineer specialized in OHS management: the technical content is never improvised.'],
+          ['A single provider', () => 'Training, video, catering and a digital platform under one contract, for one site or several across the country.'],
+          ['Measurable evidence', () => 'Attendance, assessment and results by team for every activity, ready for your report.'],
+        ],
+        jornada: ['A full program, ', 'a single provider'],
+        jornadaLead: 'Build the prevention program for your member companies with the pieces you need. Book them together or separately.',
+        piezas: [
+          ['Experiential OHS training', 'Workshops where people learn by doing, in person or on a video call.'],
+          ['Emergency plan or onboarding video', 'What the company needs to repeat, told once and told well.'],
+          ['Digital game with results', 'Trivia and challenges played from a phone, with results by team for the report.'],
+          ['Catering for the day', 'Breakfasts, snacks and lunches without leaving the site.'],
+        ],
+        verPieza: 'Learn more',
+        calendario: ['The moments of the year ', 'you already know'],
+        calendarioLead: 'The dates when your member companies look for a provider. Get there first, with the proposal ready.',
+        momentos: [
+          ['Start of the year', 'The OHS annual work plan: the time to schedule the year’s training.'],
+          ['Health week', 'Each company sets its own. We fill it with games, catering and team challenges.'],
+          ['Drills', 'Training beforehand and an emergency plan video, ahead of the national drill or the company’s own.'],
+          ['End of the year', 'Evidence of what was done, for the minimum standards self-assessment and next year’s plan.'],
+        ],
+        ctaTitulo: 'Let’s take your prevention plan to your member companies',
+        ctaLead: 'Tell us how many companies, in which cities and which topics you want to cover, and we will send you a proposal.',
+      },
     },
 
     portafolio: {
@@ -424,7 +481,7 @@ export const paginas = {
     navEmpresa: 'A empresa',
     navRecursos: 'Recursos',
     descNav: {
-      soluciones: 'Por área: SST, gestão de pessoas, comunicação e educação.',
+      soluciones: 'Por área: SST, gestão de pessoas, comunicação, educação e ARL.',
       sgsst: 'Licença SST, capacitação, sistemas de gestão e auditorias.',
       nosotros: 'Quem somos e de onde viemos.',
       comoTrabajamos: 'Três passos, do desafio ao relatório final.',
@@ -482,6 +539,34 @@ export const paginas = {
       ofertas: ['O que ', 'recomendamos'],
       clientes: 'Confiaram em nós',
       contexto: 'Soluções da Antídoto, estúdio criativo empresarial de Bogotá.',
+      arl: {
+        porQue: ['Por que a ', 'Antídoto'],
+        diferenciales: [
+          ['Licença de SST', (res: string, entidad: string) => `Res. ${res} da ${entidad}, para capacitação em SST e para o desenho, a administração e a execução do SG-SST.`],
+          ['Critério de engenharia', () => 'A fundadora é engenheira civil e especialista em Gestão de SST: o conteúdo técnico não é improvisado.'],
+          ['Um só fornecedor', () => 'Treinamento, vídeo, catering e plataforma digital em um mesmo contrato, para uma sede ou para várias em todo o país.'],
+          ['Evidência mensurável', () => 'Presença, avaliação e resultados por equipe em cada atividade, prontos para o seu relatório.'],
+        ],
+        jornada: ['Uma jornada completa, ', 'um só fornecedor'],
+        jornadaLead: 'Monte a jornada de prevenção das suas afiliadas com as peças que precisar. Contratadas juntas ou separadas.',
+        piezas: [
+          ['Treinamento vivencial em SST', 'Oficinas em que a equipe aprende fazendo, presenciais ou por videochamada.'],
+          ['Vídeo do plano de emergência ou de integração', 'O que a empresa precisa repetir, contado uma vez e bem.'],
+          ['Jogo digital com resultados', 'Quizzes e desafios pelo celular, com resultados por equipe para o relatório.'],
+          ['Catering da jornada', 'Cafés da manhã, lanches e almoços sem sair da sede.'],
+        ],
+        verPieza: 'Ver mais',
+        calendario: ['Os momentos do ano ', 'que você já conhece'],
+        calendarioLead: 'As datas em que suas afiliadas procuram fornecedor. Chegue antes, com a proposta pronta.',
+        momentos: [
+          ['Início do ano', 'Plano anual de trabalho do SG-SST: a hora de deixar agendados os treinamentos do ano.'],
+          ['Semana da saúde', 'Cada empresa define a sua. Nós a preenchemos com jogos, catering e desafios em equipe.'],
+          ['Simulados', 'Treinamento prévio e vídeo do plano de emergência, antes do simulado nacional ou do próprio.'],
+          ['Fim do ano', 'Evidência do que foi executado para a autoavaliação dos padrões mínimos e o plano do ano seguinte.'],
+        ],
+        ctaTitulo: 'Vamos levar seu plano de prevenção às suas afiliadas',
+        ctaLead: 'Conte quantas empresas, em quais cidades e quais temas quer cobrir, e enviamos uma proposta.',
+      },
     },
 
     portafolio: {

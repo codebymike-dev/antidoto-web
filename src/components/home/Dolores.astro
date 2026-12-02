@@ -11,9 +11,13 @@ import grabacion from '../../assets/fotos/grabacion.jpg';
 import equipo from '../../assets/fotos/equipo-maqueta.jpg';
 import bloques from '../../assets/fotos/formacion-grupo-bloques.jpg';
 import mesa from '../../assets/fotos/mesa-evento.jpg';
+import salon from '../../assets/fotos/formacion-grupo-salon.jpg';
+import aireLibre from '../../assets/fotos/grupo-aire-libre.jpg';
+import bandera from '../../assets/fotos/formacion-bandera.jpg';
 import { t, rutas, type Locale } from '../../i18n/ui';
 import { obtenerServicios, servicioPath } from '../../data/servicios';
 import { obtenerOfertas, ofertaPath } from '../../data/contenido';
+import { SOLUCION_ALIADOS, solucionPath } from '../../data/soluciones';
 
 interface Props {
   locale: Locale;
@@ -43,6 +47,10 @@ const FOTOS = [
   [equipo, 'center 35%', '#actividades'],
   [bloques, 'center 45%', destinoDe('equipos')],
   [mesa, 'center', rutas.servicios[locale]],
+  // Los tres de las ARL llevan a su página.
+  [aireLibre, 'center 40%', solucionPath(SOLUCION_ALIADOS, locale)],
+  [salon, 'center 35%', solucionPath(SOLUCION_ALIADOS, locale)],
+  [bandera, 'center 40%', solucionPath(SOLUCION_ALIADOS, locale)],
 ] as const;
 ---
 <section class="dolores" aria-labelledby="dolores-t">

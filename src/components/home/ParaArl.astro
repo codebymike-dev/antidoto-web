@@ -1,0 +1,47 @@
+---
+// "Para ARL": el gancho para las aseguradoras de riesgos laborales, justo después de la franja
+// de la licencia. Lleva a su página (/soluciones/arl/) y a WhatsApp con el mensaje armado.
+// No nombra ARL ni dice "aliados de": eso espera la confirmación y la autorización del cliente.
+import WhatsappIcon from '../WhatsappIcon.astro';
+import { SOLUCION_ALIADOS, solucionPath } from '../../data/soluciones';
+import { waLink } from '../../data/site';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const h = t(locale).inicio.arl;
+---
+<section class="para-arl" aria-labelledby="arl-t">
+  <div class="wrap interior">
+    <div class="texto">
+      <p class="etiqueta">{h.etiqueta}</p>
+      <h2 id="arl-t" class="titulo-seccion">{h.titulo[0]}<span class="resaltado">{h.titulo[1]}</span></h2>
+      <p class="lead">{h.lead}</p>
+      <div class="ctas">
+        <a class="boton boton-cian boton-grande" href={solucionPath(SOLUCION_ALIADOS, locale)} data-magnetico>{h.ver}</a>
+        <a class="boton boton-borde boton-grande" href={waLink(h.wa)} target="_blank" rel="noopener"><WhatsappIcon />{h.hablemos}</a>
+      </div>
+    </div>
+    <ul class="puntos" data-entra>
+      {h.puntos.map((punto) => <li>{punto}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .para-arl { background: var(--color-ink); color: var(--color-paper); }
+  .interior { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px 64px; align-items: center; }
+  .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .etiqueta { margin: 0; color: var(--color-glow); font-weight: 600; font-size: 15px; }
+  .titulo-seccion { color: var(--color-paper); }
+  .lead { margin: 0; color: var(--color-fg-soft); font-size: 17px; line-height: 1.65; max-width: 36em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .puntos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .puntos li { display: flex; gap: 14px; align-items: baseline; padding: 20px 22px; border-radius: 18px; background: var(--color-ink-raised); font-size: 16px; line-height: 1.5; }
+  .puntos li::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--color-antidote); transform: translateY(-1px); }
+  @media (max-width: 900px) {
+    .interior { grid-template-columns: minmax(0, 1fr); padding-block: 64px; }
+  }
+</style>

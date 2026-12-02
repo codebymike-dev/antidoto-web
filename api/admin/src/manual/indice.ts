@@ -35,6 +35,15 @@ export interface Capitulo {
 
 export const CAPITULOS: Capitulo[] = [
   {
+    clave: 'solicitudes',
+    titulo: 'Solicitudes',
+    resumen: 'Lo que llega del cotizador del sitio: responder, llevar cada solicitud por el embudo y pasarla a proyecto.',
+    icono: 'bandeja',
+    permiso: 'leads.ver',
+    pantalla: { href: '/admin/solicitudes', texto: 'Ir a Solicitudes' },
+    cargar: () => import('./capitulos/Solicitudes'),
+  },
+  {
     clave: 'finanzas',
     titulo: 'Finanzas con Alegra',
     resumen: 'Ventas, gastos, caja, cartera, cuentas por pagar y estados financieros con los datos de Alegra, de solo lectura.',

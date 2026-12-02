@@ -71,7 +71,7 @@ Mientras no se lance, antidotocolombia.com sigue con la SPA de React: `canonical
 - [ ] Cotización formal con aprobación desde un enlace (RF-21, K-31).
 - [ ] Mover el portal a un subdominio cuando haya DNS (RF-37, K-32). Las facturas de Alegra en el portal ya están (K-87).
 - [ ] Notificaciones dentro del panel (K-64).
-- [ ] Manual del panel (K-89): sumar los capítulos de los demás módulos (solicitudes, conversaciones, proyectos y portal, organizaciones, aprobaciones, misiones, contenido, campañas y contactos, métricas, equipo, ajustes, auditoría y sistema). Ya está el de Finanzas.
+- [ ] Manual del panel (K-89): sumar los capítulos de los demás módulos (conversaciones, proyectos y portal, organizaciones, aprobaciones, misiones, contenido, campañas y contactos, métricas, equipo, ajustes, auditoría y sistema). Ya están los de Solicitudes y Finanzas.
 - [ ] Archivos de entregables de más de 50 MB.
 - [ ] Decidir qué hacer con los tokens de suscripción, que hoy se guardan en claro en `contactos.token` (auditoría OWASP del 21/10/2026, K-82). No basta con guardar el hash: la API necesita el token para armar el enlace de baja y `List-Unsubscribe` de cada campaña. Opciones: derivarlo con HMAC del id del contacto y un secreto nuevo en Vercel (si el secreto se pierde o cambia, se rompen los enlaces de baja ya enviados; los actuales seguirían con una búsqueda de respaldo), o dejarlo así (con la base filtrada se podría dar de baja o cambiar preferencias, pero esa copia ya trae todos los datos). Recomendación: dejarlo así.
 - [ ] Cuando haya varios casos o artículos: filtros como páginas propias en el portafolio, Pagefind en el blog, y su imagen OG en `src/pages/og/[locale]/[nombre].jpg.ts`.
@@ -88,6 +88,7 @@ Lo que falta no se muestra en el sitio: ningún bloque vacío ni texto entre cor
 - [ ] Textos finales y traducción revisada al inglés (K-35).
 - [ ] Revisión del portugués por una persona nativa y quién atiende en portugués por WhatsApp y correo (K-78).
 - [ ] Validar lo que se escribió a partir del brief: las 17 ofertas (`src/content/ofertas/`), las ofertas recomendadas y los retos por área (`src/data/soluciones.ts`), a qué página lleva cada dolor de la home (`home/Dolores.astro`), las preguntas frecuentes nuevas y los textos de Trabaja con nosotros.
+- [ ] Gancho para ARL (K-91): si ya trabajan con alguna ARL o están inscritos como proveedores, si alguna autoriza su logo o un caso, y revisar los textos de `/soluciones/arl/`, la sección "Para ARL" de la home y los momentos del año.
 - [ ] Confirmaciones de María Paula (K-76): verbos de las auditorías de `/sg-sst/`, los nombres "Misiones Antídoto" y "Detecta el riesgo", la duración de cada juego y qué cuenta cada cifra.
 
 ### Contenido

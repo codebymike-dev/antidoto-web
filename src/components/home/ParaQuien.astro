@@ -1,7 +1,7 @@
 ---
 // Entradas por tipo de comprador y franja de aliados.
-import { t, rutas, type Locale } from '../../i18n/ui';
-import { SOLUCIONES, solucionPath } from '../../data/soluciones';
+import { t, type Locale } from '../../i18n/ui';
+import { AREAS, SOLUCION_ALIADOS, solucionPath } from '../../data/soluciones';
 
 interface Props {
   locale: Locale;
@@ -17,9 +17,9 @@ const [aliadosTitulo, aliadosTexto, aliadosCta] = h.aliados;
       <p>{h.lead}</p>
     </div>
     <ul class="perfiles" data-entra>
-      {h.perfiles.map(([titulo, texto], i) => (
+      {AREAS.map((sol) => [sol, ...h.perfiles[sol.perfil]] as const).map(([sol, titulo, texto]) => (
         <li>
-          <a class="perfil" href={solucionPath(SOLUCIONES.find((sol) => sol.perfil === i)!, locale)}>
+          <a class="perfil" href={solucionPath(sol, locale)}>
             <span class="p-t">{titulo}</span>
             <span class="p-d">{texto}</span>
             <span class="p-cta">{h.verSoluciones}</span>
@@ -27,7 +27,7 @@ const [aliadosTitulo, aliadosTexto, aliadosCta] = h.aliados;
         </li>
       ))}
     </ul>
-    <a class="aliados" href={rutas.trabaja[locale]}>
+    <a class="aliados" href={solucionPath(SOLUCION_ALIADOS, locale)}>
       <span class="a-txt"><span class="a-t">{aliadosTitulo}</span><span class="a-d">{aliadosTexto}</span></span>
       <span class="a-cta">{aliadosCta}</span>
     </a>
