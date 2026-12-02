@@ -1,389 +1,429 @@
-// Capítulo del manual: Finanzas con Alegra. Cada apartado sigue una pantalla o una función real
-// del módulo (src/finanzas/ en la API, vistas/Finanzas.tsx y FinanzasConexion.tsx en el panel).
-// Si cambia el módulo, cambia este texto.
-import { usePuede } from '../../sesion';
-import { EscenaAntiguedad, EscenaEstados, EscenaFiltros, EscenaFlujo, EscenaNit, EscenaPortal, EscenaTablero } from '../escenas-finanzas';
-import type { Apartado as TApartado } from '../indice';
-import { Apartado, Boton, Ir, Nota, Tabla } from '../piezas';
+// Capítulo del manual: Finanzas con Alegra, en lecciones cortas. Cada lección sigue una pantalla o
+// una función real del módulo (src/finanzas/ en la API, vistas/Finanzas.tsx y FinanzasConexion.tsx
+// en el panel). Si cambia el módulo, cambia este texto.
+import type { JSX } from 'preact';
+import { Insignia } from '../../ui/base';
+import { Icono } from '../../ui/iconos';
+import { Bloque } from '../escena';
+import {
+  EscenaAlcance,
+  EscenaAntiguedad,
+  EscenaEstados,
+  EscenaFiltros,
+  EscenaFlujo,
+  EscenaGastos,
+  EscenaNit,
+  EscenaPortal,
+  EscenaPuesta,
+  EscenaTablero,
+  PeriodosInteractivo,
+} from '../escenas-finanzas';
+import type { Leccion } from '../indice';
+import { Boton, Detalle, Lead, Lista, Nota, Punto, Puntos, Sub, Tabla } from '../piezas';
 
-export const apartados: TApartado[] = [
-  { id: 'que-es', titulo: 'Qué es Finanzas' },
-  { id: 'alcance', titulo: 'Alcance' },
-  { id: 'datos', titulo: 'Cómo llega la información' },
-  { id: 'resumen', titulo: 'Resumen' },
-  { id: 'cartera', titulo: 'Cartera y Por pagar' },
-  { id: 'facturas', titulo: 'Facturas' },
-  { id: 'gastos', titulo: 'Gastos' },
-  { id: 'estados', titulo: 'Estados financieros' },
-  { id: 'conexion', titulo: 'Conexión' },
-  { id: 'cruces', titulo: 'Finanzas en el resto del panel' },
-  { id: 'portal', titulo: 'Facturas en el portal de clientes' },
-  { id: 'puesta', titulo: 'Puesta en marcha' },
-  { id: 'preguntas', titulo: 'Preguntas frecuentes' },
-  { id: 'glosario', titulo: 'Glosario' },
-  { id: 'fallas', titulo: 'Si algo falla' },
-];
+const BASE = '/admin/manual/finanzas';
+const v = (i: number): JSX.CSSProperties => ({ '--i': i }) as JSX.CSSProperties;
 
-export default function CapituloFinanzas() {
-  const puede = usePuede();
-  const gestiona = puede('finanzas.gestionar');
+/* Portada: el módulo en un vistazo ------------------------------------------- */
+
+function Portada() {
   return (
-    <>
-      <Apartado id="que-es" titulo="Qué es Finanzas">
-        <p>
-          Finanzas es la sección del panel que muestra la situación financiera de Antídoto con los datos de Alegra, sin entrar a Alegra ni pedirle reportes al contador. Alegra es el programa de facturación electrónica y contabilidad donde
-          Antídoto emite sus facturas ante la DIAN, registra compras y pagos y lleva sus bancos.
-        </p>
-        <p>El panel lee esa información y la ordena para responder las preguntas de todos los días:</p>
-        <ul>
-          <li>¿Cuánto vendimos y cuánto gastamos este mes, y cómo vamos frente al mes pasado?</li>
-          <li>¿Cuánta plata hay hoy en bancos y caja?</li>
-          <li>¿Quién nos debe, cuánto y desde hace cuánto?</li>
-          <li>¿Qué tenemos que pagar y cuándo vence?</li>
-          <li>¿Qué línea de servicio vende más?</li>
-          <li>¿Cuánto le hemos facturado a un cliente o a un proyecto, y cuánto falta por cobrar?</li>
-        </ul>
-        <Nota tipo="importante" titulo="Alegra sigue siendo la fuente oficial">
-          <p>Facturar, registrar pagos y llevar la contabilidad se hace en Alegra, como siempre. Lo que cambie allá aparece en el panel con la siguiente sincronización.</p>
-        </Nota>
-      </Apartado>
-
-      <Apartado id="alcance" titulo="Alcance">
-        <p>
-          El panel <strong>solo lee</strong> de Alegra: nunca crea, cambia ni borra facturas, pagos, contactos ni asientos contables. Lo único que escribe allá son los avisos (webhooks) con los que le pide a Alegra que le avise cuando cambia
-          una factura, y se pueden quitar en cualquier momento.
-        </p>
-        <h3>Qué datos se traen</h3>
-        <Tabla
-          cabeza={['Dato de Alegra', 'Para qué se usa en el panel']}
-          filas={[
-            ['Facturas de venta', 'Ventas, cartera, clientes, ventas por línea de servicio y estado ante la DIAN'],
-            ['Notas crédito', 'Se restan de las ventas'],
-            ['Facturas de proveedor y documentos soporte', 'Gastos, cuentas por pagar y proveedores'],
-            ['Pagos recibidos', 'Recaudo'],
-            ['Egresos (pagos que hace Antídoto)', 'Salidas de caja y gastos pagados directo a una cuenta contable'],
-            ['Bancos, caja y tarjetas, con su saldo', 'Disponible hoy'],
-            ['Estado de resultados, balance general y flujo de caja', 'Estados financieros oficiales, calculados por Alegra al momento'],
-          ]}
-        />
-        <h3>Qué no hace</h3>
-        <ul>
-          <li>No factura ni registra pagos.</li>
-          <li>
-            No reemplaza la contabilidad. Las cifras del tablero son una lectura rápida para gerencia; las cifras contables oficiales están en <a href="#estados">Estados financieros</a>, que calcula Alegra.
-          </li>
-          <li>No trae nómina, inventario ni impuestos por declarar.</li>
-        </ul>
-        <h3>Quién entra</h3>
-        <Tabla
-          cabeza={['Rol', 'Qué puede hacer en Finanzas']}
-          filas={[
-            ['Admin', 'Todo: ver, sincronizar, conectar, activar los avisos, encender las facturas en el portal y asignar ítems a las líneas de servicio'],
-            ['Dev (equipo técnico)', 'Lo mismo que Admin'],
-            ['Comercial, Producción, Contenido y Solo lectura', 'No ven Finanzas ni sus cifras en Inicio, en el buscador o en las fichas'],
-          ]}
-        />
-        <p class="suave">El valor de un proyecto frente a lo facturado solo lo ve quien tenga permiso para ver los valores de los proyectos.</p>
-      </Apartado>
-
-      <Apartado id="datos" titulo="Cómo llega la información">
-        <p>
-          El panel guarda una <strong>copia</strong> de los datos de Alegra y todas las pantallas leen de ella. Así responden rápido y no dependen de que Alegra esté disponible en ese instante. La copia se refresca por tres vías:
-        </p>
-        <EscenaFlujo />
-        <Tabla
-          cabeza={['Qué la dispara', 'Qué trae', 'Qué tan rápido']}
-          filas={[
-            ['Avisos de Alegra (si están activos)', 'La factura de venta o de proveedor que se creó, editó o borró', 'Segundos después del cambio'],
-            ['Usar el panel', 'Un tramo de todo: facturas, compras, pagos, notas crédito y bancos', 'Como mucho cada 10 minutos, mientras alguien del equipo tenga el panel abierto'],
-            [<Boton>Sincronizar ahora</Boton>, 'Un tramo más grande de todo', 'Al momento'],
-          ]}
-        />
-        <p>Debajo del título de Finanzas siempre dice cuándo fue la última sincronización.</p>
-        <Nota titulo="Para tener en cuenta">
+    <section class="portada" aria-labelledby="portada-t">
+      <div class="portada-texto">
+        <h2 id="portada-t">Finanzas en un vistazo</h2>
+        <p>La situación financiera de Antídoto con los datos de Alegra, sin entrar a Alegra ni pedirle reportes al contador.</p>
+        <Bloque class="portada-datos">
           <ul>
-            <li>
-              <strong>Los pagos no tienen aviso.</strong> Un pago registrado en Alegra aparece en la siguiente sincronización: hasta 10 minutos con el panel abierto, o al momento con <Boton>Sincronizar ahora</Boton>.
+            <li style={v(0)}>
+              <b>Solo lee</b>
+              <span>Nunca cambia nada en Alegra</span>
             </li>
-            <li>
-              <strong>Si nadie abre el panel, no se sincroniza.</strong> Al entrar se pone al día solo. Funciona así porque el sitio corre en el plan gratis de Vercel, que no tiene tareas programadas.
+            <li style={v(1)}>
+              <b>3 vías</b>
+              <span>Para mantenerse al día</span>
             </li>
-            <li>
-              <strong>La primera copia tarda.</strong> Alegra entrega 30 documentos por consulta y permite 150 consultas por minuto. Con mucho historial, la primera copia completa puede pedir varias sincronizaciones; mientras tanto,
-              Finanzas muestra un aviso de que las cifras pueden quedarse cortas.
-            </li>
-            <li>
-              <strong>Lo borrado en Alegra también se va del panel</strong>, cuando dos recorridos completos seguidos ya no lo encuentran.
-            </li>
-            <li>
-              <strong>Los estados financieros no usan la copia:</strong> se le piden a Alegra al consultarlos.
+            <li style={v(2)}>
+              <b>Solo Admin</b>
+              <span>Y el equipo técnico</span>
             </li>
           </ul>
-        </Nota>
-      </Apartado>
+        </Bloque>
+      </div>
+      <EscenaAlcance />
+    </section>
+  );
+}
 
-      <Apartado id="resumen" titulo="Resumen">
-        <p>Es la primera pestaña: la foto general del negocio en una sola pantalla. Lo primero es elegir el periodo.</p>
-        <EscenaTablero />
-        <h3>El periodo</h3>
-        <Tabla
-          cabeza={['Periodo', 'Qué abarca', 'Con qué se compara']}
-          filas={[
-            ['Este mes', 'Del 1 del mes a hoy', 'Los mismos días del mes anterior'],
-            ['Mes anterior', 'El mes pasado completo', 'El mes antes de ese'],
-            ['Trimestre', 'Del inicio del trimestre a hoy', 'Los mismos días del trimestre anterior'],
-            ['Este año', 'Del 1 de enero a hoy', 'Los mismos días del año pasado'],
-            ['Últimos 12 meses', 'Los 12 meses que terminan hoy', 'Los 12 meses anteriores'],
-          ]}
-        />
-        <h3>Resultado del periodo</h3>
-        <ul>
-          <li>
-            <strong>Ventas:</strong> lo facturado sin impuestos, menos las notas crédito. No cuenta borradores ni facturas anuladas.
-          </li>
-          <li>
-            <strong>Gastos:</strong> facturas de proveedor y documentos soporte no anulados, más los egresos pagados directo a una cuenta contable.
-          </li>
-          <li>
-            <strong>Resultado aproximado:</strong> ventas menos gastos. Es orientativo; el resultado oficial está en Estados financieros.
-          </li>
-          <li>
-            <strong>Recaudo:</strong> los pagos recibidos de clientes en el periodo.
-          </li>
-        </ul>
-        <p>Cada cifra dice cuánto más o cuánto menos es frente al periodo con el que se compara.</p>
-        <h3>Situación hoy</h3>
-        <p>Estas cifras no dependen del periodo: son la foto de hoy.</p>
-        <ul>
-          <li>
-            <strong>Disponible en bancos y caja</strong>, y aparte lo que se debe en tarjetas de crédito.
-          </li>
-          <li>
-            <strong>Cartera por cobrar</strong>, con cuánto está vencido y qué porcentaje es. Se resalta cuando hay cartera vencida.
-          </li>
-          <li>
-            <strong>Cuentas por pagar</strong>, con cuánto está vencido.
-          </li>
-          <li>
-            <strong>Días promedio de cobro:</strong> cuánto tarda en promedio un cliente en pagar, calculado con la cartera frente a lo facturado en los últimos 90 días.
-          </li>
-        </ul>
-        <h3>Gráficas y listas</h3>
-        <ul>
-          <li>Ventas y gastos por mes, y entradas y salidas de caja por mes, de los últimos 12 meses.</li>
-          <li>Cartera por antigüedad.</li>
-          <li>
-            Ventas por línea de servicio, según cómo estén asignados los ítems en <a href="#conexion">Conexión</a>.
-          </li>
-          <li>Clientes con más ventas y clientes que más deben.</li>
-          <li>Gastos por cuenta contable.</li>
-          <li>Bancos, caja y tarjetas, uno por uno, con su saldo.</li>
-          <li>Lo que hay por cobrar y por pagar en los próximos 15 días.</li>
-        </ul>
-        <p>
-          Si alguna factura sigue esperando respuesta de la DIAN o fue rechazada, aparece un aviso con el enlace para verlas. Cada gráfica tiene <Boton>Ver tabla</Boton> para leer las cifras exactas, y un cliente que ya existe como
-          organización en el panel aparece con enlace a su ficha.
-        </p>
-        <Ir href="/admin/finanzas">Abrir el Resumen</Ir>
-      </Apartado>
+/* 1. Qué es ------------------------------------------------------------------ */
 
-      <Apartado id="cartera" titulo="Cartera y Por pagar">
-        <p>
-          <strong>Cartera</strong> es todo lo que los clientes le deben a Antídoto por facturas abiertas. <strong>Por pagar</strong> es lo mismo del lado de los proveedores. Las dos pantallas se leen igual: por antigüedad, es decir,
-          por cuántos días lleva vencido cada documento.
-        </p>
-        <EscenaAntiguedad />
-        <h3>Qué muestra Cartera</h3>
-        <ul>
-          <li>El total por cobrar, cuánto está vencido (y qué porcentaje del total) y cuánto tiene más de 90 días, que es lo más difícil de cobrar.</li>
-          <li>La cartera por antigüedad, con el monto y el número de facturas de cada tramo.</li>
-          <li>Los 10 clientes que más deben, con lo que tienen vencido.</li>
-          <li>La lista de facturas abiertas con su vencimiento y los días de mora. Arriba de la lista puedes filtrar por tramo.</li>
-        </ul>
-        <h3>Qué muestra Por pagar</h3>
-        <p>Lo mismo con los proveedores: total, vencido, antigüedad, los proveedores con más saldo y la lista de documentos abiertos.</p>
-        <p>
-          Las dos tienen <Boton>Descargar CSV</Boton>, que baja la lista en un archivo que se abre directo en Excel, por ejemplo para mandársela al contador o para hacer la ronda de cobro.
-        </p>
-        <Nota titulo="Cómo usarla en la semana">
-          <p>Revisa primero el tramo de más de 90 días y los clientes que más deben: son los cobros que más conviene mover. En Por pagar, la lista de los próximos 15 días del Resumen ayuda a planear los pagos.</p>
-        </Nota>
-        <Ir href="/admin/finanzas/cartera">Abrir Cartera</Ir>
-      </Apartado>
+const PREGUNTAS = [
+  { p: '¿Cuánto vendimos y gastamos este mes?', l: 'resumen' },
+  { p: '¿Cuánta plata hay hoy en bancos y caja?', l: 'resumen' },
+  { p: '¿Quién nos debe y desde hace cuánto?', l: 'cartera' },
+  { p: '¿Qué tenemos que pagar y cuándo vence?', l: 'cartera' },
+  { p: '¿En qué se va la plata?', l: 'gastos' },
+  { p: '¿Cuánto le hemos facturado a un cliente o a un proyecto?', l: 'en-el-panel' },
+];
 
-      <Apartado id="facturas" titulo="Facturas">
-        <p>Todas las facturas de venta, de la más reciente a la más antigua, con buscador y filtros.</p>
-        <EscenaFiltros />
+const ROLES: [string, boolean][] = [
+  ['Admin', true],
+  ['Dev (equipo técnico)', true],
+  ['Comercial', false],
+  ['Producción', false],
+  ['Contenido', false],
+  ['Solo lectura', false],
+];
+
+function QueEs() {
+  return (
+    <>
+      <Lead>
+        Finanzas ordena los datos de Alegra para responder las preguntas de todos los días. Alegra sigue siendo donde se factura, se registran pagos y se lleva la contabilidad.
+      </Lead>
+      <Sub>Las preguntas que responde</Sub>
+      <Bloque class="preguntas">
         <ul>
-          <li>
-            <strong>Buscar</strong> por número de factura, nombre del cliente o NIT.
-          </li>
-          <li>
-            <strong>Fechas:</strong> <Boton>Desde</Boton> y <Boton>Hasta</Boton> limitan por fecha de emisión.
-          </li>
-          <li>
-            <strong>Estado:</strong> Todas, Por cobrar, Vencidas, Pagadas, DIAN pendiente o rechazada, y Anuladas.
-          </li>
+          {PREGUNTAS.map((x, i) => (
+            <li style={v(i)}>
+              <a href={`${BASE}/${x.l}`}>
+                <span>{x.p}</span>
+                <Icono nombre="flecha" />
+              </a>
+            </li>
+          ))}
         </ul>
-        <p>Arriba de la tabla ves cuántas facturas cumplen el filtro, con su total y su saldo. Cada fila muestra:</p>
+      </Bloque>
+      <Sub>Qué hace y qué no</Sub>
+      <Puntos>
+        <Punto marca="Sí" tono="exito" titulo="Lee de Alegra">
+          Facturas de venta, notas crédito, compras, documentos soporte, pagos, egresos, bancos y los estados financieros oficiales.
+        </Punto>
+        <Punto marca="No" tono="peligro" titulo="No escribe en Alegra">
+          No factura, no registra pagos ni cambia la contabilidad. Lo único que deja allá son los avisos que pide, y se quitan cuando quieras.
+        </Punto>
+        <Punto marca="No" tono="peligro" titulo="No reemplaza al contador">
+          El tablero es una lectura rápida. Las cifras oficiales están en <a href={`${BASE}/estados`}>Estados financieros</a>.
+        </Punto>
+        <Punto marca="No" tono="peligro" titulo="No trae todo">
+          Nómina, inventario e impuestos por declarar no están.
+        </Punto>
+      </Puntos>
+      <Sub>Quién lo ve</Sub>
+      <Bloque class="roles">
+        <ul>
+          {ROLES.map(([r, si], i) => (
+            <li style={v(i)}>
+              <span>{r}</span>
+              <Insignia tono={si ? 'exito' : 'apagado'}>{si ? 'Ve Finanzas' : 'No lo ve'}</Insignia>
+            </li>
+          ))}
+        </ul>
+      </Bloque>
+      <p class="leccion-nota">Quien no ve Finanzas tampoco ve sus cifras en Inicio, en el buscador ni en las fichas. El valor de un proyecto frente a lo facturado solo lo ve quien puede ver los valores de los proyectos.</p>
+    </>
+  );
+}
+
+/* 2. Datos ------------------------------------------------------------------- */
+
+function Datos() {
+  return (
+    <>
+      <Lead>El panel guarda una copia de Alegra y todas las pantallas leen de ella: responden rápido y no dependen de que Alegra esté disponible en ese instante.</Lead>
+      <EscenaFlujo />
+      <Puntos columnas={3}>
+        <Punto marca="1" titulo="Avisos de Alegra">
+          <span class="punto-tiempo">En segundos</span>
+          Una factura de venta o de proveedor creada, editada o borrada. Hay que activarlos en Conexión.
+        </Punto>
+        <Punto marca="2" titulo="Al usar el panel">
+          <span class="punto-tiempo">Cada 10 minutos</span>
+          Un tramo de todo mientras alguien del equipo tenga el panel abierto.
+        </Punto>
+        <Punto marca="3" titulo={<Boton>Sincronizar ahora</Boton>}>
+          <span class="punto-tiempo">Al momento</span>
+          Un tramo más grande de todo. Debajo del título de Finanzas dice cuándo fue la última.
+        </Punto>
+      </Puntos>
+      <Nota tipo="importante" titulo="Los pagos no tienen aviso">
+        <p>
+          Un pago registrado en Alegra llega con la siguiente sincronización: hasta 10 minutos con el panel abierto, o al momento con <Boton>Sincronizar ahora</Boton>.
+        </p>
+      </Nota>
+      <Detalle titulo="Más detalles de la sincronización">
+        <Lista>
+          <span>
+            <strong>Si nadie abre el panel, no se sincroniza.</strong> Al entrar se pone al día solo. El sitio corre en el plan gratis de Vercel, que no tiene tareas programadas.
+          </span>
+          <span>
+            <strong>La primera copia tarda.</strong> Alegra entrega 30 documentos por consulta y permite 150 consultas por minuto. Mientras la copia no esté completa, Finanzas avisa que las cifras pueden quedarse cortas.
+          </span>
+          <span>
+            <strong>Lo borrado en Alegra también se va del panel</strong>, cuando dos recorridos completos seguidos ya no lo encuentran.
+          </span>
+          <span>
+            <strong>Los estados financieros no usan la copia:</strong> se le piden a Alegra al consultarlos.
+          </span>
+        </Lista>
+      </Detalle>
+    </>
+  );
+}
+
+/* 3. Resumen ----------------------------------------------------------------- */
+
+function Resumen() {
+  return (
+    <>
+      <Lead>La primera pestaña: la foto del negocio en una pantalla. Eliges el periodo y todo se compara con el periodo anterior.</Lead>
+      <EscenaTablero />
+      <Sub>Prueba el selector de periodo</Sub>
+      <PeriodosInteractivo />
+      <Sub>Las cifras del periodo</Sub>
+      <Puntos columnas={4}>
+        <Punto titulo="Ventas">Lo facturado sin impuestos, menos notas crédito. Sin borradores ni anuladas.</Punto>
+        <Punto titulo="Gastos">Compras y documentos soporte no anulados, más egresos directos a una cuenta.</Punto>
+        <Punto titulo="Resultado aproximado">Ventas menos gastos. Orientativo: el oficial está en Estados financieros.</Punto>
+        <Punto titulo="Recaudo">Los pagos recibidos de clientes en el periodo.</Punto>
+      </Puntos>
+      <Sub>La foto de hoy</Sub>
+      <p class="leccion-nota leccion-nota-arriba">No dependen del periodo.</p>
+      <Puntos columnas={4}>
+        <Punto tono="cian" titulo="Disponible">En bancos y caja, y aparte lo que se debe en tarjetas de crédito.</Punto>
+        <Punto tono="cian" titulo="Cartera por cobrar">Cuánto está vencido y qué porcentaje es. Se resalta si hay vencida.</Punto>
+        <Punto tono="cian" titulo="Por pagar">El total, con cuánto está vencido.</Punto>
+        <Punto tono="cian" titulo="Días de cobro">Cuánto tarda en promedio un cliente en pagar, con lo facturado en 90 días.</Punto>
+      </Puntos>
+      <Detalle titulo="Qué más hay en el Resumen">
+        <Lista>
+          <span>Ventas y gastos por mes, y entradas y salidas de caja, de los últimos 12 meses.</span>
+          <span>Cartera por antigüedad.</span>
+          <span>
+            Ventas por línea de servicio, según cómo estén asignados los ítems en <a href={`${BASE}/conexion`}>Conexión</a>.
+          </span>
+          <span>Clientes con más ventas y clientes que más deben, con enlace a su ficha si existen como organización.</span>
+          <span>Gastos por cuenta contable, y bancos, caja y tarjetas uno por uno.</span>
+          <span>Lo que hay por cobrar y por pagar en los próximos 15 días.</span>
+          <span>Un aviso si alguna factura espera respuesta de la DIAN o fue rechazada.</span>
+        </Lista>
+        <p>
+          Cada gráfica tiene <Boton>Ver tabla</Boton> para leer las cifras exactas.
+        </p>
+      </Detalle>
+    </>
+  );
+}
+
+/* 4. Cartera ----------------------------------------------------------------- */
+
+function Cartera() {
+  return (
+    <>
+      <Lead>
+        <strong>Cartera</strong> es lo que los clientes le deben a Antídoto; <strong>Por pagar</strong>, lo que Antídoto les debe a sus proveedores. Las dos se leen por antigüedad: cuántos días lleva vencido cada documento.
+      </Lead>
+      <EscenaAntiguedad />
+      <Puntos>
+        <Punto marca="1" titulo="Totales">
+          Lo que hay por cobrar, cuánto está vencido (y qué porcentaje) y cuánto tiene más de 90 días, lo más difícil de cobrar.
+        </Punto>
+        <Punto marca="2" titulo="Antigüedad">
+          Monto y número de facturas de cada tramo: al día, 1 a 30, 31 a 60, 61 a 90 y más de 90 días.
+        </Punto>
+        <Punto marca="3" titulo="Quién debe más">
+          Los 10 clientes con más saldo, con lo que tienen vencido. En Por pagar, los proveedores.
+        </Punto>
+        <Punto marca="4" titulo="La lista">
+          Cada documento abierto con su vencimiento y días de mora, filtrable por tramo. <Boton>Descargar CSV</Boton> la baja para Excel.
+        </Punto>
+      </Puntos>
+      <Nota titulo="Cómo usarla en la semana">
+        <p>Empieza por el tramo de más de 90 días y los clientes que más deben. Para planear pagos, mira en el Resumen lo que vence en los próximos 15 días.</p>
+      </Nota>
+    </>
+  );
+}
+
+/* 5. Facturas ---------------------------------------------------------------- */
+
+function Facturas() {
+  return (
+    <>
+      <Lead>Todas las facturas de venta, de la más reciente a la más antigua, con buscador y filtros. Arriba de la tabla dice cuántas cumplen el filtro, con su total y su saldo.</Lead>
+      <EscenaFiltros />
+      <Puntos columnas={3}>
+        <Punto marca="1" titulo="Buscar">
+          Por número de factura, nombre del cliente o NIT.
+        </Punto>
+        <Punto marca="2" titulo="Fechas">
+          <Boton>Desde</Boton> y <Boton>Hasta</Boton> limitan por fecha de emisión.
+        </Punto>
+        <Punto marca="3" titulo="Estado">
+          Todas, Por cobrar, Vencidas, Pagadas, DIAN pendiente o rechazada, y Anuladas.
+        </Punto>
+      </Puntos>
+      <Detalle titulo="Qué dice cada columna">
         <Tabla
           cabeza={['Columna', 'Qué dice']}
           filas={[
-            ['Factura', 'El número y, si está vinculada a un proyecto, el código del proyecto con enlace'],
-            ['Cliente', 'El nombre y el NIT; con enlace a la ficha si el cliente existe como organización'],
+            ['Factura', 'El número y, si está vinculada a un proyecto, su código con enlace'],
+            ['Cliente', 'Nombre y NIT, con enlace a la ficha si existe como organización'],
             ['Fecha', 'La fecha de emisión'],
             ['Estado', 'Por cobrar, Vencida, Pagada, Anulada o Borrador'],
             ['DIAN', 'Aceptada, En espera o Rechazada'],
-            ['Total', 'El valor de la factura en pesos; si se emitió en otra moneda, lo dice'],
+            ['Total', 'El valor en pesos; si se emitió en otra moneda, lo dice'],
             ['Saldo', 'Lo que falta por cobrar'],
           ]}
         />
         <p>
-          La lista va por páginas. <Boton>Descargar CSV</Boton> baja la página que estás viendo.
+          La lista va por páginas y <Boton>Descargar CSV</Boton> baja la página que estás viendo.
         </p>
-        <Ir href="/admin/finanzas/facturas">Abrir Facturas</Ir>
-      </Apartado>
+      </Detalle>
+    </>
+  );
+}
 
-      <Apartado id="gastos" titulo="Gastos">
-        <p>En qué se va la plata, con el mismo selector de periodo del Resumen.</p>
-        <ul>
-          <li>Los gastos del periodo frente al periodo anterior, y la cuenta contable más grande.</li>
-          <li>Los gastos por mes.</li>
-          <li>Los proveedores con más compras, con el número de documentos.</li>
-          <li>El detalle por cuenta contable, con descarga en CSV.</li>
-        </ul>
-        <p>
-          Un gasto cuenta en el periodo por su fecha en Alegra. Los egresos que se registran directo contra una cuenta contable (sin factura de proveedor) también suman, y se ven en esa cuenta.
-        </p>
-        <Ir href="/admin/finanzas/gastos">Abrir Gastos</Ir>
-      </Apartado>
+/* 6. Gastos ------------------------------------------------------------------ */
 
-      <Apartado id="estados" titulo="Estados financieros">
-        <p>
-          Son los reportes oficiales que calcula Alegra con su contabilidad: <strong>estado de resultados</strong>, <strong>balance general</strong> y <strong>flujo de caja</strong>. Para usarlos hay que conectarlos una sola vez desde{' '}
-          <a href="#conexion">Conexión</a>; después se consultan cuando quieras.
-        </p>
-        <EscenaEstados />
-        <h3>Cómo consultar un reporte</h3>
-        <ol>
-          <li>Elige el reporte.</li>
-          <li>
-            Pon las fechas. El balance general pide solo la <Boton>Fecha de corte</Boton>; los otros dos, <Boton>Desde</Boton> y <Boton>Hasta</Boton>, con un máximo de 3 años.
-          </li>
-          <li>
-            Pulsa <Boton>Consultar</Boton>.
-          </li>
-        </ol>
-        <p>
-          El resultado sale como tabla por cuentas, con sus subtotales. Una consulta se guarda una hora para no repetirle la pregunta a Alegra; si registraste algo hace poco y quieres verlo, usa <Boton>Calcular de nuevo</Boton>.
-        </p>
-        <Nota titulo="Tablero o estados financieros">
-          <p>
-            Para saber cómo va el mes, el Resumen basta. Para una cifra que vas a presentar a un banco, a un socio o a la DIAN, usa los estados financieros: incluyen ajustes, depreciaciones, nómina y causaciones que no son facturas.
-          </p>
-        </Nota>
-        <Ir href="/admin/finanzas/estados">Abrir Estados financieros</Ir>
-      </Apartado>
+function Gastos() {
+  return (
+    <>
+      <Lead>En qué se va la plata, con el mismo selector de periodo del Resumen.</Lead>
+      <EscenaGastos />
+      <Puntos>
+        <Punto marca="1" titulo="Total y comparación">
+          Los gastos del periodo frente al anterior, y la cuenta contable más grande.
+        </Punto>
+        <Punto marca="2" titulo="Por mes">
+          Cómo se mueven los gastos mes a mes.
+        </Punto>
+        <Punto marca="3" titulo="Proveedores">
+          Los que más compras tienen, con el número de documentos.
+        </Punto>
+        <Punto marca="4" titulo="Por cuenta contable">
+          El detalle completo, con <Boton>Descargar CSV</Boton>.
+        </Punto>
+      </Puntos>
+      <p class="leccion-nota">Un gasto cuenta en el periodo por su fecha en Alegra. Los egresos registrados directo contra una cuenta, sin factura de proveedor, también suman en esa cuenta.</p>
+    </>
+  );
+}
 
-      <Apartado id="conexion" titulo="Conexión">
-        <p>La sala de máquinas de Finanzas. Solo la gestiona una persona con rol Admin (o el equipo técnico).</p>
-        <Tabla
-          cabeza={['Tarjeta', 'Para qué sirve']}
-          filas={[
-            ['Cómo conectar Alegra', 'Los pasos, mientras falte algo por configurar'],
-            [
-              'Cuenta de Alegra',
-              <>
-                Empresa, NIT y moneda que reporta Alegra, la última sincronización y <Boton>Probar conexión</Boton>
-              </>,
-            ],
-            ['Copia local', 'Cuántos documentos de cada tipo hay copiados y si el último recorrido está completo o en curso'],
-            [
-              'Avisos de Alegra (webhooks)',
-              <>
-                <Boton>Activar avisos</Boton> o <Boton>Quitar avisos</Boton>. Con ellos, una factura nueva o editada llega al panel en segundos
-              </>,
-            ],
-            [
-              'Estados financieros oficiales',
-              <>
-                <Boton>Conectar con Alegra</Boton> o <Boton>Desconectar</Boton>, y quién la conectó
-              </>,
-            ],
-            ['Facturas en el portal de clientes', 'La casilla que muestra u oculta las facturas en el portal'],
-            ['Ítems y líneas de servicio', 'A cada producto o servicio de Alegra le asignas su línea de servicio'],
-          ]}
-        />
-        <h3>Ítems y líneas de servicio</h3>
-        <p>
-          Alegra no sabe qué línea de servicio de Antídoto es cada ítem que se factura. En esta tarjeta aparecen los ítems vendidos, con el monto y el número de líneas facturadas, y a cada uno le eliges su línea. Con eso funciona la
-          gráfica de ventas por línea del Resumen; lo que no tenga línea sale como <em>Sin asignar</em>. El cambio se aplica al momento y vale también para las facturas viejas.
-        </p>
-        {gestiona && <Ir href="/admin/finanzas/conexion">Abrir Conexión</Ir>}
-      </Apartado>
+/* 7. Estados financieros ----------------------------------------------------- */
 
-      <Apartado id="cruces" titulo="Finanzas en el resto del panel">
-        <p>Con Alegra conectada, la información financiera aparece también donde ya trabajas:</p>
-        <Tabla
-          cabeza={['Dónde', 'Qué muestra', 'Qué puedes hacer']}
-          filas={[
-            ['Inicio', 'Ventas del mes, disponible en bancos y caja, y cartera vencida', 'Ir a Finanzas con un clic'],
-            ['Buscador (Ctrl + K)', 'Facturas de Alegra por número, cliente o NIT', 'Abrir la factura en Finanzas'],
-            ['Ficha de la organización', 'Facturado este año y en total, saldo por cobrar, vencido, última factura y las cinco más recientes', 'Ver en Finanzas todas sus facturas'],
-            ['Ficha del proyecto', 'Valor del proyecto, facturado, cobrado, por cobrar y lo que falta por facturar', 'Vincular facturas de la organización al proyecto, o quitarlas'],
-          ]}
-        />
-        <h3>El cruce por NIT</h3>
-        <p>
-          Una organización del panel se une con sus facturas de Alegra por el <strong>NIT</strong>. El panel lo compara sin puntos, espacios ni dígito de verificación, así que "900.123.456-7" y "900123456" son el mismo.
-        </p>
-        <EscenaNit />
-        <Nota tipo="importante" titulo="Si una organización no muestra facturas">
-          <p>Revisa que tenga NIT en su ficha y que sea el mismo con el que se factura en Alegra. Sin NIT, la tarjeta de Facturación pide agregarlo.</p>
-        </Nota>
-        <h3>Facturas de un proyecto</h3>
-        <p>
-          Alegra no sabe de proyectos, así que las facturas se vinculan a mano: en la ficha del proyecto, la tarjeta <em>Facturación</em> ofrece las 30 facturas más recientes de su organización que todavía no están en ningún proyecto (sin borradores ni anuladas). Eliges una y
-          pulsas <Boton>Vincular</Boton>; con <Boton>Quitar</Boton> se desvincula. La tarjeta suma lo facturado (con y sin impuestos), lo cobrado y lo que falta por facturar frente al valor del proyecto. Una factura vinculada muestra el
-          código del proyecto en la lista de Facturas.
-        </p>
-      </Apartado>
+function Estados() {
+  return (
+    <>
+      <Lead>
+        Los reportes oficiales que calcula Alegra con su contabilidad: <strong>estado de resultados</strong>, <strong>balance general</strong> y <strong>flujo de caja</strong>. Se conectan una vez y se consultan cuando quieras.
+      </Lead>
+      <EscenaEstados />
+      <Sub>Consultar un reporte</Sub>
+      <Puntos columnas={3}>
+        <Punto marca="1" titulo="Elige el reporte">
+          Resultados, balance o flujo de caja.
+        </Punto>
+        <Punto marca="2" titulo="Pon las fechas">
+          El balance pide la <Boton>Fecha de corte</Boton>; los otros, <Boton>Desde</Boton> y <Boton>Hasta</Boton>, hasta 3 años.
+        </Punto>
+        <Punto marca="3" titulo={<Boton>Consultar</Boton>}>
+          Sale una tabla por cuentas con subtotales. Se guarda una hora; <Boton>Calcular de nuevo</Boton> la refresca.
+        </Punto>
+      </Puntos>
+      <Nota titulo="¿Tablero o estados financieros?">
+        <p>Para saber cómo va el mes, el Resumen basta. Para una cifra que vas a presentar a un banco, a un socio o a la DIAN, usa los estados financieros: incluyen ajustes, depreciaciones, nómina y causaciones que no son facturas.</p>
+      </Nota>
+    </>
+  );
+}
 
-      <Apartado id="portal" titulo="Facturas en el portal de clientes">
-        <p>
-          El portal de clientes es donde cada empresa ve sus proyectos y entregables. Si lo enciendes, también ve sus facturas: número, fecha, total, saldo, estado (pagada, pendiente o vencida) y el botón para descargar el PDF, que se
-          le pide a Alegra en ese momento.
-        </p>
-        <EscenaPortal />
-        <ul>
-          <li>
-            Está <strong>apagado</strong> hasta que marques la casilla en Conexión.
-          </li>
-          <li>Cada cliente ve solo las facturas emitidas al NIT de su organización. No ve borradores ni facturas anuladas.</li>
-          <li>Antes de entregar el PDF, el panel vuelve a comprobar con Alegra que la factura sea de ese cliente.</li>
-        </ul>
-        <Nota tipo="importante" titulo="Antes de encenderlo">
-          <p>Revisa que cada organización tenga el NIT correcto: un NIT equivocado mostraría facturas a quien no corresponde, o ninguna.</p>
-        </Nota>
-      </Apartado>
+/* 8. En el resto del panel --------------------------------------------------- */
 
-      <Apartado id="puesta" titulo="Puesta en marcha">
-        <p>Finanzas ya está construido y apagado. Se enciende con el token de Alegra y unos pasos en el panel. Mientras tanto, la sección muestra cómo conectarla y no le consulta nada a Alegra.</p>
-        <h3>Lo que hace la gerencia</h3>
-        <ol>
-          <li>Confirmar que el plan de Alegra de Antídoto incluye la integración con otras aplicaciones (API). Sin eso, Alegra rechaza la conexión.</li>
-          <li>Con un usuario de Alegra que vea ventas, compras, pagos y bancos, sacar el token de la API en la configuración de Alegra, en la sección de integraciones.</li>
-          <li>Entregar el correo de ese usuario y el token al equipo técnico por un canal privado.</li>
-        </ol>
-        <Nota tipo="importante" titulo="El token es una llave">
-          <p>Da acceso a la información de Alegra. No lo pegues en chats grupales ni en correos con copia. Si se filtra, genera uno nuevo en Alegra y el anterior deja de servir.</p>
-        </Nota>
-        <h3>Lo que hace el equipo técnico</h3>
-        <ol start={4}>
-          <li>Guarda el correo, el token y una clave de cifrado en Vercel y vuelve a publicar el sitio.</li>
-        </ol>
-        <h3>En el panel, en Finanzas, Conexión</h3>
-        <ol start={5}>
+function EnElPanel() {
+  return (
+    <>
+      <Lead>Con Alegra conectada, las cifras aparecen también donde ya trabajas, y el cliente puede ver sus facturas en su portal.</Lead>
+      <Puntos>
+        <Punto marca={<Icono nombre="inicio" />} titulo="Inicio">
+          Ventas del mes, disponible en bancos y caja, y cartera vencida.
+        </Punto>
+        <Punto marca={<Icono nombre="buscar" />} titulo="Buscador (Ctrl + K)">
+          Encuentra facturas por número, cliente o NIT y las abre en Finanzas.
+        </Punto>
+        <Punto marca={<Icono nombre="organizaciones" />} titulo="Ficha de la organización">
+          Facturado este año y en total, saldo, vencido y las cinco facturas más recientes.
+        </Punto>
+        <Punto marca={<Icono nombre="proyectos" />} titulo="Ficha del proyecto">
+          Valor, facturado, cobrado y lo que falta por facturar. Aquí se vinculan las facturas.
+        </Punto>
+      </Puntos>
+      <Sub>Todo se une por el NIT</Sub>
+      <EscenaNit />
+      <Nota tipo="importante" titulo="Si una organización no muestra facturas">
+        <p>Revisa que tenga NIT en su ficha y que sea el mismo con el que se factura en Alegra. Puntos, espacios y dígito de verificación no importan.</p>
+      </Nota>
+      <Detalle titulo="Vincular facturas a un proyecto">
+        <p>
+          Alegra no sabe de proyectos, así que se vinculan a mano. En la ficha del proyecto, la tarjeta <em>Facturación</em> ofrece las 30 facturas más recientes de su organización que no están en ningún proyecto (sin borradores ni
+          anuladas). Eliges una y pulsas <Boton>Vincular</Boton>; <Boton>Quitar</Boton> la desvincula. Una factura vinculada muestra el código del proyecto en Facturas.
+        </p>
+      </Detalle>
+      <Sub>Facturas en el portal de clientes</Sub>
+      <EscenaPortal />
+      <Puntos columnas={3}>
+        <Punto marca="1" titulo="Apagado de entrada">
+          Se enciende con la casilla en Conexión.
+        </Punto>
+        <Punto marca="2" titulo="Solo lo suyo">
+          Cada cliente ve las facturas emitidas al NIT de su organización, sin borradores ni anuladas.
+        </Punto>
+        <Punto marca="3" titulo="PDF comprobado">
+          Antes de entregarlo, el panel vuelve a confirmar con Alegra que la factura es de ese cliente.
+        </Punto>
+      </Puntos>
+      <Nota tipo="importante" titulo="Antes de encenderlo">
+        <p>Revisa el NIT de cada organización: uno equivocado mostraría facturas a quien no corresponde, o ninguna.</p>
+      </Nota>
+    </>
+  );
+}
+
+/* 9. Conexión y puesta en marcha --------------------------------------------- */
+
+function Conexion() {
+  return (
+    <>
+      <Lead>La sala de máquinas de Finanzas. Solo la gestionan Admin y el equipo técnico. Hoy Finanzas está construido y apagado: se enciende una vez con estos pasos.</Lead>
+      <EscenaPuesta />
+      <Nota tipo="importante" titulo="El token es una llave">
+        <p>Da acceso a la información de Alegra. No lo pegues en chats grupales ni en correos con copia. Si se filtra, genera uno nuevo en Alegra y el anterior deja de servir.</p>
+      </Nota>
+      <Sub>Lo que hay en Conexión</Sub>
+      <Puntos>
+        <Punto marca="1" titulo="Cuenta de Alegra">
+          Empresa, NIT y moneda, la última sincronización y <Boton>Probar conexión</Boton>.
+        </Punto>
+        <Punto marca="2" titulo="Copia local">
+          Cuántos documentos hay de cada tipo y si el recorrido está completo o en curso.
+        </Punto>
+        <Punto marca="3" titulo="Avisos de Alegra">
+          <Boton>Activar avisos</Boton> o <Boton>Quitar avisos</Boton>.
+        </Punto>
+        <Punto marca="4" titulo="Estados financieros">
+          <Boton>Conectar con Alegra</Boton> o <Boton>Desconectar</Boton>, y quién la conectó.
+        </Punto>
+        <Punto marca="5" titulo="Facturas en el portal">
+          La casilla que las muestra u oculta.
+        </Punto>
+        <Punto marca="6" titulo="Ítems y líneas de servicio">
+          A cada ítem vendido le eliges su línea; lo que no tenga sale como <em>Sin asignar</em>. Vale también para las facturas viejas.
+        </Punto>
+      </Puntos>
+      <Detalle titulo="Los pasos con detalle">
+        <ol class="lista-manual">
+          <li>Confirmar que el plan de Alegra incluye la integración con otras aplicaciones (API). Sin eso, Alegra rechaza la conexión.</li>
+          <li>Con un usuario de Alegra que vea ventas, compras, pagos y bancos, sacar el token en la configuración de Alegra, sección de integraciones, y entregarlo con el correo del usuario al equipo técnico por un canal privado.</li>
+          <li>El equipo técnico guarda el correo, el token y una clave de cifrado en Vercel y vuelve a publicar.</li>
           <li>
             <Boton>Probar conexión</Boton>: debe aparecer el nombre y el NIT de Antídoto.
           </li>
@@ -394,91 +434,103 @@ export default function CapituloFinanzas() {
             <Boton>Activar avisos</Boton>.
           </li>
           <li>
-            <Boton>Conectar con Alegra</Boton> en Estados financieros oficiales. Alegra abre su página para que inicies sesión y autorices; al aceptar vuelves solo al panel. Alegra pide permiso de propietario de la cuenta, aunque el panel
-            solo lee.
+            <Boton>Conectar con Alegra</Boton>: Alegra abre su página, inicias sesión y autorizas, y vuelves solo al panel. Pide permiso de propietario de la cuenta, aunque el panel solo lee.
           </li>
-          <li>En Ítems y líneas de servicio, asignar cada ítem a su línea.</li>
-          <li>Revisar el NIT de las organizaciones y, si se quiere, encender las facturas en el portal de clientes.</li>
+          <li>Asignar cada ítem a su línea, revisar el NIT de las organizaciones y, si se quiere, encender las facturas en el portal.</li>
         </ol>
-      </Apartado>
-
-      <Apartado id="preguntas" titulo="Preguntas frecuentes">
-        <div class="preguntas-manual">
-          <details>
-            <summary>¿Por qué el resultado aproximado no coincide con el estado de resultados?</summary>
-            <p>El tablero resta los gastos de las ventas con los documentos copiados. La contabilidad incluye además ajustes, depreciaciones, nómina y causaciones que no son facturas. Para decisiones contables, usa Estados financieros.</p>
-          </details>
-          <details>
-            <summary>Registré un pago en Alegra y no aparece.</summary>
-            <p>Los pagos no tienen aviso. Pulsa Sincronizar ahora, o espera a la sincronización de cada 10 minutos con el panel abierto.</p>
-          </details>
-          <details>
-            <summary>Una organización no muestra facturas.</summary>
-            <p>Revisa que tenga NIT en su ficha y que sea el mismo de Alegra. El panel lo compara sin puntos ni dígito de verificación.</p>
-          </details>
-          <details>
-            <summary>¿Puedo cambiar algo de Alegra desde el panel?</summary>
-            <p>No. Todo cambio se hace en Alegra y llega al panel con la siguiente sincronización.</p>
-          </details>
-          <details>
-            <summary>El día 1 la comparación dice un porcentaje enorme.</summary>
-            <p>"Este mes" se compara con los mismos días del mes anterior. El día 1 es un solo día contra un solo día, y cualquier diferencia se ve enorme. La comparación se vuelve útil a medida que avanza el mes.</p>
-          </details>
-          <details>
-            <summary>Dice que la copia no está completa.</summary>
-            <p>Pasa la primera vez o después de mucho tiempo sin abrir el panel. Pulsa Sincronizar ahora un par de veces, con un minuto entre una y otra, hasta que el aviso desaparezca.</p>
-          </details>
-          <details>
-            <summary>¿Quién más del equipo puede ver estas cifras?</summary>
-            <p>Solo las personas con rol Admin y el equipo técnico. Los demás roles no ven Finanzas en ninguna parte del panel.</p>
-          </details>
-        </div>
-      </Apartado>
-
-      <Apartado id="glosario" titulo="Glosario">
-        <dl class="glosario">
-          <dt>Cartera</dt>
-          <dd>Lo que los clientes deben por facturas abiertas.</dd>
-          <dt>Vencida</dt>
-          <dd>Factura o documento cuya fecha de pago ya pasó y sigue con saldo.</dd>
-          <dt>Antigüedad</dt>
-          <dd>Días que lleva vencido un documento, agrupados en tramos de 30.</dd>
-          <dt>Recaudo</dt>
-          <dd>Pagos recibidos de clientes en el periodo.</dd>
-          <dt>Egreso</dt>
-          <dd>Pago que hace Antídoto a un proveedor o a una cuenta de gasto.</dd>
-          <dt>Documento soporte</dt>
-          <dd>Compra a quien no factura electrónicamente, registrada en Alegra.</dd>
-          <dt>Nota crédito</dt>
-          <dd>Documento que anula o rebaja una factura. Se resta de las ventas.</dd>
-          <dt>Estado DIAN</dt>
-          <dd>Aceptada, En espera o Rechazada, según la respuesta de la DIAN a la factura electrónica.</dd>
-          <dt>Sincronización</dt>
-          <dd>Traer al panel lo último de Alegra.</dd>
-          <dt>Avisos (webhooks)</dt>
-          <dd>Mensajes que Alegra le manda al panel cuando cambia una factura.</dd>
-          <dt>Token</dt>
-          <dd>La llave que Alegra le da a un usuario para que otra aplicación lea su información.</dd>
-        </dl>
-      </Apartado>
-
-      <Apartado id="fallas" titulo="Si algo falla">
-        <p>Cuando algo sale mal, el panel lo dice con un mensaje. Estos son los posibles y qué hacer con cada uno:</p>
-        <Tabla
-          cabeza={['Mensaje', 'Qué hacer']}
-          filas={[
-            ['Alegra todavía no está conectada', 'Faltan el correo y el token en Vercel. Ver Puesta en marcha.'],
-            ['Alegra rechazó el correo o el token', 'El token se renovó o el usuario cambió. Saca un token nuevo y pásaselo al equipo técnico.'],
-            ['La cuenta está suspendida o el plan no incluye la integración', 'Revisa el plan y los pagos de la cuenta de Alegra.'],
-            ['El usuario de Alegra no tiene permiso', 'Dale a ese usuario permiso para ver ventas, compras, pagos y bancos.'],
-            ['Se alcanzó el límite de 150 consultas por minuto', 'Nada: sigue sola en el próximo minuto.'],
-            ['Alegra está en mantenimiento o no respondió a tiempo', 'Intenta más tarde. Lo ya copiado se sigue viendo.'],
-            ['Ya hay una sincronización en curso', 'Espera un momento y recarga la página.'],
-            ['Los estados financieros piden conectar de nuevo', 'La autorización venció o se revocó en Alegra. Pulsa Conectar con Alegra en Conexión.'],
-          ]}
-        />
-        <p>Si el problema sigue, escríbele al equipo técnico con una captura de la pantalla y la hora en que pasó.</p>
-      </Apartado>
+      </Detalle>
     </>
   );
 }
+
+/* 10. Dudas y errores -------------------------------------------------------- */
+
+const DUDAS: [string, string][] = [
+  ['¿Por qué el resultado aproximado no coincide con el estado de resultados?', 'El tablero resta gastos de ventas con los documentos copiados. La contabilidad incluye además ajustes, depreciaciones, nómina y causaciones. Para decisiones contables, usa Estados financieros.'],
+  ['Registré un pago en Alegra y no aparece.', 'Los pagos no tienen aviso. Pulsa Sincronizar ahora o espera la sincronización de cada 10 minutos con el panel abierto.'],
+  ['Una organización no muestra facturas.', 'Revisa que tenga NIT en su ficha y que sea el mismo de Alegra.'],
+  ['¿Puedo cambiar algo de Alegra desde el panel?', 'No. Todo cambio se hace en Alegra y llega al panel con la siguiente sincronización.'],
+  ['El día 1 la comparación dice un porcentaje enorme.', '"Este mes" se compara con los mismos días del mes anterior: el día 1 es un día contra un día. La comparación se vuelve útil a medida que avanza el mes.'],
+  ['Dice que la copia no está completa.', 'Pasa la primera vez o tras mucho tiempo sin abrir el panel. Pulsa Sincronizar ahora un par de veces, con un minuto entre una y otra.'],
+];
+
+const ERRORES: [string, string][] = [
+  ['Alegra todavía no está conectada', 'Faltan el correo y el token en Vercel. Ver Conexión y puesta en marcha.'],
+  ['Alegra rechazó el correo o el token', 'El token se renovó o el usuario cambió. Saca uno nuevo y pásaselo al equipo técnico.'],
+  ['La cuenta está suspendida o el plan no incluye la integración', 'Revisa el plan y los pagos de la cuenta de Alegra.'],
+  ['El usuario de Alegra no tiene permiso', 'Dale permiso para ver ventas, compras, pagos y bancos.'],
+  ['Se alcanzó el límite de 150 consultas por minuto', 'Nada: sigue sola en el próximo minuto.'],
+  ['Alegra está en mantenimiento o no respondió a tiempo', 'Intenta más tarde. Lo ya copiado se sigue viendo.'],
+  ['Ya hay una sincronización en curso', 'Espera un momento y recarga la página.'],
+  ['Los estados financieros piden conectar de nuevo', 'La autorización venció o se revocó. Pulsa Conectar con Alegra en Conexión.'],
+];
+
+const GLOSARIO: [string, string][] = [
+  ['Cartera', 'Lo que los clientes deben por facturas abiertas.'],
+  ['Vencida', 'Documento cuya fecha de pago ya pasó y sigue con saldo.'],
+  ['Antigüedad', 'Días que lleva vencido un documento, en tramos de 30.'],
+  ['Recaudo', 'Pagos recibidos de clientes en el periodo.'],
+  ['Egreso', 'Pago que hace Antídoto a un proveedor o a una cuenta de gasto.'],
+  ['Documento soporte', 'Compra a quien no factura electrónicamente.'],
+  ['Nota crédito', 'Documento que anula o rebaja una factura. Se resta de las ventas.'],
+  ['Estado DIAN', 'Aceptada, En espera o Rechazada, según la respuesta de la DIAN.'],
+  ['Sincronización', 'Traer al panel lo último de Alegra.'],
+  ['Avisos (webhooks)', 'Mensajes que Alegra le manda al panel cuando cambia una factura.'],
+  ['Token', 'La llave que Alegra le da a un usuario para que otra aplicación lea su información.'],
+];
+
+function Dudas() {
+  return (
+    <>
+      <Lead>Respuestas rápidas, qué hacer con cada mensaje de error y las palabras del módulo. Si el problema sigue, escríbele al equipo técnico con una captura y la hora en que pasó.</Lead>
+      <Sub>Preguntas frecuentes</Sub>
+      <div class="preguntas-manual">
+        {DUDAS.map(([p, r]) => (
+          <details>
+            <summary>{p}</summary>
+            <p>{r}</p>
+          </details>
+        ))}
+      </div>
+      <Sub>Si aparece un mensaje</Sub>
+      <Bloque class="errores">
+        <ul>
+          {ERRORES.map(([m, q], i) => (
+            <li style={v(i)}>
+              <strong>{m}</strong>
+              <span>{q}</span>
+            </li>
+          ))}
+        </ul>
+      </Bloque>
+      <Sub>Glosario</Sub>
+      <dl class="glosario">
+        {GLOSARIO.map(([t, d]) => (
+          <div>
+            <dt>{t}</dt>
+            <dd>{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+/* Lecciones ------------------------------------------------------------------ */
+
+const gestion = { permiso: 'finanzas.gestionar' } as const;
+
+export const lecciones: Leccion[] = [
+  { id: 'que-es', titulo: 'Qué es y qué alcance tiene', resumen: 'Qué preguntas responde, qué hace y qué no, y quién lo ve.', icono: 'finanzas', Contenido: QueEs },
+  { id: 'datos', titulo: 'Cómo llegan los datos', resumen: 'La copia del panel y las tres vías que la mantienen al día.', icono: 'sistema', Contenido: Datos },
+  { id: 'resumen', titulo: 'Resumen', resumen: 'El periodo, las cifras del periodo y la foto de hoy.', icono: 'grafica', pantalla: { href: '/admin/finanzas', texto: 'Abrir el Resumen' }, Contenido: Resumen },
+  { id: 'cartera', titulo: 'Cartera y Por pagar', resumen: 'Quién debe, a quién se le debe y desde hace cuánto.', icono: 'personas', pantalla: { href: '/admin/finanzas/cartera', texto: 'Abrir Cartera' }, Contenido: Cartera },
+  { id: 'facturas', titulo: 'Facturas', resumen: 'Buscar y filtrar todas las facturas de venta.', icono: 'buscar', pantalla: { href: '/admin/finanzas/facturas', texto: 'Abrir Facturas' }, Contenido: Facturas },
+  { id: 'gastos', titulo: 'Gastos', resumen: 'En qué se va la plata, por cuenta y por proveedor.', icono: 'descargar', pantalla: { href: '/admin/finanzas/gastos', texto: 'Abrir Gastos' }, Contenido: Gastos },
+  { id: 'estados', titulo: 'Estados financieros', resumen: 'Los reportes oficiales que calcula Alegra.', icono: 'aprobacion', pantalla: { href: '/admin/finanzas/estados', texto: 'Abrir Estados financieros' }, Contenido: Estados },
+  { id: 'en-el-panel', titulo: 'En el resto del panel y el portal', resumen: 'Inicio, buscador, fichas, el cruce por NIT y el portal de clientes.', icono: 'organizaciones', Contenido: EnElPanel },
+  { id: 'conexion', titulo: 'Conexión y puesta en marcha', resumen: 'Encender Finanzas y lo que se ajusta en Conexión.', icono: 'ajustes', pantalla: { href: '/admin/finanzas/conexion', texto: 'Abrir Conexión', ...gestion }, Contenido: Conexion },
+  { id: 'dudas', titulo: 'Dudas, errores y glosario', resumen: 'Respuestas rápidas y qué hacer con cada mensaje.', icono: 'mas', Contenido: Dudas },
+];
+
+export { Portada };
