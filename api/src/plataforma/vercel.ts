@@ -40,6 +40,9 @@ const OPCIONALES = [
   'GITHUB_OAUTH_SECRET',
   'MISIONES_URL',
   'MISIONES_SECRETO',
+  'ALEGRA_EMAIL',
+  'ALEGRA_TOKEN',
+  'FINANZAS_CLAVE',
 ] as const;
 
 type Variables = Omit<Env, 'DB' | 'ASSETS' | 'MEDIOS' | 'ARCHIVOS' | 'SUBIDA'>;

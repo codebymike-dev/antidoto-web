@@ -21,6 +21,10 @@ export const PERMISOS = [
   'misiones.ver',
   /** Entrar a la plataforma de misiones como superadmin y enlazar o crear empresas allá. */
   'misiones.gestionar',
+  /** Tablero financiero con los datos de Alegra (solo lectura: el panel nunca escribe en Alegra). */
+  'finanzas.ver',
+  /** Conexión con Alegra: sincronizar, webhooks, reportes oficiales, mapa de ítems y facturas en el portal. */
+  'finanzas.gestionar',
   /** Supresión de datos personales (Ley 1581): leads, contactos y conversaciones. */
   'datos.suprimir',
   'equipo.gestionar',

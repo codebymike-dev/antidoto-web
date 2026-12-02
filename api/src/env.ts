@@ -54,6 +54,17 @@ export interface Env {
   MISIONES_URL?: string;
   /** Secreto compartido con la plataforma de misiones (PANEL_SHARED_SECRET allá), de 32 caracteres o más. */
   MISIONES_SECRETO?: string;
+  /**
+   * Alegra (contabilidad), solo lectura: correo y token de un usuario de la empresa (Configuración >
+   * API - Integraciones con otros sistemas). Con los dos se activa Finanzas en el panel (src/finanzas/).
+   */
+  ALEGRA_EMAIL?: string;
+  ALEGRA_TOKEN?: string;
+  /**
+   * Clave para cifrar en la base los tokens OAuth de los reportes oficiales de Alegra (servidor MCP),
+   * de 32 caracteres o más. Sin ella, los estados financieros no se pueden conectar.
+   */
+  FINANZAS_CLAVE?: string;
 }
 
 /** Subida directa del navegador al almacenamiento (Vercel Blob), con una URL firmada para una sola clave. */

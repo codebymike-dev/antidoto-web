@@ -744,3 +744,236 @@ export const aprobaciones = sqliteTable(
   (t) => [index('aprobaciones_creado').on(t.creado)],
 );
 export type Aprobacion = typeof aprobaciones.$inferSelect;
+
+// Finanzas (Alegra) ------------------------------------------------------------------
+// Copia de solo lectura de lo que hay en Alegra, para que el tablero no dependa de su límite de
+// 150 peticiones por minuto ni de páginas de 30 registros. Los ids son los de Alegra, siempre como
+// texto (Alegra está pasando sus ids a UUID v7). Los montos van en la moneda de la empresa (COP):
+// un documento en otra moneda se convierte con su tasa de cambio. `pasada` es la vuelta completa de
+// la sincronización en la que se vio el documento por última vez (src/finanzas/sincronizar.ts).
+
+export const finFacturas = sqliteTable(
+  'fin_facturas',
+  {
+    id: text('id').primaryKey(),
+    numero: text('numero'),
+    /** AAAA-MM-DD */
+    fecha: text('fecha'),
+    vence: text('vence'),
+    /** open | closed | void | draft */
+    estado: text('estado').notNull(),
+    clienteId: text('cliente_id'),
+    clienteNombre: text('cliente_nombre'),
+    /** Identificación del cliente solo con dígitos y sin dígito de verificación (se cruza con organizaciones.nit). */
+    clienteNit: text('cliente_nit'),
+    /** Base antes de impuestos (precio por cantidad menos descuentos). */
+    subtotal: real('subtotal').notNull(),
+    total: real('total').notNull(),
+    pagado: real('pagado').notNull(),
+    saldo: real('saldo').notNull(),
+    moneda: text('moneda'),
+    vendedor: text('vendedor'),
+    centroCosto: text('centro_costo'),
+    /** Estado ante la DIAN tal como lo informa Alegra (por ejemplo STAMPED_AND_ACCEPTED), o null. */
+    estadoDian: text('estado_dian'),
+    pasada: integer('pasada').notNull(),
+    actualizado: integer('actualizado').notNull(),
+  },
+  (t) => [index('fin_facturas_fecha').on(t.fecha), index('fin_facturas_estado').on(t.estado, t.vence), index('fin_facturas_nit').on(t.clienteNit)],
+);
+
+/** Líneas de las facturas de venta: para las ventas por línea de servicio (mapa de ítems). */
+export const finLineas = sqliteTable(
+  'fin_lineas',
+  {
+    facturaId: text('factura_id')
+      .notNull()
+      .references(() => finFacturas.id, { onDelete: 'cascade' }),
+    orden: integer('orden').notNull(),
+    itemId: text('item_id'),
+    nombre: text('nombre'),
+    subtotal: real('subtotal').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.facturaId, t.orden] }), index('fin_lineas_item').on(t.itemId)],
+);
+
+/** Facturas de proveedor y documentos soporte. */
+export const finCompras = sqliteTable(
+  'fin_compras',
+  {
+    id: text('id').primaryKey(),
+    numero: text('numero'),
+    fecha: text('fecha'),
+    vence: text('vence'),
+    /** open | closed | void */
+    estado: text('estado').notNull(),
+    proveedorId: text('proveedor_id'),
+    proveedorNombre: text('proveedor_nombre'),
+    proveedorNit: text('proveedor_nit'),
+    subtotal: real('subtotal').notNull(),
+    total: real('total').notNull(),
+    pagado: real('pagado').notNull(),
+    saldo: real('saldo').notNull(),
+    moneda: text('moneda'),
+    centroCosto: text('centro_costo'),
+    pasada: integer('pasada').notNull(),
+    actualizado: integer('actualizado').notNull(),
+  },
+  (t) => [index('fin_compras_fecha').on(t.fecha), index('fin_compras_estado').on(t.estado, t.vence)],
+);
+
+/** Pagos recibidos (in) y egresos (out). */
+export const finPagos = sqliteTable(
+  'fin_pagos',
+  {
+    id: text('id').primaryKey(),
+    tipo: text('tipo', { enum: ['in', 'out'] }).notNull(),
+    numero: text('numero'),
+    fecha: text('fecha'),
+    /** open | void */
+    estado: text('estado').notNull(),
+    metodo: text('metodo'),
+    contactoId: text('contacto_id'),
+    contactoNombre: text('contacto_nombre'),
+    cuentaId: text('cuenta_id'),
+    cuentaNombre: text('cuenta_nombre'),
+    monto: real('monto').notNull(),
+    /** JSON: ids de las facturas de venta (in) o de compra (out) que paga. */
+    documentos: text('documentos'),
+    pasada: integer('pasada').notNull(),
+    actualizado: integer('actualizado').notNull(),
+  },
+  (t) => [index('fin_pagos_fecha').on(t.tipo, t.fecha)],
+);
+
+/**
+ * Gasto por cuenta contable: las cuentas (y los productos) de cada compra y los pagos que van
+ * directo a una cuenta, sin factura de proveedor. Se reemplazan junto con su documento.
+ */
+export const finGastos = sqliteTable(
+  'fin_gastos',
+  {
+    origen: text('origen', { enum: ['compra', 'pago'] }).notNull(),
+    origenId: text('origen_id').notNull(),
+    orden: integer('orden').notNull(),
+    fecha: text('fecha'),
+    cuentaId: text('cuenta_id'),
+    cuenta: text('cuenta'),
+    subtotal: real('subtotal').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.origen, t.origenId, t.orden] }), index('fin_gastos_fecha').on(t.fecha)],
+);
+
+/** Notas crédito de venta (restan de las ventas del mes en que se hacen). */
+export const finNotas = sqliteTable(
+  'fin_notas',
+  {
+    id: text('id').primaryKey(),
+    numero: text('numero'),
+    fecha: text('fecha'),
+    estado: text('estado').notNull(),
+    clienteId: text('cliente_id'),
+    clienteNombre: text('cliente_nombre'),
+    clienteNit: text('cliente_nit'),
+    subtotal: real('subtotal').notNull(),
+    total: real('total').notNull(),
+    pasada: integer('pasada').notNull(),
+    actualizado: integer('actualizado').notNull(),
+  },
+  (t) => [index('fin_notas_fecha').on(t.fecha)],
+);
+
+/** Cuentas de banco, caja y tarjetas de crédito con su saldo (se leen completas en cada sincronización). */
+export const finCuentas = sqliteTable('fin_cuentas', {
+  id: text('id').primaryKey(),
+  nombre: text('nombre').notNull(),
+  numero: text('numero'),
+  /** bank | cash | credit-card */
+  tipo: text('tipo').notNull(),
+  estado: text('estado').notNull(),
+  saldo: real('saldo'),
+  actualizado: integer('actualizado').notNull(),
+});
+
+/** Avance de la sincronización por recurso de Alegra. */
+export const finSincronizacion = sqliteTable('fin_sincronizacion', {
+  recurso: text('recurso').primaryKey(),
+  /** Posición (start) dentro de la pasada en curso. */
+  cursor: integer('cursor').notNull().default(0),
+  pasada: integer('pasada').notNull().default(1),
+  /** Total de registros que informó Alegra en la última página (metadata.total). */
+  total: integer('total'),
+  pasadaCompleta: integer('pasada_completa'),
+  error: text('error'),
+  actualizado: integer('actualizado').notNull(),
+});
+
+/** Avisos de los webhooks de Alegra: solo dicen qué documento volver a leer. */
+export const finEventos = sqliteTable(
+  'fin_eventos',
+  {
+    id: text('id').primaryKey(),
+    recurso: text('recurso', { enum: ['factura', 'compra'] }).notNull(),
+    recursoId: text('recurso_id').notNull(),
+    borrado: integer('borrado', { mode: 'boolean' }).notNull().default(false),
+    recibido: integer('recibido').notNull(),
+    procesado: integer('procesado'),
+  },
+  (t) => [index('fin_eventos_pendientes').on(t.procesado, t.recibido)],
+);
+
+/** Suscripciones a webhooks creadas desde el panel, con el secreto de firma que Alegra muestra una sola vez. */
+export const finSuscripciones = sqliteTable('fin_suscripciones', {
+  id: text('id').primaryKey(),
+  evento: text('evento').notNull(),
+  secreto: text('secreto').notNull(),
+  creado: integer('creado').notNull(),
+  autor: text('autor').notNull(),
+});
+
+/** Ítem de Alegra a línea de servicio del sitio, para las ventas por línea. */
+export const finItemsServicio = sqliteTable('fin_items_servicio', {
+  itemId: text('item_id').primaryKey(),
+  servicio: text('servicio', { enum: SERVICIOS }).notNull(),
+  actualizado: integer('actualizado').notNull(),
+  autor: text('autor').notNull(),
+});
+
+/** Facturas de venta vinculadas a un proyecto (Alegra no sabe de proyectos). */
+export const finFacturaProyecto = sqliteTable(
+  'fin_factura_proyecto',
+  {
+    facturaId: text('factura_id').primaryKey(),
+    proyectoId: text('proyecto_id')
+      .notNull()
+      .references(() => proyectos.id, { onDelete: 'cascade' }),
+    creado: integer('creado').notNull(),
+    autor: text('autor').notNull(),
+  },
+  (t) => [index('fin_fp_proyecto').on(t.proyectoId)],
+);
+
+/**
+ * Datos sueltos de la conexión: la empresa de Alegra, el cliente OAuth del servidor MCP, los tokens
+ * (cifrados con FINANZAS_CLAVE), los estados de un inicio de sesión en curso y el candado de la
+ * sincronización. `expira` sirve para los estados y el candado.
+ */
+export const finKv = sqliteTable('fin_kv', {
+  clave: text('clave').primaryKey(),
+  valor: text('valor').notNull(),
+  expira: integer('expira'),
+  actualizado: integer('actualizado').notNull(),
+});
+
+/** Reportes oficiales del servidor MCP ya pedidos (estado de resultados, balance, flujo de caja). */
+export const finReportes = sqliteTable('fin_reportes', {
+  clave: text('clave').primaryKey(),
+  datos: text('datos').notNull(),
+  creado: integer('creado').notNull(),
+});
+export type FinFactura = typeof finFacturas.$inferSelect;
+export type FinCompra = typeof finCompras.$inferSelect;
+export type FinPago = typeof finPagos.$inferSelect;
+export type FinNota = typeof finNotas.$inferSelect;
+export type FinCuenta = typeof finCuentas.$inferSelect;
+export type FinGasto = typeof finGastos.$inferSelect;
