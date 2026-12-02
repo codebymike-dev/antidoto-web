@@ -25,6 +25,7 @@ const TRAZOS: Record<string, string> = {
   externo: 'M11 4h5v5M16 4l-7 7M14 12v4H4V6h4',
   descargar: 'M10 3v10M6 9l4 4 4-4M4 16h12',
   mas: 'M10 4v12M4 10h12',
+  manual: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H16v11H5.5A1.5 1.5 0 0 0 4 15.5zM4 15.5A1.5 1.5 0 0 0 5.5 17H16M7 6.5h6M7 9h4',
 };
 
 export function Icono({ nombre, class: clase }: { nombre: string; class?: string }) {

@@ -1,7 +1,7 @@
 ---
 // Servicios: columna de introducción y una tarjeta ancha por servicio con afiche vertical.
 import { Image } from 'astro:assets';
-import salon from '../../assets/fotos/formacion-grupo-salon.jpg';
+import huerta from '../../assets/fotos/formacion-huerta.jpg';
 import grabacion from '../../assets/fotos/grabacion.jpg';
 import almuerzo from '../../assets/fotos/catering-almuerzo-platos.jpg';
 import figura from '../../assets/fotos/figura-piezas.jpg';
@@ -16,7 +16,7 @@ interface Props {
 const { locale } = Astro.props;
 const h = t(locale).inicio.servicios;
 const AFICHES = {
-  formaciones: [salon, 'center'],
+  formaciones: [huerta, 'center 60%'],
   audiovisual: [grabacion, 'center'],
   catering: [almuerzo, 'center'],
   diseno: [figura, 'center'],

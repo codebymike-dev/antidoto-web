@@ -73,7 +73,7 @@ export default function Finanzas({ params }: { params: string[] }) {
         descripcion={
           <>
             Datos de Alegra, de solo lectura.
-            {e?.configurada && (ultima ? ` Última sincronización ${hace(ultima)}.` : ' Todavía no se ha sincronizado.')}
+            {e?.configurada && (ultima ? ` Última sincronización ${hace(ultima)}.` : ' Todavía no se ha sincronizado.')} <a href="/admin/manual/finanzas">Cómo funciona</a>
           </>
         }
         acciones={

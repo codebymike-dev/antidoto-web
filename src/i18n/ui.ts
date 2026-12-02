@@ -451,7 +451,7 @@ export const ui = {
             cifras: [['3', 'idiomas']],
             cotizar: 'Cotizar formación',
             afiche: 'Formaciones',
-            alt: 'Grupo grande en un salón saludando alrededor de la mesa con el modelo de bloques que construyeron',
+            alt: 'Grupo sembrando en una huerta durante una actividad al aire libre',
           },
           audiovisual: {
             resumen: 'Videos que explican, capacitan y representan a tu empresa.',
@@ -944,7 +944,7 @@ export const ui = {
             cifras: [['3', 'languages']],
             cotizar: 'Quote training',
             afiche: 'Training',
-            alt: 'Large group in a meeting room waving around the table with the block model they built',
+            alt: 'Group planting in a vegetable garden during an outdoor activity',
           },
           audiovisual: {
             resumen: 'Videos that explain, train and represent your company.',
@@ -1441,7 +1441,7 @@ export const ui = {
             cifras: [['3', 'idiomas']],
             cotizar: 'Orçamento de treinamento',
             afiche: 'Treinamentos',
-            alt: 'Grupo grande em uma sala acenando em volta da mesa com o modelo de blocos que construíram',
+            alt: 'Grupo plantando em uma horta durante uma atividade ao ar livre',
           },
           audiovisual: {
             resumen: 'Vídeos que explicam, capacitam e representam sua empresa.',
