@@ -1,16 +1,25 @@
 // Capítulos del manual del panel. Cada capítulo explica un módulo y solo lo ve quien tiene el
-// permiso de ese módulo. El contenido se carga aparte, al abrir el capítulo.
+// permiso de ese módulo. El contenido se carga aparte, al abrir el capítulo, y va por lecciones
+// cortas (/admin/manual/<capitulo>/<leccion>), no en una sola página larga.
 import type { ComponentType } from 'preact';
 import type { Permiso } from '@api/permisos';
 
-export interface Apartado {
+/** Una lección: una pantalla corta del capítulo, con su escena y lo esencial. */
+export interface Leccion {
   id: string;
   titulo: string;
+  /** Una frase: qué se aprende. Va en la tarjeta de la portada y bajo el título. */
+  resumen: string;
+  icono: string;
+  /** Pantalla del panel que explica, si hay una, con el permiso para entrar a ella. */
+  pantalla?: { href: string; texto: string; permiso?: Permiso };
+  Contenido: ComponentType;
 }
 
 export interface ModuloCapitulo {
-  apartados: Apartado[];
-  default: ComponentType;
+  /** Lo que va arriba en la portada del capítulo: el módulo en un vistazo. */
+  Portada: ComponentType;
+  lecciones: Leccion[];
 }
 
 export interface Capitulo {

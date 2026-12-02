@@ -1,18 +1,59 @@
-// Piezas de texto del manual: apartados con su ancla, notas, tablas y enlaces a la pantalla.
-import type { ComponentChildren } from 'preact';
+// Piezas de texto de las lecciones: entrada, puntos clave en tarjetas, detalle plegable, notas,
+// tablas y nombres de botones. El texto largo va plegado en Detalle para que cada lección se lea
+// de un vistazo.
+import { toChildArray, type ComponentChildren, type JSX } from 'preact';
+import { Bloque } from './escena';
 
-export function Apartado({ id, titulo, children }: { id: string; titulo: string; children: ComponentChildren }) {
+const v = (i: number): JSX.CSSProperties => ({ '--i': i }) as JSX.CSSProperties;
+
+/** La idea de la lección en una o dos frases, en letra grande. */
+export const Lead = ({ children }: { children: ComponentChildren }) => <p class="leccion-lead">{children}</p>;
+
+/** Subtítulo dentro de una lección. */
+export const Sub = ({ children }: { children: ComponentChildren }) => <h2 class="leccion-sub">{children}</h2>;
+
+/** Tarjetas de puntos clave, numeradas, que entran en escalera. */
+export function Puntos({ children, columnas = 2 }: { children: ComponentChildren; columnas?: 2 | 3 | 4 }) {
   return (
-    <section class="apartado" id={id} data-apartado aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`} tabIndex={-1}>
-        {titulo}
-      </h2>
-      {children}
-    </section>
+    <Bloque class={`puntos puntos-${columnas}`}>
+      <ul>
+        {toChildArray(children).map((c, i) => (
+          <li style={v(i)}>{c}</li>
+        ))}
+      </ul>
+    </Bloque>
   );
 }
 
-/** Recuadro de aviso dentro del texto: "importante" para lo que evita errores, "consejo" para atajos. */
+/** Contenido de una tarjeta de Puntos: marca (número o palabra corta), título y texto. */
+export function Punto({ marca, titulo, tono, children }: { marca?: ComponentChildren; titulo: ComponentChildren; tono?: 'cian' | 'exito' | 'alerta' | 'peligro'; children?: ComponentChildren }) {
+  return (
+    <div class={`punto${tono ? ` punto-${tono}` : ''}`}>
+      {marca !== undefined && (
+        <span class="punto-marca" aria-hidden="true">
+          {marca}
+        </span>
+      )}
+      <strong class="punto-titulo">{titulo}</strong>
+      {children && <div class="punto-texto">{children}</div>}
+    </div>
+  );
+}
+
+/** Lo que no hace falta para empezar: plegado, se abre si se quiere el detalle. */
+export function Detalle({ titulo, children }: { titulo: string; children: ComponentChildren }) {
+  return (
+    <details class="detalle">
+      <summary>
+        <span>{titulo}</span>
+        <span class="detalle-signo" aria-hidden="true" />
+      </summary>
+      <div class="detalle-cuerpo">{children}</div>
+    </details>
+  );
+}
+
+/** Recuadro de aviso: "importante" para lo que evita errores, "consejo" para atajos. */
 export function Nota({ tipo = 'consejo', titulo, children }: { tipo?: 'consejo' | 'importante'; titulo: string; children: ComponentChildren }) {
   return (
     <aside class={`nota-manual nota-${tipo}`}>
@@ -22,18 +63,6 @@ export function Nota({ tipo = 'consejo', titulo, children }: { tipo?: 'consejo' 
       </p>
       <div class="nota-manual-texto">{children}</div>
     </aside>
-  );
-}
-
-/** Enlace a la pantalla que se está explicando. */
-export function Ir({ href, children }: { href: string; children: ComponentChildren }) {
-  return (
-    <p class="ir-pantalla">
-      <a class="btn btn-secundario btn-chico" href={href}>
-        {children}
-        <span aria-hidden="true"> →</span>
-      </a>
-    </p>
   );
 }
 
@@ -59,6 +88,15 @@ export function Tabla({ cabeza, filas }: { cabeza: string[]; filas: ComponentChi
     </div>
   );
 }
+
+/** Lista corta dentro de un punto o de un detalle. */
+export const Lista = ({ children }: { children: ComponentChildren }) => (
+  <ul class="lista-manual">
+    {toChildArray(children).map((c) => (
+      <li>{c}</li>
+    ))}
+  </ul>
+);
 
 /** Nombre de un botón o de una opción tal como aparece en pantalla. */
 export const Boton = ({ children }: { children: ComponentChildren }) => <strong class="nombre-control">{children}</strong>;

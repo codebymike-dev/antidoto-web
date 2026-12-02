@@ -2,8 +2,9 @@
 // permitidas o con movimiento reducido se ve el estado final, que ya explica todo. Con JS, la
 // escena se prepara (queda en su primer cuadro, en pausa) un poco antes de entrar en pantalla y
 // corre una sola vez cuando llega a la zona de lectura. Ninguna dura más de 5 s, así que no hay
-// bucles que pausar; "Ver de nuevo" la repite.
-import type { ComponentChildren } from 'preact';
+// bucles que pausar; "Ver de nuevo" la repite. Bloque usa la misma entrada para grupos con
+// enlaces o botones (una escena es una imagen para los lectores de pantalla; un bloque, no).
+import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 const quieto = (): boolean => typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,10 +15,9 @@ function correr(el: HTMLElement): void {
   el.classList.add('anima', 'corre');
 }
 
-export function Escena({ titulo, nota, children }: { titulo: string; nota?: ComponentChildren; children: ComponentChildren }) {
-  const ref = useRef<HTMLElement>(null);
+/** Prepara la entrada del elemento y la suelta en la zona de lectura. Devuelve si va a animar. */
+export function useEntrada(ref: RefObject<HTMLElement>): boolean {
   const [animable, setAnimable] = useState(false);
-
   useEffect(() => {
     const el = ref.current;
     if (!el || quieto() || typeof IntersectionObserver !== 'function') return;
@@ -43,7 +43,7 @@ export function Escena({ titulo, nota, children }: { titulo: string; nota?: Comp
           clearTimeout(respaldo);
           el.classList.add('anima', 'corre');
         },
-        { rootMargin: '0px 0px -30% 0px' },
+        { rootMargin: '0px 0px -20% 0px' },
       );
       preparar.observe(el);
       lectura.observe(el);
@@ -58,9 +58,14 @@ export function Escena({ titulo, nota, children }: { titulo: string; nota?: Comp
       return undefined;
     }
   }, []);
+  return animable;
+}
 
+export function Escena({ titulo, nota, children, class: clase }: { titulo: string; nota?: ComponentChildren; children: ComponentChildren; class?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const animable = useEntrada(ref);
   return (
-    <figure class="escena" ref={ref}>
+    <figure class={`escena${clase ? ` ${clase}` : ''}`} ref={ref}>
       <div class="escena-lienzo" role="img" aria-label={titulo}>
         {children}
       </div>
@@ -75,5 +80,16 @@ export function Escena({ titulo, nota, children }: { titulo: string; nota?: Comp
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/** Grupo con entrada escalonada (los hijos usan --i). Sin animación, se ve tal cual. */
+export function Bloque({ children, class: clase }: { children: ComponentChildren; class?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEntrada(ref);
+  return (
+    <div class={`bloque-entra${clase ? ` ${clase}` : ''}`} ref={ref}>
+      {children}
+    </div>
   );
 }

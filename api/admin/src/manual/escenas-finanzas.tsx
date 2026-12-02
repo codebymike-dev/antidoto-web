@@ -2,10 +2,181 @@
 // (los montos son barras sin valor y los clientes, letras). El estado final de cada una es el
 // que pinta el CSS sin animación.
 import type { JSX } from 'preact';
+import { useState } from 'preact/hooks';
 import { Insignia } from '../ui/base';
 import { Escena } from './escena';
 
 const v = (i: number): JSX.CSSProperties => ({ '--i': i }) as JSX.CSSProperties;
+const vars = (o: Record<string, string | number>): JSX.CSSProperties => o as JSX.CSSProperties;
+
+export function EscenaAlcance() {
+  return (
+    <Escena
+      titulo="El panel lee de Alegra facturas, compras, pagos y bancos, y los convierte en cifras para gerencia. El camino de vuelta está cerrado: el panel no escribe nada en Alegra."
+      nota="Alegra es la fuente oficial; el panel solo lee."
+      class="escena-alcance"
+    >
+      <div class="es-alcance">
+        <div class="es-nodo es-alegra">
+          <strong>Alegra</strong>
+          <span>Fuente oficial</span>
+          <ul class="es-mini">
+            {['Facturas', 'Compras', 'Pagos', 'Bancos'].map((d, i) => (
+              <li style={v(i)}>{d}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="es-vias">
+          <div class="es-via es-lee">
+            <span class="es-via-etq">Lee</span>
+            <span class="es-pista">
+              {[0.5, 0.9, 1.3].map((r) => (
+                <span class="es-viaje" style={vars({ '--d': '0.9s', '--r': `${r}s` })}>
+                  <i class="es-paquete" />
+                </span>
+              ))}
+            </span>
+          </div>
+          <div class="es-via es-no">
+            <span class="es-via-etq">No escribe</span>
+            <span class="es-pista es-pista-vuelta">
+              <i class="es-corte" />
+            </span>
+          </div>
+          <span class="es-candado">Solo lectura</span>
+        </div>
+        <div class="es-nodo es-copia">
+          <strong>Panel</strong>
+          <span>Cifras para gerencia</span>
+          <ul class="es-mini">
+            {['Ventas', 'Caja', 'Cartera', 'Por pagar'].map((d, i) => (
+              <li style={v(i)}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Escena>
+  );
+}
+
+// Anchos de las barras de la ilustración, sin relación con datos reales.
+const CUENTAS: [string, number][] = [
+  ['Cuenta A', 100],
+  ['Cuenta B', 72],
+  ['Cuenta C', 51],
+  ['Cuenta D', 34],
+  ['Cuenta E', 18],
+];
+
+export function EscenaGastos() {
+  return (
+    <Escena
+      titulo="Gastos ordena las cuentas contables de mayor a menor en el periodo elegido y señala la cuenta más grande. Cada barra es el total de una cuenta."
+      nota="Gastos por cuenta contable. Cuentas y barras de ejemplo."
+    >
+      <div class="es-pantalla es-gastos">
+        <div class="es-gastos-cabeza">
+          <span class="es-chip activo">Este mes</span>
+          <span class="es-gastos-cambio">frente al periodo anterior</span>
+        </div>
+        <ul class="es-cuentas">
+          {CUENTAS.map(([c, a], i) => (
+            <li style={v(i)}>
+              <span class="es-cuenta-nombre">{c}</span>
+              <span class="es-cuenta-pista">
+                <i style={vars({ '--a': a / 100 })} />
+              </span>
+              {i === 0 && <b class="es-marca">La más grande</b>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Escena>
+  );
+}
+
+const PASOS_PUESTA = [
+  { quien: 'Gerencia', que: 'Saca el token de la API en Alegra y lo entrega por un canal privado' },
+  { quien: 'Equipo técnico', que: 'Lo guarda en Vercel con la clave de cifrado' },
+  { quien: 'Conexión', que: 'Probar conexión: aparece el nombre y el NIT de Antídoto' },
+  { quien: 'Conexión', que: 'Sincronizar ahora hasta que la copia diga Completa' },
+  { quien: 'Conexión', que: 'Activar avisos y Conectar con Alegra' },
+  { quien: 'Conexión', que: 'Asignar ítems a líneas y revisar los NIT' },
+];
+
+export function EscenaPuesta() {
+  return (
+    <Escena
+      titulo="Puesta en marcha en seis pasos: la gerencia saca el token de Alegra, el equipo técnico lo guarda, y en Conexión se prueba, se sincroniza, se activan los avisos y los estados financieros, y se asignan los ítems."
+      nota="De apagado a funcionando. Se hace una sola vez."
+    >
+      <ol class="es-puesta">
+        {PASOS_PUESTA.map((p, i) => (
+          <li style={v(i)}>
+            <span class="es-check" />
+            <span class="es-puesta-texto">
+              <b>{p.quien}</b>
+              <span>{p.que}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="es-lista-final">
+        <span>Finanzas lista</span>
+      </p>
+    </Escena>
+  );
+}
+
+// Periodos del Resumen en una línea de tiempo ilustrativa de 25 meses que termina hoy, a mitad de
+// mes. Cada tramo es [inicio, fin] en meses; las cifras siguen las reglas de api/src/finanzas.
+const EJE = 25;
+const PERIODOS = [
+  { clave: 'mes', texto: 'Este mes', abarca: 'Del 1 del mes a hoy', compara: 'Los mismos días del mes anterior', actual: [24, 24.5], antes: [23, 23.5] },
+  { clave: 'anterior', texto: 'Mes anterior', abarca: 'El mes pasado completo', compara: 'El mes antes de ese', actual: [23, 24], antes: [22, 23] },
+  { clave: 'trimestre', texto: 'Trimestre', abarca: 'Del inicio del trimestre a hoy', compara: 'Los mismos días del trimestre anterior', actual: [22, 24.5], antes: [19, 21.5] },
+  { clave: 'ano', texto: 'Este año', abarca: 'Del 1 de enero a hoy', compara: 'Los mismos días del año pasado', actual: [13, 24.5], antes: [1, 12.5] },
+  { clave: '12m', texto: 'Últimos 12 meses', abarca: 'Los 12 meses que terminan hoy', compara: 'Los 12 meses anteriores', actual: [12.5, 24.5], antes: [0.5, 12.5] },
+] as const;
+
+const tramo = ([a, b]: readonly [number, number]): JSX.CSSProperties => vars({ '--x': (a / EJE) * 100, '--w': (b - a) / EJE });
+
+/** Selector de periodo que se puede tocar: muestra en una línea de tiempo qué abarca y con qué se compara. */
+export function PeriodosInteractivo() {
+  const [sel, setSel] = useState(0);
+  const p = PERIODOS[sel]!;
+  return (
+    <div class="periodos">
+      <div class="periodos-botones" role="group" aria-label="Elige un periodo">
+        {PERIODOS.map((x, i) => (
+          <button type="button" class={`es-chip${i === sel ? ' activo' : ''}`} aria-pressed={i === sel} onClick={() => setSel(i)}>
+            {x.texto}
+          </button>
+        ))}
+      </div>
+      <div class="periodos-eje" aria-hidden="true">
+        <span class="periodos-tramo periodos-antes" style={tramo(p.antes)} />
+        <span class="periodos-tramo periodos-actual" style={tramo(p.actual)} />
+        <span class="periodos-hoy">hoy</span>
+        <span class="periodos-inicio">hace 2 años</span>
+      </div>
+      <dl class="periodos-texto" aria-live="polite">
+        <div>
+          <dt>
+            <i class="periodos-punto periodos-actual" /> Abarca
+          </dt>
+          <dd>{p.abarca}</dd>
+        </div>
+        <div>
+          <dt>
+            <i class="periodos-punto periodos-antes" /> Se compara con
+          </dt>
+          <dd>{p.compara}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
 
 const CARRILES = [
   { clave: 'aviso', texto: 'Avisos de Alegra', tiempo: 'segundos', detalle: 'Facturas de venta y de proveedor' },
