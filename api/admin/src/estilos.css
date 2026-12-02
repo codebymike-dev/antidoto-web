@@ -2504,3 +2504,17 @@ button.enlace {
   width: auto;
   flex: 1 1 220px;
 }
+@media (max-width: 520px) {
+  .barra {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+  .barra-pista {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .barra-n {
+    white-space: normal;
+    text-align: right;
+  }
+}
