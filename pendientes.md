@@ -23,6 +23,8 @@ Todo va en un solo proyecto de Vercel, `antidoto-web`. Pasos detallados en `api/
 - [ ] `ALEGRA_EMAIL`, `ALEGRA_TOKEN` y `FINANZAS_CLAVE` (`openssl rand -base64 32`) en Vercel, Production. Volver a desplegar.
 - [ ] En el panel, Finanzas, Conexión: probar la conexión, sincronizar hasta que la copia esté completa, activar los avisos (webhooks) y conectar los estados financieros (una persona con rol Admin autoriza en Alegra).
 - [ ] Asignar los ítems de Alegra a sus líneas de servicio y revisar el NIT de las organizaciones antes de encender las facturas en el portal.
+- [ ] En la primera conexión real, confirmar lo que la documentación de Alegra no muestra con ejemplo: el campo con la URL del PDF de una factura (`fields=pdf`; `urlPdf()` en `api/src/finanzas/portal.ts` acepta `pdf`, `pdfUrl` o `pdf.url`) y la forma real de los tres estados financieros del servidor MCP (`aResultados`, `aBalance` y `aFlujo` en `api/src/finanzas/reportes.ts` siguen los ejemplos de la documentación).
+- [ ] Revisar en celular las tarjetas de Facturación de la ficha de organización y de proyecto (no se capturaron).
 
 ### Correo con Resend (K-30)
 
