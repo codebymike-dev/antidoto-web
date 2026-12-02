@@ -220,4 +220,25 @@ export const INVESTIGACIONES: Investigacion[] = [
     ],
     limites: ['La sección se despliega con el sitio, así que cualquiera con la URL puede leerla.', 'Las iteraciones y las historias se reconstruyeron del historial de git, no se planearon de antemano.'],
   },
+  {
+    id: 'INV-06',
+    titulo: 'Integración con Alegra para el tablero financiero',
+    fecha: '2026-12-01',
+    pregunta: '¿Qué se puede leer de Alegra para tener la información financiera de Antídoto en el panel, y cómo hacerlo sin errores ni costos extra?',
+    resumen:
+      'Se leyó completa la documentación para desarrolladores de Alegra (API REST, webhooks y servidor MCP). La API REST da facturas, compras, pagos, notas crédito y bancos, pero no estados financieros ni filtros por fecha de cambio; los reportes contables solo salen por el servidor MCP, que pide OAuth. El panel guarda una copia local de solo lectura y calcula el tablero; los estados oficiales se piden al MCP.',
+    fuentes: [
+      { titulo: 'Documentación de la API de Alegra', autor: 'Alegra', tipo: 'norma', enlace: 'https://developer.alegra.com/reference', hallazgo: 'Basic con correo y token, 150 peticiones por minuto con encabezados X-Rate-Limit, 30 registros por página, montos que pueden llegar como texto, ids como texto y 402 si el plan no incluye integraciones.' },
+      { titulo: 'Webhooks de Alegra', autor: 'Alegra', tipo: 'norma', enlace: 'https://developer.alegra.com/reference/descripción-general', hallazgo: 'Eventos de facturas de venta, de proveedor, contactos e ítems (no de pagos); firma HMAC-SHA256 sobre timestamp y cuerpo con el secreto completo, tolerancia de 5 minutos, reintentos, prueba de URL con cuerpo vacío y respuesta en menos de 10 segundos.' },
+      { titulo: 'Servidor MCP de Alegra', autor: 'Alegra', tipo: 'norma', enlace: 'https://mcp.alegra.com/.well-known/oauth-protected-resource', hallazgo: 'OAuth 2.0 con registro dinámico, PKCE S256, cliente público y scope owner; herramientas de solo lectura para estado de resultados, balance general y flujo de caja.' },
+    ],
+    decisiones: [
+      { decision: 'Copia local por pasadas completas con cursor guardado, y borrado de lo que falta en dos pasadas seguidas.', porque: 'Alegra no filtra por fecha de cambio y la paginación por posición se corre si alguien crea o borra a mitad de camino.', donde: 'api/src/finanzas/sincronizar.ts' },
+      { decision: 'Sin tareas programadas: sincroniza al usar el panel, con el botón y con los avisos de los webhooks.', porque: 'El proyecto vive en el plan gratis de Vercel, sin cron.', donde: 'api/src/pendientes.ts, api/src/finanzas/webhook.ts' },
+      { decision: 'El cuerpo de un webhook solo dice qué documento volver a leer.', porque: 'Un aviso falso, aunque pasara la firma, no puede meter cifras en el tablero.', donde: 'api/src/finanzas/webhook.ts' },
+      { decision: 'Cifras de gestión calculadas aquí y estados financieros oficiales desde el MCP de Alegra.', porque: 'Lo contable debe salir de la contabilidad; el tablero es una lectura rápida y lo dice junto a cada cifra.', donde: 'api/src/finanzas/calculos.ts, api/src/finanzas/reportes.ts' },
+      { decision: 'Nada se escribe en Alegra salvo las suscripciones a sus webhooks.', porque: 'Los términos de la API no permiten replicar a Alegra y el panel no debe tocar la facturación.', donde: 'api/src/finanzas/alegra.ts' },
+    ],
+    limites: ['Se probó contra una Alegra simulada con las formas de la documentación; falta la primera conexión real.', 'El servidor MCP pide el alcance de propietario aunque el panel solo lea.', 'Los pagos no tienen webhook: llegan con la sincronización de cada 10 minutos.'],
+  },
 ];

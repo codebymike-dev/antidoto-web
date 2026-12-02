@@ -1,6 +1,6 @@
 # Pendientes
 
-Estado al 21/10/2026. El kanban de `/docs/` (`src/data/docs/iteraciones.ts`) lleva las mismas tarjetas; al cerrar algo, márcalo aquí y allá.
+Estado al 01/12/2026. El kanban de `/docs/` (`src/data/docs/iteraciones.ts`) lleva las mismas tarjetas; al cerrar algo, márcalo aquí y allá.
 
 ## Puesta en marcha (técnico)
 
@@ -16,6 +16,13 @@ Todo va en un solo proyecto de Vercel, `antidoto-web`. Pasos detallados en `api/
 - [ ] Primer admin en la base de producción (`api/README.md`, paso 7) (K-30).
 - [ ] Acceso de desarrollo con GitHub (K-86): crear una OAuth App en GitHub (Settings, Developer settings, OAuth Apps) con el retorno `https://<dominio>/auth/github/callback` y poner `GITHUB_OAUTH_ID` y `GITHUB_OAUTH_SECRET` en Vercel. La cuenta permitida va en `GITHUB_DEV_IDS` (por defecto, la de codebymike). No necesita Resend ni `crear-admin`.
 - [ ] Conectar la plataforma de misiones con el panel (K-84): el mismo secreto (`openssl rand -base64 48`) como `MISIONES_SECRETO` aquí y `PANEL_SHARED_SECRET` en el proyecto de misiones, `MISIONES_URL` aquí (`https://actividades.antidotocolombia.com`, o su `*.vercel.app` mientras no haya DNS) y `npm run db:migrate` en misiones para crear `sso_passes`.
+
+### Alegra (K-88)
+
+- [ ] Token de la API de Alegra de un usuario de Antídoto que vea ventas, compras, pagos y bancos (Configuración, Integraciones, API). El plan de Alegra debe incluir la integración con otras aplicaciones; si no, responde 402.
+- [ ] `ALEGRA_EMAIL`, `ALEGRA_TOKEN` y `FINANZAS_CLAVE` (`openssl rand -base64 32`) en Vercel, Production. Volver a desplegar.
+- [ ] En el panel, Finanzas, Conexión: probar la conexión, sincronizar hasta que la copia esté completa, activar los avisos (webhooks) y conectar los estados financieros (una persona con rol Admin autoriza en Alegra).
+- [ ] Asignar los ítems de Alegra a sus líneas de servicio y revisar el NIT de las organizaciones antes de encender las facturas en el portal.
 
 ### Correo con Resend (K-30)
 
@@ -60,7 +67,7 @@ Mientras no se lance, antidotocolombia.com sigue con la SPA de React: `canonical
 ## Desarrollo que sigue
 
 - [ ] Cotización formal con aprobación desde un enlace (RF-21, K-31).
-- [ ] Facturas de consulta desde Siigo o Alegra en el portal y mover el portal a un subdominio cuando haya DNS (RF-37, K-32).
+- [ ] Mover el portal a un subdominio cuando haya DNS (RF-37, K-32). Las facturas de Alegra en el portal ya están (K-87).
 - [ ] Notificaciones dentro del panel (K-64).
 - [ ] Archivos de entregables de más de 50 MB.
 - [ ] Decidir qué hacer con los tokens de suscripción, que hoy se guardan en claro en `contactos.token` (auditoría OWASP del 21/10/2026, K-82). No basta con guardar el hash: la API necesita el token para armar el enlace de baja y `List-Unsubscribe` de cada campaña. Opciones: derivarlo con HMAC del id del contacto y un secreto nuevo en Vercel (si el secreto se pierde o cambia, se rompen los enlaces de baja ya enviados; los actuales seguirían con una búsqueda de respaldo), o dejarlo así (con la base filtrada se podría dar de baja o cambiar preferencias, pero esa copia ya trae todos los datos). Recomendación: dejarlo así.

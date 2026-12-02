@@ -105,6 +105,15 @@ export const ITERACIONES: Iteracion[] = [
     commits: 0,
     objetivo: 'Aplicar el brief del 08/10/2026: datos legales, licencia SST a la vista, panel de juegos, quitar lo que no tiene respaldo, menú y cotizador nuevos, y un sitio operable por Antídoto sin mensualidad.',
   },
+  {
+    id: 'I12',
+    nombre: 'Finanzas con Alegra',
+    desde: '2026-12-01',
+    hasta: '2026-12-01',
+    // En curso: los commits se cuentan al cerrar la iteración.
+    commits: 0,
+    objetivo: 'Llevar al panel la información financiera de Alegra (tablero, cartera, cuentas por pagar, facturas, gastos y estados financieros oficiales) y las facturas al portal de clientes, lista para conectar con las credenciales.',
+  },
 ];
 
 export const TARJETAS: Tarjeta[] = [
@@ -160,7 +169,7 @@ export const TARJETAS: Tarjeta[] = [
   // Pendiente
   { id: 'K-30', titulo: 'Activar el correo y el primer admin', detalle: 'Turso y Blob ya están en antidoto-web. Faltan el dominio verificado en Resend (SPF, DKIM y DMARC) con RESEND_API_KEY, el webhook con RESEND_WEBHOOK_SECRET, el seguimiento de aperturas y clics y el primer admin en la base de producción.', columna: 'pendiente', iteracion: 'I9', historias: ['HU-07', 'HU-15'] },
   { id: 'K-31', titulo: 'Cotización formal con aprobación', detalle: 'Documento de cotización que el cliente aprueba desde un enlace.', columna: 'pendiente', iteracion: 'I9', historias: ['HU-26'] },
-  { id: 'K-32', titulo: 'Facturas en el portal de clientes', detalle: 'El portal ya existe (K-62). Faltan las facturas de consulta desde Siigo o Alegra y mover el portal a un subdominio cuando haya DNS.', columna: 'pendiente', iteracion: 'I9', historias: ['HU-27'] },
+  { id: 'K-32', titulo: 'Facturas en el portal de clientes', detalle: 'El portal ya existe (K-62) y las facturas de Alegra ya salen en él (K-87). Falta mover el portal a un subdominio cuando haya DNS.', columna: 'pendiente', iteracion: 'I9', historias: ['HU-27'] },
   { id: 'K-33', titulo: 'Contenido editable', detalle: 'Blog, casos, vacantes, preguntas, clientes y juegos se editan y publican desde el panel (K-60). Los servicios, las ofertas y los textos de interfaz siguen en el código.', columna: 'hecho', iteracion: 'I9', historias: ['HU-23'] },
   { id: 'K-34', titulo: 'Sitio multipágina: líneas, ofertas, soluciones, portafolio, empresa, FAQ, blog, legales y mapa', detalle: 'Páginas e índices reales en todos los idiomas, mega menú, migas, pie con el mapa completo, home como portada que enlaza a cada página y verificador de enlaces sobre dist/ (npm run verificar). Desde el brief del 08/10/2026 lo que falta del cliente no se muestra (antes iba en cajas .pendiente).', columna: 'hecho', iteracion: 'I8', historias: ['HU-28', 'HU-31'] },
   // Cliente
@@ -204,5 +213,7 @@ export const TARJETAS: Tarjeta[] = [
   { id: 'K-84', titulo: 'Conectar misiones en producción', detalle: 'El mismo secreto de 32 caracteres o más como MISIONES_SECRETO en antidoto-web y PANEL_SHARED_SECRET en el proyecto de misiones, MISIONES_URL en antidoto-web, y npm run db:migrate en misiones (tabla sso_passes). Sin eso la sección Misiones dice que no está conectada y todo lo demás sigue igual.', columna: 'pendiente', iteracion: 'I11' },
   { id: 'K-85', titulo: 'Acceso de desarrollo con GitHub', detalle: 'Rol dev: hace todo, como Admin, y entra solo con su cuenta de GitHub (OAuth App, sin scopes), no con enlace por correo. Solo entran los ids numéricos de GITHUB_DEV_IDS; el usuario se crea la primera vez y no se asigna ni se cambia desde Equipo (api/src/github.ts, migración 0013). También corrige el 403 del botón Entrar: el panel se servía con referrer-policy no-referrer y el formulario llegaba con Origin null.', columna: 'hecho', iteracion: 'I11' },
   { id: 'K-86', titulo: 'OAuth App de GitHub en producción', detalle: 'Crear la OAuth App en GitHub con el retorno https://<dominio>/auth/github/callback y poner GITHUB_OAUTH_ID y GITHUB_OAUTH_SECRET en Vercel. Sin ellas el botón de GitHub no aparece.', columna: 'pendiente', iteracion: 'I11' },
+  { id: 'K-87', titulo: 'Finanzas con Alegra en el panel', detalle: 'Copia local de solo lectura de Alegra con sincronización por pasadas y webhooks firmados; tablero con ventas, gastos, caja, cartera y cuentas por pagar por antigüedad, facturas, gastos por cuenta, ventas por línea de servicio y alertas de la DIAN; estados financieros oficiales por el servidor MCP de Alegra con OAuth; facturación en la ficha de la organización y del proyecto, en Inicio y en el portal de clientes. Permisos finanzas.ver y finanzas.gestionar (Admin y Dev). Migración 0015.', columna: 'hecho', iteracion: 'I12', historias: ['HU-41', 'HU-27'] },
+  { id: 'K-88', titulo: 'Conectar Alegra en producción', detalle: 'Token de la API de un usuario de Alegra de Antídoto (plan con integración con otras aplicaciones) en ALEGRA_EMAIL y ALEGRA_TOKEN, FINANZAS_CLAVE en Vercel, probar la conexión, activar los avisos y autorizar los estados financieros desde Finanzas, Conexión. Revisar el NIT de las organizaciones antes de encender las facturas en el portal.', columna: 'cliente', iteracion: 'I12', historias: ['HU-41'] },
   { id: 'K-66', titulo: 'Revisión legal del chat guardado y del portal', detalle: 'Que el abogado revise el aviso del chat, la retención de 90 días y el tratamiento de los contactos de clientes en el portal.', columna: 'cliente', iteracion: 'I10', historias: ['HU-40'] },
 ];
