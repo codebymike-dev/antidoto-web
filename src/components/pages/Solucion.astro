@@ -120,6 +120,17 @@ const migas: Array<[string, string]> = [
     </div>
   </section>
 
+  {arl && (
+    <section class="bloque" aria-label={arl.consultoras[0]}>
+      <div class="wrap">
+        <a class="consultoras" href={`${rutas.trabaja[locale]}#aliados-t`}>
+          <span class="c-txt"><span class="c-t">{arl.consultoras[0]}</span><span class="c-d">{arl.consultoras[1]}</span></span>
+          <span class="c-cta">{arl.consultoras[2]}</span>
+        </a>
+      </div>
+    </section>
+  )}
+
   {arl ? <BloqueCta locale={locale} titulo={arl.ctaTitulo} lead={arl.ctaLead} mensaje={s.inicio.arl.wa} /> : <BloqueCta locale={locale} />}
 </Base>
 
@@ -137,4 +148,12 @@ const migas: Array<[string, string]> = [
   .clientes { padding: 22px 26px; border-radius: 20px; background: var(--color-ink); color: var(--color-paper); display: flex; flex-direction: column; gap: 6px; }
   .clientes .et { color: var(--color-glow); }
   .nombres { margin: 0; font: 400 22px/1.3 var(--font-display); }
+  /* Consultoras y corredores llegan aquí desde la franja de aliados: su sección está en Trabaja con nosotros. */
+  .consultoras { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 24px 28px; border-radius: 22px; background: var(--color-mist); border: 1px solid var(--color-line-soft); color: var(--color-ink); text-decoration: none; }
+  .c-txt { display: flex; flex-direction: column; gap: 4px; }
+  .c-t { font: 400 22px/1.2 var(--font-display); }
+  .c-d { color: var(--color-slate); font-size: 15px; }
+  .c-cta { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-deep); font-weight: 600; }
+  .c-cta::after { content: '→'; margin-left: 0.35em; display: inline-block; transition: transform var(--t-base) var(--ease-out); }
+  .consultoras:hover .c-cta::after, .consultoras:focus-visible .c-cta::after { transform: translateX(4px); }
 </style>

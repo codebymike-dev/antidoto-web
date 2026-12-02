@@ -104,6 +104,7 @@ export const paginas = {
         ],
         ctaTitulo: 'Llevemos tu plan de prevención a tus afiliadas',
         ctaLead: 'Cuéntanos cuántas empresas, en qué ciudades y qué temas quieres cubrir, y te enviamos una propuesta.',
+        consultoras: ['¿Eres consultora de SST o corredor de seguros?', 'Trabajemos como aliados: sumamos nuestra producción a los programas de tus clientes.', 'Ver cómo trabajamos con aliados'],
       },
     },
 
@@ -335,6 +336,7 @@ export const paginas = {
         ],
         ctaTitulo: 'Let’s take your prevention plan to your member companies',
         ctaLead: 'Tell us how many companies, in which cities and which topics you want to cover, and we will send you a proposal.',
+        consultoras: ['Are you an OHS consultancy or insurance broker?', 'Let’s partner up: we add our production to your clients’ programs.', 'See how we work with partners'],
       },
     },
 
@@ -566,6 +568,7 @@ export const paginas = {
         ],
         ctaTitulo: 'Vamos levar seu plano de prevenção às suas afiliadas',
         ctaLead: 'Conte quantas empresas, em quais cidades e quais temas quer cobrir, e enviamos uma proposta.',
+        consultoras: ['Você é consultoria de SST ou corretora de seguros?', 'Vamos trabalhar como parceiros: somamos nossa produção aos programas dos seus clientes.', 'Ver como trabalhamos com parceiros'],
       },
     },
 

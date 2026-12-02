@@ -385,7 +385,7 @@ export const ui = {
     inicio: {
       insignia: 'Estudio creativo con licencia de SST',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Experiencias que transforman ', 'la cultura de seguridad'],
+      titulo: ['Experiencias que transforman la cultura de ', 'seguridad'],
       lead: 'Diseñamos y ejecutamos formaciones vivenciales, videos y jornadas completas para ARL, áreas de SST y talento humano, con la evidencia lista para tu auditoría.',
       cotizar: 'Cotiza tu jornada',
       probar: 'Ver una actividad en vivo',
@@ -895,7 +895,7 @@ export const ui = {
     inicio: {
       insignia: 'Creative studio with a health and safety license',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Experiences that transform ', 'your safety culture'],
+      titulo: ['Experiences that transform your safety ', 'culture'],
       lead: 'We design and run experiential training, videos and full-day programs for occupational risk insurers (ARL), health and safety teams and HR, with the evidence ready for your audit.',
       cotizar: 'Quote your program',
       probar: 'See a live activity',
@@ -1409,7 +1409,7 @@ export const ui = {
     inicio: {
       insignia: 'Estúdio criativo com licença de SST',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Experiências que transformam ', 'a cultura de segurança'],
+      titulo: ['Experiências que transformam a cultura de ', 'segurança'],
       lead: 'Desenhamos e executamos treinamentos vivenciais, vídeos e jornadas completas para ARL (seguradoras de riscos ocupacionais), áreas de SST e gestão de pessoas, na Colômbia e em português, com a evidência pronta para sua auditoria.',
       cotizar: 'Orce sua jornada',
       probar: 'Ver uma atividade ao vivo',
