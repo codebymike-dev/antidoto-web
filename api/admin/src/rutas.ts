@@ -35,7 +35,7 @@ export const RUTAS: Ruta[] = [
   { patron: r('cuenta'), vista: perezoso(() => import('./vistas/Cuenta')), nav: 'cuenta', titulo: 'Mi cuenta' },
   { patron: r('ajustes'), vista: perezoso(() => import('./vistas/Ajustes')), nav: 'ajustes', titulo: 'Ajustes' },
   { patron: r('sistema'), vista: perezoso(() => import('./vistas/Sistema')), nav: 'sistema', permiso: 'sistema.ver', titulo: 'Sistema' },
-  { patron: r('manual(?:/([a-z-]+))?'), vista: perezoso(() => import('./vistas/Manual')), nav: 'manual', titulo: 'Manual del panel' },
+  { patron: r('manual(?:/([a-z-]+))?(?:/([a-z-]+))?'), vista: perezoso(() => import('./vistas/Manual')), nav: 'manual', titulo: 'Manual del panel' },
   { patron: r('auditoria'), vista: perezoso(() => import('./vistas/Auditoria')), nav: 'auditoria', permiso: 'auditoria.ver', titulo: 'Auditoría' },
 ];
 

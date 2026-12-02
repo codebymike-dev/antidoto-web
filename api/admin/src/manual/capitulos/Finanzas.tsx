@@ -94,7 +94,7 @@ function QueEs() {
         </ul>
       </Bloque>
       <Sub>Qué hace y qué no</Sub>
-      <Puntos>
+      <Puntos columnas={4}>
         <Punto marca="Sí" tono="exito" titulo="Lee de Alegra">
           Facturas de venta, notas crédito, compras, documentos soporte, pagos, egresos, bancos y los estados financieros oficiales.
         </Punto>

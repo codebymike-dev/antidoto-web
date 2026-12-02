@@ -21,10 +21,12 @@ const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0
 let contenidoCk = '';
 let comercialCk = '';
 let adminCk = '';
+let devCk = '';
 beforeAll(async () => {
   contenidoCk = await p.entrarComo('laura@antidoto.co', 'contenido');
   comercialCk = await p.entrarComo('camilo@antidoto.co', 'comercial');
   adminCk = await p.entrarComo('maria@antidoto.co', 'admin');
+  devCk = await p.entrarComo('dev-contenido@antidoto.co', 'dev');
 });
 
 const enviar = (ck: string, ruta: string, metodo: string, cuerpo?: unknown) => p.conSesion(ck, ruta, { method: metodo, ...(cuerpo !== undefined ? { body: JSON.stringify(cuerpo) } : {}) });
@@ -162,7 +164,7 @@ describe('publicar el sitio', () => {
     expect(despachos).toHaveLength(0);
   });
 
-  test('con token dispara el workflow una sola vez por tanda; producción solo admin', async () => {
+  test('con token dispara el workflow una sola vez por tanda; producción solo con contenido y ajustes (dev)', async () => {
     await p.env.DB.executeMultiple('DELETE FROM publicaciones;');
     p.env.GITHUB_DISPATCH_TOKEN = 'ghp_prueba';
     p.env.GITHUB_REPO = 'dueno/antidoto-web';
@@ -174,7 +176,8 @@ describe('publicar el sitio', () => {
     expect(despachos[0]).toMatchObject({ url: 'https://api.github.com/repos/dueno/antidoto-web/actions/workflows/preview.yml/dispatches', body: { ref: 'main' } });
 
     expect((await enviar(contenidoCk, '/admin/api/publicar', 'POST', { destino: 'produccion' })).status).toBe(403);
-    expect((await enviar(adminCk, '/admin/api/publicar', 'POST', { destino: 'produccion' })).status).toBe(200);
+    expect((await enviar(adminCk, '/admin/api/publicar', 'POST', { destino: 'produccion' })).status).toBe(403);
+    expect((await enviar(devCk, '/admin/api/publicar', 'POST', { destino: 'produccion' })).status).toBe(200);
     expect(despachos.at(-1)!.url).toContain('/deploy.yml/');
   });
 

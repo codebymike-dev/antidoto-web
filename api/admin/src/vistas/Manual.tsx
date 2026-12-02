@@ -112,7 +112,7 @@ function PortadaCapitulo({ cap, modulo }: { cap: Capitulo; modulo: ModuloCapitul
             <BotonEnlace href={cap.pantalla.href} variante="secundario">
               {cap.pantalla.texto}
             </BotonEnlace>
-            <BotonEnlace href={`${base}/${lecciones[0]!.id}`}>Empezar</BotonEnlace>
+            <BotonEnlace href={`${base}/${lecciones[0]!.id}`} variante="primario">Empezar</BotonEnlace>
           </>
         }
       />

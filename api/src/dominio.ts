@@ -24,7 +24,7 @@ export const SERVICIOS = ['formaciones', 'audiovisual', 'catering', 'diseno', 'i
 export type ServicioId = (typeof SERVICIOS)[number];
 
 /**
- * Roles del equipo. admin hace todo; comercial atiende solicitudes y novedades; produccion lleva
+ * Roles del equipo. admin hace todo menos editar el contenido del sitio; comercial atiende solicitudes y novedades; produccion lleva
  * los proyectos; contenido edita el sitio y las campañas; lectura solo mira.
  */
 export const ROLES_EQUIPO = ['admin', 'comercial', 'produccion', 'contenido', 'lectura'] as const;

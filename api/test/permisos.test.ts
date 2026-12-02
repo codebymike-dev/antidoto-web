@@ -9,8 +9,9 @@ import { consulta } from './entorno';
 const p = prepararPruebas();
 
 describe('matriz de permisos', () => {
-  test('admin puede todo y un rol desconocido nada', () => {
-    for (const permiso of PERMISOS) expect(puede('admin', permiso)).toBe(true);
+  test('admin puede todo menos el contenido del sitio, y un rol desconocido nada', () => {
+    for (const permiso of PERMISOS) expect(puede('admin', permiso)).toBe(!permiso.startsWith('contenido.'));
+    for (const permiso of PERMISOS) expect(puede('dev', permiso)).toBe(true);
     expect(permisosDe('equipo')).toEqual([]);
     expect(puede('equipo', 'leads.ver')).toBe(false);
   });
@@ -53,6 +54,9 @@ describe('rutas por rol', () => {
     ['GET', '/admin/api/campanas', '', ['admin', 'comercial', 'contenido', 'lectura']],
     ['POST', '/admin/api/plantillas', '{"nombre":"x","asunto":"y","cuerpo":"z","locale":"es"}', ['admin', 'comercial', 'contenido']],
     ['GET', '/admin/api/auditoria', '', ['admin']],
+    ['GET', '/admin/api/contenido', '', ['comercial', 'produccion', 'contenido', 'lectura']],
+    ['POST', '/admin/api/contenido', '{}', ['contenido']],
+    ['POST', '/admin/api/publicar', '{"destino":"vista_previa"}', ['contenido']],
     ['PUT', '/admin/api/configuracion', '{"asesor.activo":true}', ['admin']],
     ['POST', '/admin/api/usuarios', '{"email":"nuevo-ROL@antidoto.co","nombre":"Nuevo"}', ['admin']],
   ];

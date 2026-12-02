@@ -34,9 +34,14 @@ export const PERMISOS = [
 ] as const;
 export type Permiso = (typeof PERMISOS)[number];
 
+/** Permisos del contenido del sitio (blog, casos, vacantes, preguntas, clientes, juegos y publicar). */
+const CONTENIDO: readonly Permiso[] = ['contenido.ver', 'contenido.editar', 'contenido.publicar'];
+
 const MATRIZ: Record<Rol, readonly Permiso[]> = {
   dev: PERMISOS,
-  admin: PERMISOS,
+  // Admin ve y gestiona todo el negocio (finanzas, actividades, conversaciones, clientes...) salvo el
+  // contenido del sitio: eso queda en el rol Contenido (y en dev).
+  admin: PERMISOS.filter((x) => !CONTENIDO.includes(x)),
   comercial: [
     'leads.ver', 'leads.editar', 'leads.exportar',
     'marketing.ver', 'marketing.editar', 'marketing.enviar',

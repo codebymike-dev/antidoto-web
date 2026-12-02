@@ -86,7 +86,7 @@ export function EscenaGastos() {
               <span class="es-cuenta-pista">
                 <i style={vars({ '--a': a / 100 })} />
               </span>
-              {i === 0 && <b class="es-marca">La más grande</b>}
+              {i === 0 && <b class="es-mayor">La más grande</b>}
             </li>
           ))}
         </ul>
