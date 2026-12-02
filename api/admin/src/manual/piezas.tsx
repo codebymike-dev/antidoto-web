@@ -51,7 +51,7 @@ export function Tabla({ cabeza, filas }: { cabeza: string[]; filas: ComponentChi
         <tbody>
           {filas.map((f) => (
             <tr>
-              {f.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+              {f.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td data-etiqueta={cabeza[i]}>{c}</td>))}
             </tr>
           ))}
         </tbody>

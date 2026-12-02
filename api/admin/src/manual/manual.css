@@ -64,6 +64,7 @@
 /* Capítulo: índice lateral y texto ------------------------------------------- */
 .manual {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -141,6 +142,7 @@
 }
 
 .manual-texto {
+  min-width: 0;
   max-width: 860px;
   font-size: 15px;
   line-height: 1.65;
@@ -247,6 +249,42 @@
 }
 .ir-pantalla {
   margin-top: 18px;
+}
+/* En pantallas angostas cada fila se apila con la etiqueta de su columna. */
+@media (max-width: 560px) {
+  .tabla-manual .tabla {
+    min-width: 0;
+  }
+  .tabla-manual thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tabla-manual tr {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--linea);
+  }
+  .tabla-manual tbody tr:first-child {
+    border-top: 0;
+  }
+  .tabla-manual .tabla td,
+  .tabla-manual .tabla th {
+    padding: 0;
+    border-top: 0;
+  }
+  .tabla-manual td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
 }
 .preguntas-manual {
   display: grid;
