@@ -193,7 +193,80 @@ function Lista({ yo }: { yo: Yo }) {
           ))}
         </ul>
       )}
+      <FacturasPortal />
     </>
+  );
+}
+
+interface FacturaPortal {
+  id: string;
+  numero: string | null;
+  fecha: string | null;
+  vence: string | null;
+  total: number;
+  saldo: number;
+  moneda: string | null;
+  estado: 'pagada' | 'pendiente' | 'vencida';
+}
+const ESTADO_FACTURA: Record<FacturaPortal['estado'], { texto: string; tono: string }> = {
+  pagada: { texto: 'Pagada', tono: 'exito' },
+  pendiente: { texto: 'Por pagar', tono: 'info' },
+  vencida: { texto: 'Vencida', tono: 'peligro' },
+};
+const pesos = (n: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+
+/** Facturas de la organización en Alegra: solo si el equipo de Antídoto lo encendió. */
+function FacturasPortal() {
+  const d = useDatos<{ activo: boolean; facturas: FacturaPortal[] }>('/portal/api/facturas');
+  if (!d.datos?.activo) return null;
+  const { facturas } = d.datos;
+  const saldo = facturas.reduce((a, f) => a + f.saldo, 0);
+  return (
+    <section class="tarjeta portal-facturas">
+      <h2 class="titulo-bloque">Facturas</h2>
+      {!facturas.length ? (
+        <p class="suave">Todavía no hay facturas a nombre de tu empresa.</p>
+      ) : (
+        <>
+          {saldo > 0.5 && <p>Saldo pendiente: <strong>{pesos(saldo)}</strong></p>}
+          <div class="tabla-desplazable">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th scope="col">Factura</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Vence</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="num">Total</th>
+                  <th scope="col" class="num">Saldo</th>
+                  <th scope="col"><span class="sr">Descargar</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {facturas.map((f) => (
+                  <tr>
+                    <th scope="row">{f.numero ?? f.id}</th>
+                    <td>{dia(f.fecha)}</td>
+                    <td>{dia(f.vence)}</td>
+                    <td>
+                      <Insignia tono={ESTADO_FACTURA[f.estado].tono}>{ESTADO_FACTURA[f.estado].texto}</Insignia>
+                    </td>
+                    <td class="num">{pesos(f.total)}</td>
+                    <td class="num">{f.saldo > 0.5 ? pesos(f.saldo) : <span class="suave">0</span>}</td>
+                    <td>
+                      <a href={`/portal/api/facturas/${encodeURIComponent(f.id)}/pdf`} target="_blank" rel="noopener" aria-label={`Descargar el PDF de la factura ${f.numero ?? f.id}`}>
+                        PDF
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="suave texto-chico">Montos en pesos colombianos. Si algo no cuadra, escríbele a tu contacto en Antídoto.</p>
+        </>
+      )}
+    </section>
   );
 }
 

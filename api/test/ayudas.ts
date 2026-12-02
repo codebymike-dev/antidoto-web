@@ -29,7 +29,7 @@ export interface Pruebas {
  * Registra beforeAll y afterAll en el archivo que la llama. Los ganchos `interceptar` dejan
  * responder llamadas externas (Anthropic, GitHub...) antes de dejarlas pasar a la red.
  */
-export function prepararPruebas(interceptar?: (url: string, init?: RequestInit) => Response | Promise<Response> | null): Pruebas {
+export function prepararPruebas(interceptar?: (url: string, init?: RequestInit) => Response | Promise<Response | null> | null): Pruebas {
   const p = { correos: [] as Correo[] } as Pruebas;
   let cerrar: () => Promise<void>;
 

@@ -25,6 +25,7 @@ export const RUTAS: Ruta[] = [
   { patron: r('misiones'), vista: perezoso(() => import('./vistas/Misiones')), nav: 'misiones', permiso: 'misiones.ver', titulo: 'Misiones' },
   { patron: r('contenido'), vista: perezoso(() => import('./vistas/Contenido')), nav: 'contenido', permiso: 'contenido.ver', titulo: 'Contenido del sitio' },
   { patron: r(`contenido/(nuevo|${UUID.slice(1, -1)})`), vista: perezoso(() => import('./vistas/EditorContenido')), nav: 'contenido', permiso: 'contenido.ver', titulo: 'Editar contenido' },
+  { patron: r('finanzas(?:/(cartera|pagar|facturas|gastos|estados|conexion))?'), vista: perezoso(() => import('./vistas/Finanzas')), nav: 'finanzas', permiso: 'finanzas.ver', titulo: 'Finanzas' },
   { patron: r('metricas'), vista: perezoso(() => import('./vistas/Metricas')), nav: 'metricas', permiso: 'leads.ver', titulo: 'Métricas' },
   { patron: r('campanas'), vista: perezoso(() => import('./vistas/Campanas')), nav: 'campanas', permiso: 'marketing.ver', titulo: 'Campañas' },
   { patron: r(`campanas/(nueva|${UUID.slice(1, -1)})`), vista: perezoso(() => import('./vistas/Campana')), nav: 'campanas', permiso: 'marketing.ver', titulo: 'Campaña' },
@@ -72,6 +73,10 @@ export const NAV: { grupo: string; entradas: EntradaNav[] }[] = [
   {
     grupo: 'Sitio',
     entradas: [{ clave: 'contenido', texto: 'Contenido', href: '/admin/contenido', permiso: 'contenido.ver', icono: 'contenido' }],
+  },
+  {
+    grupo: 'Finanzas',
+    entradas: [{ clave: 'finanzas', texto: 'Finanzas', href: '/admin/finanzas', permiso: 'finanzas.ver', icono: 'finanzas' }],
   },
   {
     grupo: 'Análisis',

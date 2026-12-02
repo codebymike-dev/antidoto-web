@@ -11,6 +11,7 @@
 //   GET  /v1/novedades[?locale=]    archivo público de campañas (JSON)
 //   GET  /v1/novedades/<id>         versión web de una campaña enviada
 //   POST /v1/resend/webhook         eventos de Resend, firmados con Svix
+//   POST /v1/alegra/webhook         avisos de Alegra (facturas de venta y de compra), firmados con HMAC (src/finanzas/webhook.ts)
 //   GET  /v1/contenido?tipo=        contenido publicado desde el panel, para el build del sitio
 //   GET  /v1/medios/<id>            imágenes de ese contenido (Blob)
 //   GET  /v1/ajustes                ajustes del sitio (regalo de bienvenida, video del hero)
@@ -50,11 +51,13 @@ import { rutasSistema } from './rutas/sistema';
 import { pendientesSiToca } from './pendientes';
 import { rutasExportar } from './rutas/exportar';
 import { rutasMisiones } from './rutas/misiones';
+import { rutasFinanzas } from './rutas/finanzas';
+import { webhookAlegra } from './finanzas/webhook';
 import { githubConfigurado, irAGithub, volverDeGithub } from './github';
 import { json } from './util';
 
 // Rutas del panel por módulo (src/rutas/), todas con sesión. Cada una exige su permiso.
-const MODULOS: Modulo[] = [rutasEquipo, rutasInicio, rutasLeads, rutasMarketing, rutasConversaciones, rutasContenido, rutasMisiones, rutasProyectos, rutasAprobaciones, rutasAccesos, rutasSistema, rutasExportar];
+const MODULOS: Modulo[] = [rutasEquipo, rutasInicio, rutasLeads, rutasMarketing, rutasConversaciones, rutasContenido, rutasMisiones, rutasFinanzas, rutasProyectos, rutasAprobaciones, rutasAccesos, rutasSistema, rutasExportar];
 
 export async function manejar(req: Request, env: Env, diferir: (p: Promise<unknown>) => void): Promise<Response> {
   const url = new URL(req.url);
@@ -124,6 +127,7 @@ export async function manejar(req: Request, env: Env, diferir: (p: Promise<unkno
   if (ruta === '/v1/suscripcion/baja' && (metodo === 'GET' || metodo === 'POST')) return baja(req, db, env);
   if (ruta === '/v1/suscripcion/preferencias' && (metodo === 'GET' || metodo === 'POST')) return preferencias(req, db, env);
   if (ruta === '/v1/resend/webhook' && metodo === 'POST') return webhookResend(req, env, db);
+  if (ruta === '/v1/alegra/webhook' && metodo === 'POST') return webhookAlegra(req, env, db, diferir);
 
   if (ruta === '/salud') return json({ ok: true });
 

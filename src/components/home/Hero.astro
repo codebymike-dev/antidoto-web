@@ -130,7 +130,8 @@ const resto = await Promise.all(
   .insignia svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--color-glow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   /* Interlínea holgada: el resaltado tiene caja y no debe tocar la línea de arriba. */
   h1 { margin: 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.14; color: var(--color-paper); text-shadow: 0 2px 24px rgb(15 24 29 / 0.35); }
-  h1 .resaltado { padding: 0 0.22em; text-shadow: none; }
+  /* El resaltado puede partirse: en una columna angosta no cabe en una línea y se saldría hacia el estudio. */
+  h1 .resaltado { padding: 0 0.22em; text-shadow: none; white-space: normal; }
   .lead { margin: 0; max-width: 34em; color: var(--color-fg-soft); font-size: 19px; }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .hero :focus-visible { outline-color: var(--color-antidote); }

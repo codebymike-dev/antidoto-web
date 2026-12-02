@@ -4,7 +4,7 @@ import { useDatos } from '../api';
 import { useYo, usePuede } from '../sesion';
 import type { DatosMisiones } from '../misiones';
 import { ESTADOS, SERVICIOS, ESTADOS_CAMPANA } from '../textos';
-import { cuenta, fecha, hace, numero, usd } from '../formato';
+import { cuenta, fecha, hace, numero, pesos, usd } from '../formato';
 import { Cabecera, Cifra, Cifras, FalloCarga, Insignia, Tarjeta, Cargando, Vacio } from '../ui/base';
 import { Medidor } from '../ui/graficas';
 import { TONO_ESTADO } from './Solicitudes';
@@ -21,6 +21,7 @@ export interface DatosInicio {
   };
   novedades?: { activos: number; enCurso: { id: string; asunto: string; estado: string; programada: number | null }[] };
   proyectos?: { activos: number; hoy: string; proximos: { id: string; titulo: string; vence: string; estado: string; proyectoId: string; proyecto: string; codigo: string }[] };
+  finanzas?: { caja: number; carteraVencida: number; ventasMes: number; ventasMesAnterior: number; ultima: number | null };
   asesor?: { configurado: boolean; activo: boolean; tope: number; gastoHoy: number; conversacionesHoy: number; preguntasHoy: number; derivacionesHoy: number } | null;
   [bloque: string]: unknown;
 }
@@ -48,7 +49,7 @@ export default function Inicio() {
 }
 
 function Contenido({ d }: { d: DatosInicio }) {
-  const { leads, novedades, asesor, proyectos } = d;
+  const { leads, novedades, asesor, proyectos, finanzas } = d;
   // Misiones vive en otro proyecto: se pide aparte para que su demora no frene el Inicio, y si no
   // responde, su bloque simplemente no sale (la sección Misiones sí lo avisa).
   const puede = usePuede();
@@ -69,6 +70,17 @@ function Contenido({ d }: { d: DatosInicio }) {
         {leads && <Cifra etiqueta="En curso" valor={numero(leads.abiertos)} nota="nuevas, contactadas o cotizadas" href="/admin/metricas" />}
         {asesor && <Cifra etiqueta="Chat con IA hoy" valor={numero(asesor.conversacionesHoy)} nota={`conversaciones, ${asesor.derivacionesHoy} derivadas al equipo`} href="/admin/conversaciones" />}
         {proyectos && <Cifra etiqueta="Proyectos activos" valor={numero(proyectos.activos)} nota={proyectos.proximos.length ? `${proyectos.proximos.length} entregables esta semana` : 'sin entregables esta semana'} href="/admin/proyectos" />}
+        {finanzas && <Cifra etiqueta="Ventas del mes" valor={pesos(finanzas.ventasMes)} nota={`sin impuestos; el mes pasado fueron ${pesos(finanzas.ventasMesAnterior)}`} href="/admin/finanzas" />}
+        {finanzas && <Cifra etiqueta="Disponible" valor={pesos(finanzas.caja)} nota="en bancos y caja, según Alegra" href="/admin/finanzas" />}
+        {finanzas && (
+          <Cifra
+            etiqueta="Cartera vencida"
+            valor={pesos(finanzas.carteraVencida)}
+            nota={finanzas.carteraVencida ? 'facturas con el plazo cumplido' : 'nada vencido'}
+            href="/admin/finanzas/cartera"
+            tono={finanzas.carteraVencida ? 'alerta' : undefined}
+          />
+        )}
         {misiones && (
           <Cifra
             etiqueta="Misiones activas"

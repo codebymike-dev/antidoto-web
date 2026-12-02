@@ -152,3 +152,96 @@ export function Medidor({ valor, max, etiqueta }: { valor: number; max: number; 
     </div>
   );
 }
+
+export interface PuntoDoble {
+  etiqueta: string;
+  detalle?: string;
+  a: number;
+  b: number;
+}
+
+/**
+ * Columnas agrupadas de dos series en el tiempo (ventas contra gastos, entradas contra salidas).
+ * Leyenda siempre visible, un solo eje desde cero, tooltip con las dos cifras al pasar o enfocar
+ * cada periodo y la tabla con los mismos datos. Los valores negativos se dibujan como cero (la
+ * tabla y el tooltip muestran el número real).
+ */
+export function ColumnasDobles({
+  puntos,
+  series,
+  formato = numero,
+  alto = 180,
+}: {
+  puntos: PuntoDoble[];
+  series: [string, string];
+  formato?: (n: number) => string;
+  alto?: number;
+}) {
+  const [activo, setActivo] = useState<number | null>(null);
+  if (!puntos.length) return <p class="suave">Sin datos todavía.</p>;
+  const max = Math.max(1e-9, ...puntos.flatMap((p) => [p.a, p.b]));
+  const ancho = 100 / puntos.length;
+  const columna = Math.min(16, Math.max(3, 280 / puntos.length - 3));
+  const nivel = (v: number) => (v > 0 ? Math.max(3, (v / max) * (alto - 8)) : 0);
+  const p = activo === null ? null : puntos[activo];
+  return (
+    <figure class="columnas columnas-dobles">
+      <ul class="leyenda">
+        <li>
+          <span class="leyenda-marca serie-a" aria-hidden="true" />
+          {series[0]}
+        </li>
+        <li>
+          <span class="leyenda-marca serie-b" aria-hidden="true" />
+          {series[1]}
+        </li>
+      </ul>
+      <div class="columnas-lienzo" style={{ height: `${alto}px` }} onPointerLeave={() => setActivo(null)}>
+        <svg viewBox={`0 0 100 ${alto}`} preserveAspectRatio="none" aria-hidden="true">
+          <line class="eje" x1="0" x2="100" y1={alto - 0.5} y2={alto - 0.5} vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="columnas-marcas">
+          {puntos.map((x, i) => (
+            <button
+              type="button"
+              class={`columna columna-par${activo === i ? ' activa' : ''}`}
+              style={{ width: `${ancho}%` }}
+              aria-label={`${x.detalle ?? x.etiqueta}: ${series[0]} ${formato(x.a)}, ${series[1]} ${formato(x.b)}`}
+              onPointerEnter={() => setActivo(i)}
+              onFocus={() => setActivo(i)}
+              onBlur={() => setActivo(null)}
+            >
+              <span class="columna-nivel serie-a" style={{ height: `${nivel(x.a)}px`, width: `${columna}px` }} />
+              <span class="columna-nivel serie-b" style={{ height: `${nivel(x.b)}px`, width: `${columna}px` }} />
+            </button>
+          ))}
+        </div>
+        {p && (
+          <div class="tooltip" style={{ left: `${(activo! + 0.5) * ancho}%` }} role="presentation">
+            <span>{p.detalle ?? p.etiqueta}</span>
+            <span class="tooltip-fila">
+              <span class="leyenda-marca serie-a" aria-hidden="true" />
+              {series[0]} <strong>{formato(p.a)}</strong>
+            </span>
+            <span class="tooltip-fila">
+              <span class="leyenda-marca serie-b" aria-hidden="true" />
+              {series[1]} <strong>{formato(p.b)}</strong>
+            </span>
+          </div>
+        )}
+      </div>
+      <div class="columnas-eje" aria-hidden="true">
+        <span>{puntos[0]!.etiqueta}</span>
+        <span>{puntos.at(-1)!.etiqueta}</span>
+      </div>
+      <details class="ver-tabla">
+        <summary>Ver tabla</summary>
+        <TablaDatos
+          cabeza={['Periodo', series[0], series[1]]}
+          filas={puntos.map((x) => [x.detalle ?? x.etiqueta, formato(x.a), formato(x.b)])}
+          pie={['Total', formato(puntos.reduce((s, x) => s + x.a, 0)), formato(puntos.reduce((s, x) => s + x.b, 0))]}
+        />
+      </details>
+    </figure>
+  );
+}

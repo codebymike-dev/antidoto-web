@@ -13,6 +13,7 @@ import { seguimiento } from './seguimiento';
 import { limpiarConversaciones } from './asesor/guardado';
 import { anotarRevision } from './rutas/sistema';
 import { ahora } from './util';
+import { sincronizarSiToca } from './finanzas/sincronizar';
 
 export const CADA_MS = 5 * 60_000;
 /** Tope de vueltas al mandar una campaña entera: 40 vueltas de hasta 500 correos. */
@@ -49,6 +50,8 @@ export async function correrPendientes(env: Env, db: Db, appUrl: string): Promis
     .catch(fallo('seguimiento'));
   const recordados = await recordatorios(env, db, appUrl).catch(fallo('recordatorios'));
   const borradas = await limpiarConversaciones(db, ahora()).catch(fallo('limpieza de conversaciones'));
+  // Copia local de Alegra (solo si está configurada; corre cada 10 minutos o si hay avisos sin procesar).
+  await sincronizarSiToca(env, db).catch(fallo('finanzas'));
   await anotarRevision(db, {
     programadas,
     abDecididas: pruebasAb,

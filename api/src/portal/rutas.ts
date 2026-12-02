@@ -9,6 +9,7 @@ import { enviar, correoRespuestaCliente } from '../correo';
 import { respuestaArchivo } from '../rutas/proyectos';
 import { ahora, json, uuid } from '../util';
 import { salirCliente, type SesionCliente } from './auth';
+import { facturasCliente, pdfFactura } from '../finanzas/portal';
 
 const U = '([0-9a-f-]{36})';
 
@@ -33,6 +34,9 @@ export async function rutasPortal(c: CtxPortal): Promise<Response> {
   if ((m = ruta.match(new RegExp(`^/portal/api/proyectos/${U}/comentar$`))) && metodo === 'POST') return comentar(c, m[1]!);
   if ((m = ruta.match(new RegExp(`^/portal/api/entregables/${U}/(aprobar|cambios)$`))) && metodo === 'POST') return responder(c, m[1]!, m[2] as 'aprobar' | 'cambios');
   if ((m = ruta.match(new RegExp(`^/portal/api/archivos/${U}$`))) && metodo === 'GET') return archivo(c, m[1]!);
+  // Facturas de Alegra (src/finanzas/portal.ts): solo con el ajuste encendido y por el NIT de la organización.
+  if (ruta === '/portal/api/facturas' && metodo === 'GET') return facturasCliente(c.env, c.db, sesion.organizacion.id);
+  if ((m = ruta.match(/^\/portal\/api\/facturas\/([A-Za-z0-9-]{1,64})\/pdf$/)) && metodo === 'GET') return pdfFactura(c.env, c.db, sesion.organizacion.id, m[1]!);
   return json({ error: 'no existe' }, 404);
 }
 

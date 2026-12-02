@@ -21,6 +21,7 @@ const TIPOS: Record<string, string> = {
   contenido: 'Contenido del sitio',
   proyecto: 'Proyectos',
   organizacion: 'Organizaciones',
+  factura: 'Facturas de Alegra',
   usuario: 'Equipo',
 };
 

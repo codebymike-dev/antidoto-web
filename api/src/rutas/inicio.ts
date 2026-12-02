@@ -5,6 +5,8 @@ import { ajustesAsesor, hoyBogota } from '../asesor/presupuesto';
 import { puede } from '../permisos';
 import { ahora, json, DIA, HORA } from '../util';
 import type { Ctx } from './contexto';
+import { inicioFinanzas } from './finanzas';
+import { finFacturas } from '../db/schema';
 
 export interface Resultado {
   tipo: string;
@@ -107,6 +109,16 @@ async function inicio(c: Ctx): Promise<Response> {
     );
   }
 
+  if (puede(rol, 'finanzas.ver')) {
+    tareas.push(
+      inicioFinanzas(db)
+        .then((f) => {
+          if (f) r.finanzas = f;
+        })
+        .catch((e) => console.error('[inicio] finanzas', e)),
+    );
+  }
+
   await Promise.all(tareas);
   return json(r);
 }
@@ -181,6 +193,16 @@ async function buscar(c: Ctx): Promise<Response> {
         .then((f) => f.map((x) => ({ tipo: 'organizacion', id: x.id, titulo: x.nombre, detalle: x.sector, href: `/admin/organizaciones/${x.id}` }))),
     );
   }
+  if (puede(rol, 'finanzas.ver'))
+    grupos.push(
+      db
+        .select({ id: finFacturas.id, numero: finFacturas.numero, cliente: finFacturas.clienteNombre, fecha: finFacturas.fecha })
+        .from(finFacturas)
+        .where(or(like(finFacturas.numero, patron), like(finFacturas.clienteNombre, patron)))
+        .orderBy(desc(finFacturas.fecha))
+        .limit(POR_TIPO)
+        .then((f) => f.map((x) => ({ tipo: 'factura', id: x.id, titulo: `Factura ${x.numero ?? x.id}`, detalle: [x.cliente, x.fecha].filter(Boolean).join(' · '), href: `/admin/finanzas/facturas?q=${encodeURIComponent(x.numero ?? x.id)}` }))),
+    );
   grupos.push(
     db
       .select({ id: usuarios.id, nombre: usuarios.nombre, email: usuarios.email })

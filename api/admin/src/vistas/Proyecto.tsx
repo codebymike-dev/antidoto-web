@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks';
 import { SERVICIOS as LISTA_SERVICIOS, type ServicioId } from '@api/dominio';
 import { api, subirArchivoEntregable, mensajeError, useDatos, ErrorApi } from '../api';
 import { usePuede } from '../sesion';
+import { FacturacionProyecto } from './FacturacionTarjetas';
 import { SERVICIOS } from '../textos';
 import { fechaLarga, hace, pesos } from '../formato';
 import type { Usuario } from '../tipos';
@@ -203,6 +204,7 @@ export default function Proyecto({ params }: { params: string[] }) {
 
         <div class="editor-lateral">
           <DatosProyecto p={p} usuarios={usuarios} editable={editable} verValor={puede('proyectos.valor')} hacer={hacer} />
+          {puede('finanzas.ver') && <FacturacionProyecto proyectoId={p.id} editable={editable} />}
           {organizacion && (
             <Tarjeta titulo="Organización" acciones={<a href={`/admin/organizaciones/${organizacion.id}`}>Abrir ficha</a>}>
               <Datos filas={[['Nombre', organizacion.nombre], ['NIT', organizacion.nit], ['Sector', organizacion.sector]]} />

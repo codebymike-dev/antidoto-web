@@ -385,9 +385,9 @@ export const ui = {
     inicio: {
       insignia: 'Estudio creativo con licencia de SST',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Formación, video y eventos que tu equipo ', 'sí recuerda'],
-      lead: 'Formaciones vivenciales, producción audiovisual, catering y actividades digitales para áreas de SST, talento humano y bienestar.',
-      cotizar: 'Cotizar en 3 pasos',
+      titulo: ['Experiencias que transforman ', 'la cultura de seguridad'],
+      lead: 'Diseñamos y ejecutamos formaciones vivenciales, videos y jornadas completas para ARL, áreas de SST y talento humano, con la evidencia lista para tu auditoría.',
+      cotizar: 'Cotiza tu jornada',
       probar: 'Ver una actividad en vivo',
       estudio: {
         label: 'Estudio de Antídoto en pixel art: una sala con pizarra de pósits, pantalla con un chat, cámara de video, mesa de catering y estante de prototipos. Un facilitador recorre la sala y habla de cada línea.',
@@ -878,9 +878,9 @@ export const ui = {
     inicio: {
       insignia: 'Creative studio with a health and safety license',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Training, video and events your team ', 'actually remembers'],
-      lead: 'Experiential training, video production, catering and digital activities for health and safety, HR and wellbeing teams.',
-      cotizar: 'Get a quote in 3 steps',
+      titulo: ['Experiences that transform ', 'your safety culture'],
+      lead: 'We design and run experiential training, videos and full-day programs for occupational risk insurers (ARL), health and safety teams and HR, with the evidence ready for your audit.',
+      cotizar: 'Quote your program',
       probar: 'See a live activity',
       estudio: {
         label: 'Antídoto studio in pixel art: a room with a sticky note board, a screen with a chat, a video camera, a catering table and a shelf of prototypes. A facilitator walks around and talks about each line.',
@@ -1375,9 +1375,9 @@ export const ui = {
     inicio: {
       insignia: 'Estúdio criativo com licença de SST',
       insigniaSello: 'Res. 36081-2026',
-      titulo: ['Treinamento, vídeo e eventos que sua equipe ', 'lembra de verdade'],
-      lead: 'Treinamentos vivenciais, produção audiovisual, catering e atividades digitais para as áreas de SST, gestão de pessoas e bem-estar, na Colômbia e em português.',
-      cotizar: 'Orçamento em 3 passos',
+      titulo: ['Experiências que transformam ', 'a cultura de segurança'],
+      lead: 'Desenhamos e executamos treinamentos vivenciais, vídeos e jornadas completas para ARL (seguradoras de riscos ocupacionais), áreas de SST e gestão de pessoas, na Colômbia e em português, com a evidência pronta para sua auditoria.',
+      cotizar: 'Orce sua jornada',
       probar: 'Ver uma atividade ao vivo',
       estudio: {
         label: 'Estúdio da Antídoto em pixel art: uma sala com quadro de post-its, tela com um chat, câmera de vídeo, mesa de catering e estante de protótipos. Um facilitador percorre a sala e fala de cada linha.',
