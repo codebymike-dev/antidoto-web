@@ -1026,7 +1026,7 @@
   justify-self: end;
   height: 10px;
   border-radius: 4px;
-  background: var(--bruma-2);
+  background: var(--linea-input);
 }
 .es-rama:nth-of-type(1) i {
   width: 90%;
