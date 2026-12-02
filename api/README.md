@@ -180,5 +180,5 @@ Servicios externos:
 - `src/marketing/`: suscripciones, confirmación, baja y preferencias (`suscripciones.ts`), enlaces de los correos (`enlaces.ts`), formato de campañas (`render.ts`), motor de envío con programación y prueba A/B (`envios.ts`), bienvenida, recordatorio e invitaciones (`automaticos.ts`), archivo público (`publico.ts`), webhook de Resend (`webhook.ts`) y API del panel (`admin.ts`).
 - `src/asesor/`: chat con IA. Prompt (`prompt.ts`), conocimiento (`conocimiento.ts` y lo publicado en el panel en `publicado.ts`), herramientas, bucle con el modelo inyectado (`bucle.ts`), guardia de cifras, costo y tope diario (`costo.ts`, `presupuesto.ts`), conversaciones guardadas (`guardado.ts`), temas (`temas.ts`), llamada a la API de Claude con `fetch` (`motor.ts`) y ruta (`ruta.ts`).
 - `src/db/schema.ts`: modelo de datos. Migraciones en `migraciones/`.
-- `admin/`: panel y portal en Preact (`index.html` y `portal.html`), con pruebas en `admin/test/`.
+- `admin/`: panel y portal en Preact (`index.html` y `portal.html`), con pruebas en `admin/test/`. El manual del panel (`/admin/manual`, un capítulo por módulo con escenas animadas) vive en `admin/src/manual/`.
 - El texto de la autorización vive en `../src/data/consentimiento.ts` y lo comparten el sitio y la API.
