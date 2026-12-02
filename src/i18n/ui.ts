@@ -451,7 +451,7 @@ export const ui = {
             cifras: [['3', 'idiomas']],
             cotizar: 'Cotizar formación',
             afiche: 'Formaciones',
-            alt: 'Taller al aire libre con piezas de construcción y gafas de realidad virtual',
+            alt: 'Grupo grande en un salón saludando alrededor de la mesa con el modelo de bloques que construyeron',
           },
           audiovisual: {
             resumen: 'Videos que explican, capacitan y representan a tu empresa.',
@@ -467,7 +467,7 @@ export const ui = {
             cifras: [['+200', 'eventos'], ['Nacional', 'cobertura']],
             cotizar: 'Cotizar catering',
             afiche: 'Catering',
-            alt: 'Equipo de Antídoto sirviendo un buffet con flores y pasabocas',
+            alt: 'Platos de almuerzo servidos con carne asada, chorizo, mazorca, papa criolla y salsa',
           },
           diseno: {
             resumen: 'De la idea al producto final, con la identidad de cada marca.',
@@ -944,7 +944,7 @@ export const ui = {
             cifras: [['3', 'languages']],
             cotizar: 'Quote training',
             afiche: 'Training',
-            alt: 'Outdoor workshop with construction bricks and virtual reality headsets',
+            alt: 'Large group in a meeting room waving around the table with the block model they built',
           },
           audiovisual: {
             resumen: 'Videos that explain, train and represent your company.',
@@ -960,7 +960,7 @@ export const ui = {
             cifras: [['200+', 'events'], ['Nationwide', 'coverage']],
             cotizar: 'Quote catering',
             afiche: 'Catering',
-            alt: 'The Antídoto team serving a buffet with flowers and appetizers',
+            alt: 'Lunch plates served with grilled beef, sausage, corn on the cob, small yellow potatoes and sauce',
           },
           diseno: {
             resumen: 'From idea to finished product, with each brand’s identity.',
@@ -1441,7 +1441,7 @@ export const ui = {
             cifras: [['3', 'idiomas']],
             cotizar: 'Orçamento de treinamento',
             afiche: 'Treinamentos',
-            alt: 'Workshop ao ar livre com peças de construção e óculos de realidade virtual',
+            alt: 'Grupo grande em uma sala acenando em volta da mesa com o modelo de blocos que construíram',
           },
           audiovisual: {
             resumen: 'Vídeos que explicam, capacitam e representam sua empresa.',
@@ -1457,7 +1457,7 @@ export const ui = {
             cifras: [['+200', 'eventos'], ['Nacional', 'cobertura na Colômbia']],
             cotizar: 'Orçamento de catering',
             afiche: 'Catering',
-            alt: 'Equipe da Antídoto servindo um bufê com flores e petiscos',
+            alt: 'Pratos de almoço servidos com carne assada, linguiça, milho, batatinhas amarelas e molho',
           },
           diseno: {
             resumen: 'Da ideia ao produto final, com a identidade de cada marca.',
