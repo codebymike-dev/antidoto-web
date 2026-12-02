@@ -2467,13 +2467,13 @@ ol.lista-manual > li::before {
   animation: es-sello 0.3s var(--curva) calc(0.9s + var(--i) * 0.25s) both;
 }
 /* 17. Recorrido de un proyecto */
-.es-recorrido {
+.es-camino-proy {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-.es-recorrido::before {
+.es-camino-proy::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -2483,10 +2483,10 @@ ol.lista-manual > li::before {
   background: var(--medio);
   transform-origin: left center;
 }
-.anima .es-recorrido::before {
+.anima .es-camino-proy::before {
   animation: es-crecer-x 2s linear 0.2s both;
 }
-.es-recorrido li {
+.es-camino-proy li {
   position: relative;
   display: grid;
   justify-items: start;
@@ -2497,28 +2497,28 @@ ol.lista-manual > li::before {
   border-radius: 12px;
   box-shadow: var(--sombra);
 }
-.es-recorrido li.es-en-portal {
-  background: var(--cian-tinte);
+.es-camino-proy li.es-en-portal {
+  background: linear-gradient(var(--cian-tinte), var(--cian-tinte)), var(--papel);
   border-color: var(--cian);
 }
-.es-recorrido small {
+.es-camino-proy small {
   color: var(--hondo);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.es-recorrido b {
+.es-camino-proy b {
   font-size: 12.5px;
 }
-.anima .es-recorrido li {
+.anima .es-camino-proy li {
   animation: es-entrar 0.4s var(--curva) calc(0.2s + var(--i) * 0.5s) both;
 }
-.es-recorrido-pie {
+.es-camino-proy-pie {
   margin-top: 14px;
   text-align: center;
 }
-.es-recorrido-pie span {
+.es-camino-proy-pie span {
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
@@ -2527,7 +2527,7 @@ ol.lista-manual > li::before {
   font-size: 12px;
   font-weight: 600;
 }
-.anima .es-recorrido-pie span {
+.anima .es-camino-proy-pie span {
   animation: es-sello 0.4s var(--curva) 2.5s both;
 }
 
@@ -2938,11 +2938,11 @@ ol.lista-manual > li::before {
     grid-column: 1 / -1;
     font-size: 11.5px;
   }
-  .es-recorrido,
+  .es-camino-proy,
   .es-org-cifras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .es-recorrido::before {
+  .es-camino-proy::before {
     display: none;
   }
   .es-ficha-proy,

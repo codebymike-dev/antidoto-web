@@ -21,7 +21,7 @@ export function EscenaRecorrido() {
       titulo="El recorrido de un proyecto: la solicitud ganada se vuelve proyecto con sus etapas, el equipo sube un entregable visible, el cliente lo revisa en su portal y lo aprueba. Cada paso queda en la bitácora."
       nota="De la solicitud ganada a la aprobación del cliente. Ilustración."
     >
-      <ol class="es-recorrido">
+      <ol class="es-camino-proy">
         {RECORRIDO.map((p, i) => (
           <li style={v(i)} class={p.donde === 'Portal' ? 'es-en-portal' : undefined}>
             <small>{p.donde}</small>
@@ -30,7 +30,7 @@ export function EscenaRecorrido() {
           </li>
         ))}
       </ol>
-      <p class="es-recorrido-pie">
+      <p class="es-camino-proy-pie">
         <span>Todo queda en la bitácora</span>
       </p>
     </Escena>
