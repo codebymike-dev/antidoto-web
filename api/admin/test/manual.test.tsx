@@ -9,11 +9,13 @@ import * as Solicitudes from '../src/manual/capitulos/Solicitudes';
 import * as Proyectos from '../src/manual/capitulos/Proyectos';
 import * as Contenido from '../src/manual/capitulos/Contenido';
 import * as Campanas from '../src/manual/capitulos/Campanas';
+import * as Equipo from '../src/manual/capitulos/Equipo';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
 import { TiposInteractivo } from '../src/manual/escenas-contenido';
 import { EstadosContactoInteractivo } from '../src/manual/escenas-campanas';
+import { RolesInteractivo } from '../src/manual/escenas-equipo';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -23,7 +25,7 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver'];
+const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver', 'auditoria.ver'];
 // Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
@@ -31,6 +33,7 @@ const MODULOS: [string, ModuloCapitulo][] = [
   ['proyectos', Proyectos],
   ['contenido', Contenido],
   ['campanas', Campanas],
+  ['equipo', Equipo],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -161,6 +164,27 @@ describe('manual del panel', () => {
     fireEvent.click(rebotado);
     expect(rebotado.getAttribute('aria-pressed')).toBe('true');
     expect(container.textContent).toContain('El correo no existe');
+  });
+
+  test('el selector de roles dice qué puede y qué no cada rol', () => {
+    const { container, getByRole } = render(<RolesInteractivo />);
+    expect(container.textContent).toContain('El contenido del sitio');
+    const lectura = getByRole('button', { name: 'Solo lectura' });
+    fireEvent.click(lectura);
+    expect(lectura.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Cambiar cualquier cosa.');
+  });
+
+  test('el capítulo de Equipo lo ve cualquiera y el botón a Auditoría solo quien la ve', async () => {
+    const sin = con([], <Manual params={[]} />);
+    expect(sin.container.querySelector('a[href="/admin/manual/equipo"]')).not.toBeNull();
+    cleanup();
+    const lector = con([], <Manual params={['equipo', 'auditoria']} />);
+    await waitFor(() => expect(lector.container.querySelector('.leccion')).not.toBeNull());
+    expect(lector.container.querySelector('a.btn[href="/admin/auditoria"]')).toBeNull();
+    cleanup();
+    const admin = con(['auditoria.ver'], <Manual params={['equipo', 'auditoria']} />);
+    await waitFor(() => expect(admin.container.querySelector('a.btn[href="/admin/auditoria"]')).not.toBeNull());
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {

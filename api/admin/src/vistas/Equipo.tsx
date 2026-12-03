@@ -39,7 +39,11 @@ export default function Equipo() {
 
   return (
     <>
-      <Cabecera titulo="Equipo" descripcion="Personas con acceso al panel. Entran con un enlace a su correo, sin contraseñas." />
+      <Cabecera titulo="Equipo" descripcion={
+          <>
+            Personas con acceso al panel. Entran con un enlace a su correo, sin contraseñas. <a href="/admin/manual/equipo/equipo">Cómo funciona</a>
+          </>
+        } />
       <div class="rejilla-lateral">
         <div class="tarjeta sin-relleno">
           {d.error ? (

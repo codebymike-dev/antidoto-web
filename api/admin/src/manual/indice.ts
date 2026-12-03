@@ -71,6 +71,14 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Campanas'),
   },
   {
+    clave: 'equipo',
+    titulo: 'Equipo, cuenta, ajustes y auditoría',
+    resumen: 'Cómo se entra al panel, qué puede cada rol, cómo se agrega o se quita a alguien, los ajustes sin desplegar y el registro de cambios.',
+    icono: 'equipo',
+    pantalla: { href: '/admin/equipo', texto: 'Ir a Equipo' },
+    cargar: () => import('./capitulos/Equipo'),
+  },
+  {
     clave: 'finanzas',
     titulo: 'Finanzas con Alegra',
     resumen: 'Ventas, gastos, caja, cartera, cuentas por pagar y estados financieros con los datos de Alegra, de solo lectura.',

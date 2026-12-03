@@ -34,7 +34,11 @@ export default function Ajustes() {
 
   return (
     <>
-      <Cabecera titulo="Ajustes" descripcion="Cambios que se aplican al instante, sin desplegar de nuevo." />
+      <Cabecera titulo="Ajustes" descripcion={
+          <>
+            Cambios que se aplican sin desplegar de nuevo. <a href="/admin/manual/equipo/ajustes">Cómo funciona</a>
+          </>
+        } />
       {!editable && <Aviso>Solo una persona con rol Admin puede cambiar estos ajustes.</Aviso>}
       <div class="rejilla-2">
         <Tarjeta titulo="Chat con IA del sitio">

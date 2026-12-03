@@ -3339,6 +3339,154 @@ ol.lista-manual > li::before {
   animation-delay: 2.4s;
 }
 
+/* 31. Equipo: sesiones abiertas */
+.es-sesiones {
+  display: grid;
+  gap: 8px;
+}
+.es-sesiones li,
+.es-acceso-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+.es-sesion-donde {
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+}
+.es-sesion-donde small {
+  color: var(--suave);
+  font-size: 11.5px;
+}
+.es-sesion-cierra {
+  opacity: 0;
+}
+.anima .es-sesiones li {
+  animation: es-entrar 0.4s var(--curva) calc(0.2s + var(--i) * 0.15s) both;
+}
+.anima .es-sesiones li.es-sesion-cierra {
+  animation: es-cola-pasa 2s ease 0.4s both;
+}
+.anima .es-sesiones .es-pc-pulsa {
+  animation-delay: 1.3s;
+}
+
+/* 32. Quitar acceso */
+.es-acceso-fila {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 14px 16px;
+}
+.es-acceso-estado,
+.es-acceso-boton {
+  display: grid;
+  justify-items: end;
+}
+.es-acceso-estado > *,
+.es-acceso-boton > * {
+  grid-area: 1 / 1;
+}
+.es-acceso-antes {
+  opacity: 0;
+}
+.anima .es-acceso-antes {
+  animation: es-desde-1 0.3s ease 1.6s both;
+}
+.anima .es-acceso-despues {
+  animation: es-desde-0 0.3s ease 1.6s both;
+}
+.es-acceso-nota {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--suave);
+  font-size: 12px;
+}
+.anima .es-acceso-nota {
+  animation: es-entrar 0.4s var(--curva) 2s both;
+}
+
+/* 33. Dos tiempos de los ajustes */
+.es-dos-tiempos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.es-tiempo {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 14px 16px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.es-tiempo small {
+  color: var(--hondo);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.es-tiempo-sitio {
+  border-style: dashed;
+}
+.es-tiempo-cuando {
+  margin-top: 6px;
+}
+.anima .es-tiempo {
+  animation: es-entrar 0.4s var(--curva) 0.3s both;
+}
+.anima .es-tiempo-sitio {
+  animation-delay: 0.6s;
+}
+.anima .es-tiempo-cuando {
+  animation: es-sello 0.35s var(--curva) 1.1s both;
+}
+.anima .es-tiempo-sitio .es-tiempo-cuando {
+  animation-delay: 1.6s;
+}
+
+/* 34. Auditoría */
+.es-auditoria li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--linea);
+  font-size: 12px;
+}
+.es-auditoria li:first-child {
+  border-top: 0;
+}
+.es-aud-cuando,
+.es-aud-quien {
+  color: var(--suave);
+}
+.es-aud-quien {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.es-auditoria b {
+  font-weight: 600;
+}
+.es-auditoria {
+  padding: 4px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+.anima .es-auditoria li {
+  animation: es-entrar 0.4s var(--curva) calc(1.4s - var(--i) * 0.3s) both;
+}
+
 /* Escenas en pantallas angostas */
 @media (max-width: 640px) {
   .escena-lienzo {
@@ -3469,6 +3617,20 @@ ol.lista-manual > li::before {
   }
   .es-importar-filas li {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .es-dos-tiempos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .es-acceso-fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .es-acceso-boton {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+  .es-auditoria li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .es-imp-que {
     display: none;

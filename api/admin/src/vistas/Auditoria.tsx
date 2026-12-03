@@ -94,7 +94,11 @@ export default function Auditoria() {
 
   return (
     <>
-      <Cabecera titulo="Auditoría" descripcion="Cada cambio hecho desde el panel, con quién y cuándo. No guarda datos personales." />
+      <Cabecera titulo="Auditoría" descripcion={
+          <>
+            Cada cambio hecho desde el panel, con quién y cuándo. No guarda datos personales. <a href="/admin/manual/equipo/auditoria">Cómo funciona</a>
+          </>
+        } />
       <div class="barra-filtros">
         <div class="filtros-derecha filtros-izq">
           <label class="sr" for="f-usuario">
