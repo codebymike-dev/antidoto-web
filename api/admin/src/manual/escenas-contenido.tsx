@@ -116,7 +116,7 @@ export function EscenaEditor() {
   return (
     <Escena
       titulo="El editor de una entrada tiene la clave, los campos comunes y una pestaña por idioma. Al intentar publicar con datos faltantes, la pestaña de ese idioma muestra cuántos campos faltan y cada campo dice qué le falta."
-      nota="Editor de un artículo de ejemplo. Faltan dos datos en portugués."
+      nota="Editor de un artículo de ejemplo. El panel abre la pestaña donde faltan datos."
     >
       <div class="es-editor">
         <div class="es-editor-form">
@@ -129,9 +129,9 @@ export function EscenaEditor() {
             <span>Formación</span>
           </div>
           <div class="es-pestanas" aria-hidden="true">
-            <span class="activa">Español</span>
+            <span>Español</span>
             <span>English</span>
-            <span class="es-pestana-error">
+            <span class="activa es-pestana-error">
               Português <b>2</b>
             </span>
           </div>
