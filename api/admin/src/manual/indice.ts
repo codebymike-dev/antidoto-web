@@ -62,6 +62,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Contenido'),
   },
   {
+    clave: 'campanas',
+    titulo: 'Campañas y Contactos',
+    resumen: 'La lista de novedades: quién está suscrito, cómo se escribe, prueba y envía una campaña, y qué pasó con cada correo.',
+    icono: 'correo',
+    permiso: 'marketing.ver',
+    pantalla: { href: '/admin/campanas', texto: 'Ir a Campañas' },
+    cargar: () => import('./capitulos/Campanas'),
+  },
+  {
     clave: 'finanzas',
     titulo: 'Finanzas con Alegra',
     resumen: 'Ventas, gastos, caja, cartera, cuentas por pagar y estados financieros con los datos de Alegra, de solo lectura.',

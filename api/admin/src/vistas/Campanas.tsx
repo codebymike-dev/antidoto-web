@@ -34,7 +34,11 @@ export default function Campanas() {
     <>
       <Cabecera
         titulo="Campañas"
-        descripcion="Correos a la lista de novedades. Salen por lotes y solo a contactos activos que confirmaron."
+        descripcion={
+          <>
+            Correos a la lista de novedades. Salen por lotes y solo a contactos activos que confirmaron. <a href="/admin/manual/campanas">Cómo funciona</a>
+          </>
+        }
         acciones={
           puede('marketing.editar') && (
             <BotonEnlace variante="primario" href="/admin/campanas/nueva">

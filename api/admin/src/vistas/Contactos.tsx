@@ -30,7 +30,11 @@ export default function Contactos({ params }: { params: string[] }) {
     <>
       <Cabecera
         titulo="Contactos"
-        descripcion="Personas suscritas a las novedades. Solo reciben campañas quienes confirmaron desde su correo."
+        descripcion={
+          <>
+            Personas suscritas a las novedades. Solo reciben campañas quienes confirmaron desde su correo. <a href="/admin/manual/campanas/contactos">Cómo funciona</a>
+          </>
+        }
         acciones={
           puede('marketing.editar') && (
             <>

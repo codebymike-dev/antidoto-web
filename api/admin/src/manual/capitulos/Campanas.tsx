@@ -208,7 +208,7 @@ function Escribir() {
             ['{{nombre}}', 'El nombre de cada persona, si lo tiene.'],
           ]}
         />
-        <p>Deja una línea en blanco entre bloques. El enlace de baja y la dirección van solos al final del correo.</p>
+        <p>Deja una línea en blanco entre bloques. El enlace de baja, el de preferencias y los datos de Antídoto van solos al final del correo.</p>
       </Detalle>
       <Nota titulo="Plantillas y duplicar">
         <Boton>Guardar como plantilla</Boton> guarda el asunto y el mensaje para empezar otra campaña desde ahí. <Boton>Duplicar</Boton> crea una copia en borrador de cualquier campaña, incluso de una ya enviada.

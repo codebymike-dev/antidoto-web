@@ -8,10 +8,12 @@ import { lecciones, Portada } from '../src/manual/capitulos/Finanzas';
 import * as Solicitudes from '../src/manual/capitulos/Solicitudes';
 import * as Proyectos from '../src/manual/capitulos/Proyectos';
 import * as Contenido from '../src/manual/capitulos/Contenido';
+import * as Campanas from '../src/manual/capitulos/Campanas';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
 import { TiposInteractivo } from '../src/manual/escenas-contenido';
+import { EstadosContactoInteractivo } from '../src/manual/escenas-campanas';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -21,13 +23,14 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver'];
+const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver'];
 // Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
   ['solicitudes', Solicitudes],
   ['proyectos', Proyectos],
   ['contenido', Contenido],
+  ['campanas', Campanas],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -149,6 +152,15 @@ describe('manual del panel', () => {
     fireEvent.click(clientes);
     expect(clientes.getAttribute('aria-pressed')).toBe('true');
     expect(container.textContent).toContain('Solo marcas con autorización escrita.');
+  });
+
+  test('el selector de estados del contacto dice quién recibe campañas', () => {
+    const { container, getByRole } = render(<EstadosContactoInteractivo />);
+    expect(container.textContent).toContain('Confirmó desde su correo');
+    const rebotado = getByRole('button', { name: 'Rebotado' });
+    fireEvent.click(rebotado);
+    expect(rebotado.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('El correo no existe');
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {
