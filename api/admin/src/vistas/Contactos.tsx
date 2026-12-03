@@ -290,7 +290,7 @@ function Importar({ alListo }: { alListo: () => void }) {
         está en la lista, incluido quien se dio de baja, no se toca.
       </p>
       <p class="suave texto-chico">
-        Columnas reconocidas: <code>email</code> (o <code>correo</code>), <code>nombre</code>, <code>empresa</code>, <code>idioma</code> (es o en) e <code>intereses</code> (separados por{' '}
+        Columnas reconocidas: <code>email</code> (o <code>correo</code>), <code>nombre</code>, <code>empresa</code>, <code>idioma</code> (es, en o pt) e <code>intereses</code> (separados por{' '}
         <code>|</code>). Separador coma o punto y coma.
       </p>
       <form class="formulario fila-formulario" onSubmit={importar}>
