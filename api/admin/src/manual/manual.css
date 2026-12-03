@@ -3138,6 +3138,207 @@ ol.lista-manual > li::before {
   animation: es-entrar 0.4s var(--curva) 1.6s both;
 }
 
+/* 27. Campañas: importar un CSV */
+.es-importar,
+.es-ab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) 48px minmax(0, 1.4fr);
+  gap: 12px;
+  align-items: center;
+}
+.es-csv {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.es-csv small {
+  color: var(--hondo);
+  font-family: var(--texto);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.es-csv span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bruma);
+}
+.es-importar-filas {
+  display: grid;
+  gap: 6px;
+}
+.es-importar-filas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  font-size: 12px;
+}
+.es-imp-correo {
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.es-imp-que {
+  color: var(--suave);
+}
+.anima .es-importar-filas li {
+  animation: es-entrar 0.4s var(--curva) calc(0.9s + var(--i) * 0.35s) both;
+}
+
+/* 28. Audiencia de una campaña */
+.es-filas-anchas li {
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+}
+
+/* 29. Envío por lotes */
+.es-lotes-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.es-lotes-cabeza b {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 400;
+}
+.es-lotes-estado {
+  display: grid;
+}
+.es-lotes-estado > span {
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+.es-lote-enviando {
+  opacity: 0;
+}
+.anima .es-lote-enviando {
+  animation: es-cola-pasa 3s ease 0.4s both;
+}
+.anima .es-lote-enviada {
+  animation: es-desde-0 0.3s ease 3.2s both;
+}
+.es-lotes-lista {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 8px;
+}
+.es-lotes-lista li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cian-tinte);
+  border: 1px solid var(--cian);
+  font-size: 12px;
+}
+.es-lotes-lista small {
+  color: var(--hondo);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.anima .es-lotes-lista li {
+  animation: es-entrar 0.4s var(--curva) calc(0.6s + var(--i) * 0.9s) both;
+}
+.es-lotes .es-construye {
+  margin-top: 0;
+}
+.anima .es-lotes .es-construye i {
+  animation-delay: 0.6s;
+}
+.anima .es-lotes .es-antes {
+  animation-delay: 3.2s;
+}
+.anima .es-lotes .es-despues {
+  animation-delay: 3.2s;
+}
+
+/* 30. Prueba A/B */
+.es-ab-muestra {
+  display: grid;
+  gap: 8px;
+}
+.es-ab-variante,
+.es-ab-resto {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  font-size: 12.5px;
+}
+.es-ab-variante small,
+.es-ab-resto small {
+  color: var(--hondo);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.es-ab-dato {
+  color: var(--suave);
+  font-size: 12px;
+}
+.es-ab-gana {
+  border-color: var(--exito);
+}
+.es-ab-sello {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.es-ab-resto {
+  padding: 18px 16px;
+  box-shadow: var(--sombra-alta);
+}
+.es-ab-texto {
+  display: grid;
+  font-weight: 600;
+}
+.es-ab-texto > span {
+  grid-area: 1 / 1;
+}
+.es-ab-espera {
+  opacity: 0;
+  color: var(--suave);
+}
+.anima .es-ab-variante {
+  animation: es-entrar 0.4s var(--curva) calc(0.3s + var(--i, 0) * 0.2s) both;
+}
+.anima .es-ab-dato {
+  animation: es-desde-0 0.3s ease 1.3s both;
+}
+.anima .es-ab-sello {
+  animation: es-sello 0.35s var(--curva) 2.2s both;
+}
+.anima .es-ab-gana {
+  animation: es-latir 0.5s ease 2.2s both;
+}
+.anima .es-ab-espera {
+  animation: es-cola-pasa 2.6s ease 0.2s both;
+}
+.anima .es-ab-recibe {
+  animation: es-desde-0 0.3s ease 2.7s both;
+}
+.anima .es-ab .es-flecha-larga {
+  animation-delay: 2.4s;
+}
+
 /* Escenas en pantallas angostas */
 @media (max-width: 640px) {
   .escena-lienzo {
@@ -3257,8 +3458,20 @@ ol.lista-manual > li::before {
   }
   .es-editor,
   .es-reemplazo,
-  .es-publicar {
+  .es-publicar,
+  .es-importar,
+  .es-ab {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .es-importar .es-flecha-larga,
+  .es-ab .es-flecha-larga {
+    display: none;
+  }
+  .es-importar-filas li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .es-imp-que {
+    display: none;
   }
   .es-pub-estados {
     grid-template-columns: auto minmax(0, 1fr);
