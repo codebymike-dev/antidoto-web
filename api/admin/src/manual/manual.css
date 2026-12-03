@@ -3045,8 +3045,7 @@ ol.lista-manual > li::before {
   text-decoration: underline;
 }
 .anima .es-pub-cola {
-  animation: es-sello 0.3s var(--curva) 1.3s, es-desde-1 0.2s ease 2s;
-  animation-fill-mode: both;
+  animation: es-desde-1 0.2s ease 2s both;
 }
 .anima .es-pub-construye {
   animation: es-desde-0 0.2s ease 2s both;
