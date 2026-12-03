@@ -174,7 +174,7 @@ function Equipo() {
       <EscenaQuitarAcceso />
       <Puntos columnas={3}>
         <Punto marca={<Icono nombre="mas" />} titulo="Agregar persona">
-          Nombre, correo y rol, en la tarjeta de la derecha. Desde ese momento puede pedir su enlace para entrar.
+          Nombre, correo y rol, en la tarjeta Agregar persona. Desde ese momento puede pedir su enlace para entrar.
         </Punto>
         <Punto marca={<Icono nombre="equipo" />} titulo="Cambiar el rol">
           Con el selector de su fila. El cambio vale desde su siguiente pantalla.

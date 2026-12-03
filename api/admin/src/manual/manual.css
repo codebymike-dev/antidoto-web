@@ -3364,18 +3364,16 @@ ol.lista-manual > li::before {
   color: var(--suave);
   font-size: 11.5px;
 }
-.es-sesion-cierra {
-  opacity: 0;
+.es-sesion-cierra .es-sesion-donde {
+  opacity: 0.55;
+}
+.anima .es-sesion-cierra .es-sesion-donde {
+  animation: es-desde-1 0.3s ease 1.6s both;
 }
 .anima .es-sesiones li {
   animation: es-entrar 0.4s var(--curva) calc(0.2s + var(--i) * 0.15s) both;
 }
-.anima .es-sesiones li.es-sesion-cierra {
-  animation: es-cola-pasa 2s ease 0.4s both;
-}
-.anima .es-sesiones .es-pc-pulsa {
-  animation-delay: 1.3s;
-}
+
 
 /* 32. Quitar acceso */
 .es-acceso-fila {

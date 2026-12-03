@@ -42,7 +42,7 @@ const SESIONES = [
 export function EscenaSesiones() {
   return (
     <Escena
-      titulo="En Mi cuenta se ven las sesiones abiertas en cada navegador. La sesión de un portátil prestado se cierra con su botón Cerrar y desaparece de la lista; la sesión actual queda marcada como Esta sesión."
+      titulo="En Mi cuenta se ven las sesiones abiertas en cada navegador. La sesión de un portátil prestado se cierra con su botón Cerrar y queda marcada como Cerrada; la sesión actual queda marcada como Esta sesión."
       nota="Sesiones de ejemplo. Cerrar una saca al panel en ese navegador."
     >
       <ul class="es-sesiones">
@@ -54,8 +54,15 @@ export function EscenaSesiones() {
             </span>
             {s.esta ? (
               <Insignia tono="exito">Esta sesión</Insignia>
+            ) : s.cierra ? (
+              <span class="es-acceso-boton">
+                <span class="es-boton-falso es-acceso-antes es-pc-pulsa">Cerrar</span>
+                <span class="es-acceso-despues">
+                  <Insignia tono="apagado">Cerrada</Insignia>
+                </span>
+              </span>
             ) : (
-              <span class={`es-boton-falso${s.cierra ? ' es-pc-pulsa' : ''}`}>Cerrar</span>
+              <span class="es-boton-falso">Cerrar</span>
             )}
           </li>
         ))}
