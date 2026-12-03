@@ -3045,7 +3045,20 @@ ol.lista-manual > li::before {
   text-decoration: underline;
 }
 .anima .es-pub-cola {
-  animation: es-desde-1 0.2s ease 2s both;
+  animation: es-cola-pasa 1.1s ease 0.95s both;
+}
+/* En cola se ve solo entre el clic y la construcción: el estado final no la muestra. */
+@keyframes es-cola-pasa {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 .anima .es-pub-construye {
   animation: es-desde-0 0.2s ease 2s both;
@@ -3102,11 +3115,21 @@ ol.lista-manual > li::before {
   background: var(--papel);
 }
 .es-tachada {
+  position: relative;
   color: var(--suave);
-  text-decoration: line-through;
 }
-.anima .es-tachada {
-  animation: es-desde-0 0.3s ease 1.2s both;
+.es-tachada::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 50%;
+  height: 1.5px;
+  background: var(--peligro);
+  transform-origin: left center;
+}
+.anima .es-tachada::after {
+  animation: es-crecer-x 0.4s var(--curva) 1.2s both;
 }
 .anima .es-del-panel {
   animation: es-entrar 0.4s var(--curva) 0.4s both;
