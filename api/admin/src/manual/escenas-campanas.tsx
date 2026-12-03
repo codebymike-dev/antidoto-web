@@ -136,7 +136,7 @@ export function EscenaImportar() {
 
 const AUDIENCIA = [
   { quien: 'Ana', detalle: 'Español · Formaciones', estado: 'Activo', tono: 'exito', sigue: true },
-  { quien: 'Luis', detalle: 'English · Formaciones', estado: 'Activo', tono: 'exito', sigue: false },
+  { quien: 'Luis', detalle: 'Inglés · Formaciones', estado: 'Activo', tono: 'exito', sigue: false },
   { quien: 'Sara', detalle: 'Español · Audiovisual', estado: 'Activo', tono: 'exito', sigue: true },
   { quien: 'Pedro', detalle: 'Español · Catering', estado: 'Sin confirmar', tono: 'info', sigue: false },
   { quien: 'Marta', detalle: 'Español · Formaciones', estado: 'De baja', tono: 'apagado', sigue: false },
@@ -152,8 +152,8 @@ export function EscenaAudiencia() {
         <div class="es-chips">
           <span class="es-chip es-todas">Todos</span>
           <span class="es-chip es-elegido">Español</span>
-          <span class="es-chip">English</span>
-          <span class="es-chip">Português</span>
+          <span class="es-chip">Inglés</span>
+          <span class="es-chip">Portugués</span>
         </div>
         <p class="es-conteo">
           <span class="es-antes">5 contactos en la lista</span>
