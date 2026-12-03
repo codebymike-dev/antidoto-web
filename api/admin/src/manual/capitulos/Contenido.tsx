@@ -236,7 +236,7 @@ function Reglas() {
     <>
       <Lead>Algunas reglas protegen a Antídoto y a sus clientes. El panel no puede revisarlas por ti, así que conviene tenerlas presentes.</Lead>
       <EscenaReemplazo />
-      <Puntos columnas={2}>
+      <Puntos columnas={4}>
         <Punto marca="!" tono="peligro" titulo="Clientes, solo con autorización escrita">
           Ningún logo, nombre de cliente en un caso ni juego con su marca sin una autorización escrita del cliente.
         </Punto>
