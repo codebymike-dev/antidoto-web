@@ -53,6 +53,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Proyectos'),
   },
   {
+    clave: 'contenido',
+    titulo: 'Contenido del sitio',
+    resumen: 'Blog, portafolio, vacantes, preguntas frecuentes, clientes y juegos: escribirlos en tres idiomas, publicarlos y publicar el sitio.',
+    icono: 'contenido',
+    permiso: 'contenido.ver',
+    pantalla: { href: '/admin/contenido', texto: 'Ir a Contenido' },
+    cargar: () => import('./capitulos/Contenido'),
+  },
+  {
     clave: 'finanzas',
     titulo: 'Finanzas con Alegra',
     resumen: 'Ventas, gastos, caja, cartera, cuentas por pagar y estados financieros con los datos de Alegra, de solo lectura.',

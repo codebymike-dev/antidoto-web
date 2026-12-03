@@ -7,9 +7,11 @@ import Manual from '../src/vistas/Manual';
 import { lecciones, Portada } from '../src/manual/capitulos/Finanzas';
 import * as Solicitudes from '../src/manual/capitulos/Solicitudes';
 import * as Proyectos from '../src/manual/capitulos/Proyectos';
+import * as Contenido from '../src/manual/capitulos/Contenido';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
+import { TiposInteractivo } from '../src/manual/escenas-contenido';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -19,12 +21,13 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver'];
+const TODO: Permiso[] = ['finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver'];
 // Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
   ['solicitudes', Solicitudes],
   ['proyectos', Proyectos],
+  ['contenido', Contenido],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -137,6 +140,24 @@ describe('manual del panel', () => {
     expect(portal()).toContain('Confirmamos el rodaje');
     fireEvent.click(getByRole('checkbox', { name: /Entregable/ }));
     expect(portal()).not.toContain('Corte 1 del video');
+  });
+
+  test('el selector de tipos dice dónde sale cada tipo y su regla', () => {
+    const { container, getByRole } = render(<TiposInteractivo />);
+    expect(container.textContent).toContain('En /blog/');
+    const clientes = getByRole('button', { name: 'Clientes' });
+    fireEvent.click(clientes);
+    expect(clientes.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Solo marcas con autorización escrita.');
+  });
+
+  test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {
+    expect(CAPITULOS.find((c) => c.clave === 'contenido')?.permiso).toBe('contenido.ver');
+    const admin = con(['leads.ver', 'proyectos.ver', 'finanzas.ver'], <Manual params={[]} />);
+    expect(admin.container.querySelector('a[href="/admin/manual/contenido"]')).toBeNull();
+    cleanup();
+    const editor = con(['contenido.ver'], <Manual params={[]} />);
+    expect(editor.container.querySelector('a[href="/admin/manual/contenido"]')).not.toBeNull();
   });
 
   test('con movimiento reducido las escenas quedan en su estado final, sin animar ni botón de repetir', () => {

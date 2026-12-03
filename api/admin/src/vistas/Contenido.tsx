@@ -44,7 +44,11 @@ export default function Contenido() {
     <>
       <Cabecera
         titulo="Contenido del sitio"
-        descripcion="Lo que publica el sitio además de los servicios. Publica cada entrada y después publica el sitio para que salga."
+        descripcion={
+          <>
+            Lo que publica el sitio además de los servicios. Publica cada entrada y después publica el sitio para que salga. <a href="/admin/manual/contenido">Cómo funciona</a>
+          </>
+        }
         acciones={
           puede('contenido.editar') && (
             <BotonEnlace variante="primario" href={`/admin/contenido/nuevo?tipo=${tipo}`}>
