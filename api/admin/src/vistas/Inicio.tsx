@@ -36,7 +36,12 @@ export default function Inicio() {
   const d = useDatos<DatosInicio>('/admin/api/inicio');
   return (
     <>
-      <Cabecera titulo={`${saludo()}, ${yo.nombre.split(' ')[0]}`} descripcion="Lo que pide atención hoy." />
+      <Cabecera titulo={`${saludo()}, ${yo.nombre.split(' ')[0]}`} descripcion={
+          <>
+            Lo que pide atención hoy. <a href="/admin/manual/inicio/cifras">Cómo funciona</a>
+          </>
+        }
+      />
       {d.error ? (
         <FalloCarga error={d.error} reintentar={d.recargar} />
       ) : !d.datos ? (

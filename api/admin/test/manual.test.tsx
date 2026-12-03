@@ -10,12 +10,14 @@ import * as Proyectos from '../src/manual/capitulos/Proyectos';
 import * as Contenido from '../src/manual/capitulos/Contenido';
 import * as Campanas from '../src/manual/capitulos/Campanas';
 import * as Equipo from '../src/manual/capitulos/Equipo';
+import * as Inicio from '../src/manual/capitulos/Inicio';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
 import { TiposInteractivo } from '../src/manual/escenas-contenido';
 import { EstadosContactoInteractivo } from '../src/manual/escenas-campanas';
 import { RolesInteractivo } from '../src/manual/escenas-equipo';
+import { InicioPorRolInteractivo } from '../src/manual/escenas-inicio';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -34,6 +36,7 @@ const MODULOS: [string, ModuloCapitulo][] = [
   ['contenido', Contenido],
   ['campanas', Campanas],
   ['equipo', Equipo],
+  ['inicio', Inicio],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -185,6 +188,27 @@ describe('manual del panel', () => {
     cleanup();
     const admin = con(['auditoria.ver'], <Manual params={['equipo', 'auditoria']} />);
     await waitFor(() => expect(admin.container.querySelector('a.btn[href="/admin/auditoria"]')).not.toBeNull());
+  });
+
+  test('el selector de Inicio por rol dice qué cifras trae cada uno', () => {
+    const { container, getByRole } = render(<InicioPorRolInteractivo />);
+    expect(container.textContent).toContain('Cartera vencida');
+    const contenido = getByRole('button', { name: 'Contenido' });
+    fireEvent.click(contenido);
+    expect(contenido.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Tampoco tiene la pantalla Métricas.');
+  });
+
+  test('el capítulo de Inicio lo ve cualquiera y el botón a Métricas solo quien ve solicitudes', async () => {
+    const sin = con([], <Manual params={[]} />);
+    expect(sin.container.querySelector('a[href="/admin/manual/inicio"]')).not.toBeNull();
+    cleanup();
+    const editor = con(['marketing.ver'], <Manual params={['inicio', 'metricas']} />);
+    await waitFor(() => expect(editor.container.querySelector('.leccion')).not.toBeNull());
+    expect(editor.container.querySelector('a.btn[href="/admin/metricas"]')).toBeNull();
+    cleanup();
+    const comercial = con(['leads.ver'], <Manual params={['inicio', 'metricas']} />);
+    await waitFor(() => expect(comercial.container.querySelector('a.btn[href="/admin/metricas"]')).not.toBeNull());
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {

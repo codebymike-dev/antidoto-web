@@ -35,7 +35,12 @@ export default function Metricas() {
 
   return (
     <>
-      <Cabecera titulo="Métricas" descripcion="Cómo llegan y se cierran las solicitudes, y cómo crece la lista de novedades." />
+      <Cabecera titulo="Métricas" descripcion={
+          <>
+            Cómo llegan y se cierran las solicitudes, y cómo crece la lista de novedades. <a href="/admin/manual/inicio/metricas">Cómo funciona</a>
+          </>
+        }
+      />
       <div class="barra-filtros">
         <div class="chips" role="group" aria-label="Periodo">
           {PERIODOS.map((p) => (

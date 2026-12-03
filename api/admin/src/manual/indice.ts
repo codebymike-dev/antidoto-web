@@ -35,6 +35,14 @@ export interface Capitulo {
 
 export const CAPITULOS: Capitulo[] = [
   {
+    clave: 'inicio',
+    titulo: 'Inicio y Métricas',
+    resumen: 'Lo que pide atención hoy según tu rol, el buscador del panel y las cifras de solicitudes, clics del sitio y lista de novedades.',
+    icono: 'inicio',
+    pantalla: { href: '/admin/', texto: 'Ir a Inicio' },
+    cargar: () => import('./capitulos/Inicio'),
+  },
+  {
     clave: 'solicitudes',
     titulo: 'Solicitudes',
     resumen: 'Lo que llega del cotizador del sitio: responder, llevar cada solicitud por el embudo y pasarla a proyecto.',
