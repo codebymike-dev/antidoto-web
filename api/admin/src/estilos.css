@@ -1389,6 +1389,29 @@ kbd {
   width: 100%;
 }
 
+/* Sistema ----------------------------------------------------------------- */
+.sistema-lista {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 3px;
+}
+.sistema-fallos {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--alerta-fondo);
+}
+.sistema-fallos .sistema-lista {
+  margin: 0;
+}
+.sistema-fallos p {
+  margin: 0;
+}
+
 /* Contenido del sitio ---------------------------------------------------- */
 .publicar-sitio {
   margin-bottom: 20px;

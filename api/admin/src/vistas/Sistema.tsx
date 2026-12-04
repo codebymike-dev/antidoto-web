@@ -4,12 +4,13 @@ import { useDatos } from '../api';
 import { fechaLarga, hace, numero, usd } from '../formato';
 import { Cabecera, FalloCarga, Insignia, Tarjeta, Cargando } from '../ui/base';
 import { TablaDatos, Medidor } from '../ui/graficas';
+import { estadoPublicacion, leerRevision, nombreEntorno } from '../sistema';
 
 interface Estado {
   servicios: Record<string, boolean>;
   entorno: string;
   revision: { t: number; resumen: Record<string, number> } | null;
-  ultimaPublicacion: { solicitada: number; destino: string; estado: string; autor: string; runUrl: string | null; error: string | null } | null;
+  ultimaPublicacion: { solicitada: number; destino: string; estado: string; autor: string; intentos: number; runUrl: string | null; error: string | null } | null;
   asesor: { tope: number; activo: boolean; gastoHoy: number } | null;
   tablas: Record<string, number>;
 }
@@ -53,7 +54,7 @@ export default function Sistema() {
         titulo="Sistema"
         descripcion={
           <>
-            Cómo está la API ahora mismo. Entorno: {s.entorno}. <a href="/admin/manual/sistema/servicios">Cómo funciona</a>
+            Cómo está la API ahora mismo. Entorno: {nombreEntorno(s.entorno)}. <a href="/admin/manual/sistema/servicios">Cómo funciona</a>
           </>
         }
       />
@@ -77,29 +78,10 @@ export default function Sistema() {
               No hay tareas programadas. Cuando alguien usa el panel, como mucho cada 5 minutos, salen las campañas programadas y los lotes que falten, las invitaciones, los avisos de
               solicitudes sin respuesta y los recordatorios, y se borran las conversaciones vencidas.
             </p>
-            <p class="suave texto-chico">
-              {s.revision
-                ? `Última revisión ${hace(s.revision.t)}: ${Object.entries(s.revision.resumen)
-                    .filter(([, n]) => n)
-                    .map(([x, n]) => `${x} ${n}`)
-                    .join(', ') || 'nada pendiente'}.`
-                : 'Todavía no se ha revisado.'}
-            </p>
+            <Revision revision={s.revision} />
           </Tarjeta>
           <Tarjeta titulo="Última publicación del sitio">
-            {s.ultimaPublicacion ? (
-              <p class="suave texto-chico">
-                {s.ultimaPublicacion.destino === 'produccion' ? 'Producción' : 'Vista previa'}, {fechaLarga(s.ultimaPublicacion.solicitada)} por {s.ultimaPublicacion.autor}. Estado: {s.ultimaPublicacion.estado}.
-                {s.ultimaPublicacion.error ? ` ${s.ultimaPublicacion.error}` : ''}{' '}
-                {s.ultimaPublicacion.runUrl && (
-                  <a href={s.ultimaPublicacion.runUrl} target="_blank" rel="noopener">
-                    Ver en GitHub
-                  </a>
-                )}
-              </p>
-            ) : (
-              <p class="suave texto-chico">Todavía no se ha publicado desde el panel.</p>
-            )}
+            <UltimaPublicacion p={s.ultimaPublicacion} />
           </Tarjeta>
           {s.asesor && (
             <Tarjeta titulo="Chat con IA hoy">
@@ -115,6 +97,59 @@ export default function Sistema() {
       <Tarjeta titulo="Datos guardados">
         <TablaDatos cabeza={['Tabla', 'Filas']} filas={Object.entries(s.tablas).map(([k, n]) => [TABLAS[k] ?? k, numero(n)])} />
       </Tarjeta>
+    </>
+  );
+}
+
+function Revision({ revision }: { revision: Estado['revision'] }) {
+  if (!revision) return <p class="suave texto-chico">Todavía no se ha revisado. La primera revisión corre al usar el panel.</p>;
+  const { hechos, fallos } = leerRevision(revision.resumen);
+  return (
+    <>
+      <p class="texto-chico">
+        <strong>Última revisión {hace(revision.t)}.</strong> {!hechos.length && !fallos.length && <span class="suave">No había nada pendiente.</span>}
+      </p>
+      {hechos.length > 0 && (
+        <ul class="sistema-lista texto-chico">
+          {hechos.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      )}
+      {fallos.length > 0 && (
+        <div class="sistema-fallos">
+          <Insignia tono="alerta">{fallos.length === 1 ? 'Falló una parte' : `Fallaron ${fallos.length} partes`}</Insignia>
+          <ul class="sistema-lista texto-chico">
+            {fallos.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+          <p class="suave texto-chico">Se vuelve a intentar en la siguiente revisión. Si se repite, avísale al equipo técnico.</p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function UltimaPublicacion({ p }: { p: Estado['ultimaPublicacion'] }) {
+  if (!p) return <p class="suave texto-chico">Todavía no se ha publicado desde el panel.</p>;
+  const e = estadoPublicacion(p.estado);
+  return (
+    <>
+      <p class="texto-chico">
+        <Insignia tono={e.tono}>{e.texto}</Insignia>{' '}
+        <strong>{p.destino === 'produccion' ? 'Producción' : 'Vista previa'}</strong>, {fechaLarga(p.solicitada)}, por {p.autor}.
+      </p>
+      {e.ayuda && <p class="suave texto-chico">{e.ayuda}</p>}
+      {p.estado === 'pendiente' && p.intentos > 0 && <p class="suave texto-chico">Lleva {p.intentos} de 3 intentos.</p>}
+      {p.error && <p class="mensaje texto-chico">{p.error}</p>}
+      {p.runUrl && (
+        <p class="texto-chico">
+          <a href={p.runUrl} target="_blank" rel="noopener">
+            Ver en GitHub
+          </a>
+        </p>
+      )}
     </>
   );
 }
