@@ -103,7 +103,6 @@ const resto = await Promise.all(
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
       </a>
     </div>
-    <svg class="borde" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q180 2 360 12 T720 12 T1080 12 T1440 12 V24 H0 Z"></path></svg>
   </div>
 </section>
 
@@ -144,10 +143,8 @@ const resto = await Promise.all(
   @media (prefers-reduced-motion: reduce) { .pausa { display: none; } }
 
   .franja { position: relative; background: var(--color-antidote); color: var(--color-ink); }
-  .franja-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px 40px; }
-  /* Ola del color de la sección siguiente: el cian se recoge en curvas en vez de cortarse. */
-  .borde { position: absolute; left: 0; bottom: -1px; width: 100%; height: 28px; display: block; }
-  .borde path { fill: var(--color-paper); }
+  .franja-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px 22px; }
+  /* El borde inferior de la franja es una orilla en ola (src/lib/motion/orillas.ts): el cian baja sobre la sala. */
   .fundadora { display: flex; align-items: center; gap: 14px; }
   .monograma { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--color-ink); color: var(--color-antidote); display: flex; align-items: center; justify-content: center; font: 400 18px/1 var(--font-display); }
   .fundadora p { margin: 0; display: flex; flex-direction: column; }
@@ -163,8 +160,7 @@ const resto = await Promise.all(
     .texto { gap: 16px; }
     .lead { font-size: 17px; }
     .velo { background: linear-gradient(180deg, rgb(15 24 29 / 0.82) 0%, rgb(15 24 29 / 0.7) 50%, rgb(15 24 29 / 0.55) 100%); }
-    .franja-in { padding-bottom: 30px; }
-    .borde { height: 18px; }
+    .franja-in { padding-bottom: 18px; }
     .pausa { top: 12px; bottom: auto; }
   }
 </style>
