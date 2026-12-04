@@ -121,6 +121,8 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
 <style>
   .foot { background: var(--color-ink); color: var(--color-fg-soft); font-size: 15px; }
   .pie { padding-block: 56px calc(36px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 32px; }
+  /* En móvil la burbuja del chat flota sobre el final de la página: el pie deja su alto libre para que no tape la firma. */
+  @media (max-width: 720px) { .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
   .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
   /* El correo es una sola palabra larga: sin esto empuja la página a lo ancho entre 1020 y 1240 px. */
   .grid a { overflow-wrap: anywhere; }

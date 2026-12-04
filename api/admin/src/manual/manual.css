@@ -4294,6 +4294,104 @@ ol.lista-manual > li::before {
     es-latir 0.5s ease 1.8s;
 }
 
+/* 53. Sistema: servicios */
+.escena .es-sis-servicios {
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+.es-sis-servicios li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: 13px;
+}
+.es-sis-servicios .es-sis-falta {
+  margin: 0 -16px;
+  padding: 9px 16px;
+  background: var(--alerta-fondo);
+}
+.anima .es-sis-falta .insignia {
+  animation: es-latir 0.5s ease 2.4s;
+}
+
+/* 54. Sistema: trabajo pendiente */
+.es-sis-pend {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 14px 20px;
+}
+.es-sis-disparo {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 13px;
+}
+.es-sis-disparo small {
+  color: var(--cian);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.escena .es-sis-tareas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.es-sis-tareas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: var(--papel);
+  font-size: 12.5px;
+}
+.es-sis-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--exito);
+}
+.es-sis-anota {
+  grid-column: 2;
+  margin: 0;
+  color: var(--suave);
+  font-size: 12px;
+}
+.anima .es-sis-disparo {
+  animation: es-entrar 0.4s var(--curva) 0.2s both;
+}
+.anima .es-sis-tareas li {
+  animation: es-entrar 0.3s var(--curva) calc(0.6s + var(--i) * 0.25s) both;
+}
+.anima .es-sis-check {
+  animation: es-sello 0.25s var(--curva) calc(0.8s + var(--i) * 0.25s) both;
+}
+.anima .es-sis-anota {
+  animation: es-entrar 0.4s var(--curva) 2.6s both;
+}
+
+/* 55. Sistema: publicación del sitio */
+.es-sis-reintento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--pizarra);
+  font-size: 12.5px;
+}
+.anima .es-sis-reintento {
+  animation: es-entrar 0.4s var(--curva) 1.8s both;
+}
+
 /* Escenas en pantallas angostas */
 @media (max-width: 640px) {
   .escena-lienzo {
@@ -4470,6 +4568,7 @@ ol.lista-manual > li::before {
   .es-chat .chat-msg {
     max-width: 100%;
   }
+  .es-sis-pend,
   .es-mis-marcha li,
   .es-mis-caida,
   .es-camino-proy.es-camino-uno,
@@ -4482,6 +4581,9 @@ ol.lista-manual > li::before {
   }
   .es-temas li {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .es-sis-anota {
+    grid-column: 1;
   }
   .es-temas-tema,
   .es-mis-avance {
