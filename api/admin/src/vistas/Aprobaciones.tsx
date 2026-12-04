@@ -60,7 +60,12 @@ export default function Aprobaciones({ params }: { params: string[] }) {
     <>
       <Cabecera
         titulo="Aprobaciones"
-        descripcion="Formularios de aprobación que responden los clientes desde el sitio. Por ahora: el checklist de IT de la plataforma de inspecciones SST (/form-jv/)."
+        descripcion={
+          <>
+            Formularios de aprobación que responden los clientes desde el sitio. Por ahora: el checklist de IT de la plataforma de inspecciones SST (/form-jv/).{' '}
+            <a href="/admin/manual/aprobaciones/lista">Cómo funciona</a>
+          </>
+        }
       />
       <div class={`dividido${abierta ? ' con-lateral' : ''}`}>
         <div class="tarjeta sin-relleno lista">

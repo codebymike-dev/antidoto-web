@@ -353,10 +353,16 @@ const canales = [
   .op-d { font-size: 14px; color: var(--color-slate); }
   .error { margin: 10px 0 0; color: #a23a1f; font-size: 14px; font-weight: 500; }
   .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .campos label { display: grid; gap: 6px; }
+  .campos { align-items: start; }
+  .campos label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
   .campos em { font-style: normal; text-transform: none; letter-spacing: 0; opacity: 0.8; }
-  input:not([type='radio']):not([type='checkbox']), select { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--color-line-input); background: var(--color-paper); color: var(--color-ink); font: 400 16px var(--font-sans); }
-  input:focus-visible, select:focus-visible { outline: 2px solid var(--color-deep); outline-offset: 2px; }
+  input:not([type='radio']):not([type='checkbox']), select { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--color-line-input); background: var(--color-paper); color: var(--color-ink); font: 400 16px var(--font-sans); transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out); }
+  input:not([type='radio']):not([type='checkbox']):hover, select:hover { border-color: var(--color-slate); }
+  /* Foco pegado al borde (sin desfase): con 16 px entre columnas, un anillo hacia afuera roza al vecino. */
+  input:not([type='radio']):not([type='checkbox']):focus-visible, select:focus-visible { outline: none; border-color: var(--color-deep); box-shadow: 0 0 0 1px var(--color-deep), 0 0 0 4px rgb(59 200 243 / 0.35); }
+  /* Número: sin flechas del navegador (se escribe con teclado numérico, inputmode). */
+  input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+  input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .resumen-lead { margin: 0 0 12px; color: var(--color-slate); font-size: 15px; }
   .resumen { margin: 0; padding: 18px; border-radius: 14px; background: var(--color-mist); border: 1px solid var(--color-line-soft); font: 400 15px/1.6 var(--font-sans); white-space: pre-wrap; color: var(--color-ink); }
   .botones { display: flex; gap: 10px; flex-wrap: wrap; }

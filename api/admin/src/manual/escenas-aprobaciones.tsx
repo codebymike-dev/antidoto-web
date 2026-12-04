@@ -128,7 +128,7 @@ export function EstadosPuntoInteractivo() {
 
 const ENVIOS = [
   { quien: 'Carlos Rojas, Gerente de TI', conteo: '39 aprobados', general: 'Todo aprobado', tono: 'exito', cuando: 'hace 2 h' },
-  { quien: 'Paula Díaz, Seguridad informática', conteo: '36 aprobados, 2 con condiciones', general: 'Con condiciones', tono: 'alerta', cuando: 'ayer' },
+  { quien: 'Paula Díaz, Seguridad informática', conteo: '37 aprobados, 2 con condiciones', general: 'Con condiciones', tono: 'alerta', cuando: 'ayer' },
   { quien: 'Carlos Rojas, Gerente de TI', conteo: '37 aprobados, 1 con condiciones, 1 rechazado', general: 'Con rechazos', tono: 'peligro', cuando: 'hace 3 días' },
 ];
 

@@ -70,6 +70,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Proyectos'),
   },
   {
+    clave: 'aprobaciones',
+    titulo: 'Aprobaciones',
+    resumen: 'Lo que responden los clientes en el formulario de aprobación del sitio: los tres estados de cada punto, los envíos y las correcciones.',
+    icono: 'aprobacion',
+    permiso: 'proyectos.ver',
+    pantalla: { href: '/admin/aprobaciones', texto: 'Ir a Aprobaciones' },
+    cargar: () => import('./capitulos/Aprobaciones'),
+  },
+  {
     clave: 'contenido',
     titulo: 'Contenido del sitio',
     resumen: 'Blog, portafolio, vacantes, preguntas frecuentes, clientes y juegos: escribirlos en tres idiomas, publicarlos y publicar el sitio.',

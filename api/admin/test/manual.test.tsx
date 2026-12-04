@@ -12,6 +12,7 @@ import * as Campanas from '../src/manual/capitulos/Campanas';
 import * as Equipo from '../src/manual/capitulos/Equipo';
 import * as Inicio from '../src/manual/capitulos/Inicio';
 import * as Conversaciones from '../src/manual/capitulos/Conversaciones';
+import * as Aprobaciones from '../src/manual/capitulos/Aprobaciones';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
@@ -20,6 +21,7 @@ import { EstadosContactoInteractivo } from '../src/manual/escenas-campanas';
 import { RolesInteractivo } from '../src/manual/escenas-equipo';
 import { InicioPorRolInteractivo } from '../src/manual/escenas-inicio';
 import { ResultadosInteractivo } from '../src/manual/escenas-conversaciones';
+import { EstadosPuntoInteractivo } from '../src/manual/escenas-aprobaciones';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -40,6 +42,7 @@ const MODULOS: [string, ModuloCapitulo][] = [
   ['equipo', Equipo],
   ['inicio', Inicio],
   ['conversaciones', Conversaciones],
+  ['aprobaciones', Aprobaciones],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -230,6 +233,24 @@ describe('manual del panel', () => {
     cleanup();
     const comercial = con(['asesor.ver'], <Manual params={[]} />);
     expect(comercial.container.querySelector('a[href="/admin/manual/conversaciones"]')).not.toBeNull();
+  });
+
+  test('el selector de estados de un punto dice qué pide el formulario', () => {
+    const { container, getByRole } = render(<EstadosPuntoInteractivo />);
+    expect(container.textContent).toContain('El campo del motivo no aparece.');
+    const rechazado = getByRole('button', { name: 'Rechazado' });
+    fireEvent.click(rechazado);
+    expect(rechazado.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Propón otra solución.');
+  });
+
+  test('el capítulo de Aprobaciones solo lo ve quien ve proyectos', () => {
+    expect(CAPITULOS.find((c) => c.clave === 'aprobaciones')?.permiso).toBe('proyectos.ver');
+    const editor = con(['contenido.ver', 'asesor.ver'], <Manual params={[]} />);
+    expect(editor.container.querySelector('a[href="/admin/manual/aprobaciones"]')).toBeNull();
+    cleanup();
+    const produccion = con(['proyectos.ver'], <Manual params={[]} />);
+    expect(produccion.container.querySelector('a[href="/admin/manual/aprobaciones"]')).not.toBeNull();
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {
