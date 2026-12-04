@@ -4051,6 +4051,130 @@ ol.lista-manual > li::before {
   animation: es-sello 0.3s var(--curva) calc(0.7s + var(--i) * 0.6s) both;
 }
 
+/* 48. Aprobaciones: los tres estados de un punto */
+.escena .es-ap-puntos {
+  gap: 0;
+  padding: 6px 16px;
+}
+.es-ap-puntos li {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linea);
+}
+.es-ap-puntos li:first-child {
+  border-top: 0;
+}
+.es-ap-texto {
+  font-size: 13px;
+}
+.es-ap-texto span {
+  color: var(--hondo);
+  font-variant-numeric: tabular-nums;
+}
+.es-ap-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.es-ap-opcion {
+  padding: 4px 10px;
+  border: 1px solid var(--linea-input);
+  border-radius: 999px;
+  color: var(--suave);
+  font-size: 12px;
+}
+.es-ap-elegida {
+  color: var(--tinta);
+  font-weight: 600;
+}
+.es-ap-aprobado.es-ap-elegida {
+  background: var(--exito-fondo);
+  border-color: var(--exito);
+}
+.es-ap-condiciones.es-ap-elegida {
+  background: var(--alerta-fondo);
+  border-color: #d99a00;
+}
+.es-ap-rechazado.es-ap-elegida {
+  background: var(--peligro-fondo);
+  border-color: var(--peligro);
+}
+.es-ap-nota {
+  padding: 8px 10px;
+  border: 1px solid var(--linea-input);
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.anima .es-ap-puntos li {
+  animation: es-entrar 0.4s var(--curva) calc(0.2s + var(--i) * 0.9s) both;
+}
+.anima .es-ap-elegida {
+  animation: es-sello 0.3s var(--curva) calc(0.6s + var(--i) * 0.9s) both;
+}
+.anima .es-ap-nota {
+  animation: es-revelar-abajo 0.4s var(--curva) calc(0.9s + var(--i) * 0.9s) both;
+}
+
+/* 49. Aprobaciones: corregir y volver a enviar */
+.es-ap-reenvio {
+  display: grid;
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+.es-ap-cambio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--papel);
+  font-size: 12.5px;
+}
+.es-ap-cambio small {
+  color: var(--pizarra);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.es-ap-par {
+  display: grid;
+  justify-items: end;
+}
+.es-ap-par > * {
+  grid-area: 1 / 1;
+}
+.anima .es-ap-reenvio .es-acceso-antes {
+  animation: es-desde-1 0.3s ease 0.9s both;
+}
+.anima .es-ap-reenvio .es-acceso-despues {
+  animation: es-desde-0 0.3s ease 0.9s both;
+}
+.escena .es-ap-filas {
+  gap: 0;
+  padding: 6px 16px;
+}
+.es-ap-filas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+.es-ap-vieja {
+  border-top: 1px solid var(--linea);
+}
+.anima .es-ap-vieja {
+  animation: es-entrar 0.4s var(--curva) 0.2s both;
+}
+.anima .es-ap-nueva {
+  animation: es-entrar 0.4s var(--curva) 1.6s both;
+}
+
 /* Escenas en pantallas angostas */
 @media (max-width: 640px) {
   .escena-lienzo {
