@@ -10,7 +10,7 @@ const v = (i: number): JSX.CSSProperties => ({ '--i': i }) as JSX.CSSProperties;
 
 const CAMINO = [
   { donde: 'Sitio', que: 'El cliente abre el formulario con su NIT', marca: 'Candado ligero', tono: 'apagado' },
-  { donde: 'Formulario', que: 'Marca cada uno de los 39 puntos', marca: 'Se guarda en su navegador', tono: 'info' },
+  { donde: 'Formulario', que: 'Marca cada uno de los 39 puntos', marca: 'Se guarda sola', tono: 'info' },
   { donde: 'Envío', que: 'Pulsa Enviar aprobación', marca: 'Correo al equipo', tono: 'alerta' },
   { donde: 'Panel', que: 'Queda en Aprobaciones', marca: 'Una fila por envío', tono: 'exito' },
 ];
