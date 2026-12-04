@@ -122,4 +122,13 @@ export const CAPITULOS: Capitulo[] = [
     pantalla: { href: '/admin/finanzas', texto: 'Ir a Finanzas' },
     cargar: () => import('./capitulos/Finanzas'),
   },
+  {
+    clave: 'sistema',
+    titulo: 'Sistema',
+    resumen: 'Qué servicios están configurados, el trabajo pendiente que corre al usar el panel y cómo va la última publicación del sitio.',
+    icono: 'sistema',
+    permiso: 'sistema.ver',
+    pantalla: { href: '/admin/sistema', texto: 'Ir a Sistema' },
+    cargar: () => import('./capitulos/Sistema'),
+  },
 ];

@@ -49,7 +49,14 @@ export default function Sistema() {
   const s = d.datos;
   return (
     <>
-      <Cabecera titulo="Sistema" descripcion={`Cómo está la API ahora mismo. Entorno: ${s.entorno}.`} />
+      <Cabecera
+        titulo="Sistema"
+        descripcion={
+          <>
+            Cómo está la API ahora mismo. Entorno: {s.entorno}. <a href="/admin/manual/sistema/servicios">Cómo funciona</a>
+          </>
+        }
+      />
       <div class="rejilla-2">
         <Tarjeta titulo="Servicios">
           <ul class="lista-simple">

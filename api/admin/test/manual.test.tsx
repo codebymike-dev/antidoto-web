@@ -14,6 +14,7 @@ import * as Inicio from '../src/manual/capitulos/Inicio';
 import * as Conversaciones from '../src/manual/capitulos/Conversaciones';
 import * as Aprobaciones from '../src/manual/capitulos/Aprobaciones';
 import * as Misiones from '../src/manual/capitulos/Misiones';
+import * as Sistema from '../src/manual/capitulos/Sistema';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
@@ -24,6 +25,7 @@ import { InicioPorRolInteractivo } from '../src/manual/escenas-inicio';
 import { ResultadosInteractivo } from '../src/manual/escenas-conversaciones';
 import { EstadosPuntoInteractivo } from '../src/manual/escenas-aprobaciones';
 import { EstadosActividadInteractivo } from '../src/manual/escenas-misiones';
+import { ServiciosInteractivo } from '../src/manual/escenas-sistema';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -33,7 +35,7 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['misiones.ver', 'asesor.ver', 'finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver', 'auditoria.ver'];
+const TODO: Permiso[] = ['sistema.ver', 'misiones.ver', 'asesor.ver', 'finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver', 'auditoria.ver'];
 // Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
@@ -46,6 +48,7 @@ const MODULOS: [string, ModuloCapitulo][] = [
   ['conversaciones', Conversaciones],
   ['aprobaciones', Aprobaciones],
   ['misiones', Misiones],
+  ['sistema', Sistema],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -272,6 +275,24 @@ describe('manual del panel', () => {
     cleanup();
     const lector = con(['misiones.ver'], <Manual params={[]} />);
     expect(lector.container.querySelector('a[href="/admin/manual/misiones"]')).not.toBeNull();
+  });
+
+  test('el selector de servicios dice qué deja de funcionar si falta cada uno', () => {
+    const { container, getByRole } = render(<ServiciosInteractivo />);
+    expect(container.textContent).toContain('enlaces para entrar al panel');
+    const chat = getByRole('button', { name: 'Chat con IA' });
+    fireEvent.click(chat);
+    expect(chat.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('ofrece solo WhatsApp');
+  });
+
+  test('el capítulo de Sistema solo lo ve quien ve el sistema', () => {
+    expect(CAPITULOS.find((c) => c.clave === 'sistema')?.permiso).toBe('sistema.ver');
+    const comercial = con(['leads.ver', 'asesor.ver', 'proyectos.ver'], <Manual params={[]} />);
+    expect(comercial.container.querySelector('a[href="/admin/manual/sistema"]')).toBeNull();
+    cleanup();
+    const lector = con(['sistema.ver'], <Manual params={[]} />);
+    expect(lector.container.querySelector('a[href="/admin/manual/sistema"]')).not.toBeNull();
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {
