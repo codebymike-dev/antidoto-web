@@ -22,7 +22,11 @@ const caida = (e: ErrorApi) => e.status === 502;
 export default function Misiones() {
   const d = useDatos<DatosMisiones>('/admin/api/misiones');
   const titulo = 'Misiones';
-  const descripcion = 'Las actividades que juegan los equipos de cada empresa. Se manejan en la plataforma de misiones; aquí va el resumen.';
+  const descripcion = (
+    <>
+      Las actividades que juegan los equipos de cada empresa. Se manejan en la plataforma de misiones; aquí va el resumen. <a href="/admin/manual/misiones/resumen">Cómo funciona</a>
+    </>
+  );
 
   if (d.error && caida(d.error))
     return (

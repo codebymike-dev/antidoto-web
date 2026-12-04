@@ -174,7 +174,7 @@ function Estados() {
       <EstadosActividadInteractivo />
       <Puntos columnas={2}>
         <Punto marca={<Icono nombre="externo" />} titulo="Se cambia allá">
-          Pausar, reanudar o cambiar la fecha de vencimiento se hace en la plataforma, en Empresas.
+          Pausar, reanudar o cambiar la fecha de vencimiento se hace en la plataforma, en la página de la empresa.
         </Punto>
         <Punto marca="!" tono="alerta" titulo="Se ve al jugar">
           El aviso de pausa o de vencimiento sale cuando la persona abre la siguiente pregunta, antes de responder.
@@ -246,7 +246,7 @@ const DUDAS: [string, string][] = [
   ['El navegador bloqueó la pestaña.', 'Permite las ventanas de este sitio. Si no se abre, el panel te lleva en la misma pestaña.'],
   ['Una actividad no sale en En marcha.', 'Está en pausa o vencida. Su estado se ve en la ficha de la organización.'],
   ['Un participante dice que no puede seguir.', 'Revisa si la actividad está en pausa o vencida, o si ya la terminó.'],
-  ['La organización dice Sin organización en Empresas.', 'Esa empresa no está enlazada con ninguna organización del panel. Enlázala desde la ficha de la organización.'],
+  ['Una empresa dice Sin organización.', 'No está enlazada con ninguna organización del panel. Enlázala desde la ficha de la organización.'],
 ];
 
 const ERRORES: [string, string][] = [
@@ -308,7 +308,7 @@ const PANTALLA = { href: '/admin/misiones', texto: 'Abrir Misiones' } as const;
 
 export const lecciones: Leccion[] = [
   { id: 'que-es', titulo: 'Qué es y quién lo usa', resumen: 'Qué se hace en el panel, qué en la plataforma y qué puede cada rol.', icono: 'misiones', Contenido: QueEs },
-  { id: 'entrar', titulo: 'Entrar a la plataforma', resumen: 'El pase de un minuto, los atajos y la auditoría.', icono: 'externo', pantalla: { ...PANTALLA, permiso: 'misiones.gestionar' }, Contenido: Entrar },
+  { id: 'entrar', titulo: 'Entrar a la plataforma', resumen: 'El pase de un minuto, los atajos y la auditoría.', icono: 'externo', pantalla: PANTALLA, Contenido: Entrar },
   { id: 'resumen', titulo: 'El resumen', resumen: 'Qué cuenta cada cifra y cada tarjeta.', icono: 'grafica', pantalla: PANTALLA, Contenido: Resumen },
   { id: 'estados', titulo: 'Estados de una actividad', resumen: 'Activa, en pausa o vencida, y qué ven los participantes.', icono: 'misiones', pantalla: PANTALLA, Contenido: Estados },
   { id: 'organizacion', titulo: 'Misiones de una organización', resumen: 'Enlazar o crear su empresa y qué muestra su ficha.', icono: 'organizaciones', pantalla: { href: '/admin/organizaciones', texto: 'Abrir Organizaciones', permiso: 'proyectos.ver' }, Contenido: Organizacion },

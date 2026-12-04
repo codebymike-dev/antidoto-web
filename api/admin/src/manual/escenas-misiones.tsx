@@ -100,7 +100,7 @@ const ESTADOS = [
   {
     clave: 'pausado',
     texto: 'En pausa',
-    que: 'Alguien la pausó en la plataforma. Se reanuda desde allá.',
+    que: 'Alguien la pausó en la plataforma: nadie puede jugar hasta que se reanude. El código sigue sirviendo para después.',
     ven: 'Quien está jugando lee: Esta actividad está pausada por tu administrador.',
     donde: 'No sale en En marcha. Se cuenta en la nota de Actividades activas.',
   },

@@ -88,6 +88,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Contenido'),
   },
   {
+    clave: 'misiones',
+    titulo: 'Misiones',
+    resumen: 'El resumen de la plataforma de actividades, cómo entrar a ella sin otra contraseña y cómo enlazar cada organización con su empresa.',
+    icono: 'misiones',
+    permiso: 'misiones.ver',
+    pantalla: { href: '/admin/misiones', texto: 'Ir a Misiones' },
+    cargar: () => import('./capitulos/Misiones'),
+  },
+  {
     clave: 'campanas',
     titulo: 'Campañas y Contactos',
     resumen: 'La lista de novedades: quién está suscrito, cómo se escribe, prueba y envía una campaña, y qué pasó con cada correo.',

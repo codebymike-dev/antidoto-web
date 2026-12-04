@@ -13,6 +13,7 @@ import * as Equipo from '../src/manual/capitulos/Equipo';
 import * as Inicio from '../src/manual/capitulos/Inicio';
 import * as Conversaciones from '../src/manual/capitulos/Conversaciones';
 import * as Aprobaciones from '../src/manual/capitulos/Aprobaciones';
+import * as Misiones from '../src/manual/capitulos/Misiones';
 import { PeriodosInteractivo } from '../src/manual/escenas-finanzas';
 import { EstadosInteractivo } from '../src/manual/escenas-solicitudes';
 import { VisibilidadInteractiva } from '../src/manual/escenas-proyectos';
@@ -22,6 +23,7 @@ import { RolesInteractivo } from '../src/manual/escenas-equipo';
 import { InicioPorRolInteractivo } from '../src/manual/escenas-inicio';
 import { ResultadosInteractivo } from '../src/manual/escenas-conversaciones';
 import { EstadosPuntoInteractivo } from '../src/manual/escenas-aprobaciones';
+import { EstadosActividadInteractivo } from '../src/manual/escenas-misiones';
 import { CAPITULOS, type ModuloCapitulo } from '../src/manual/indice';
 
 afterEach(() => {
@@ -31,7 +33,7 @@ afterEach(() => {
 
 const yo = (permisos: Permiso[]): Yo => ({ id: 'u1', email: 'admin@ejemplo.co', nombre: 'Admin', rol: 'admin', permisos });
 const con = (permisos: Permiso[], hijo: ComponentChild) => render(<SesionCtx.Provider value={yo(permisos)}>{hijo}</SesionCtx.Provider>);
-const TODO: Permiso[] = ['asesor.ver', 'finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver', 'auditoria.ver'];
+const TODO: Permiso[] = ['misiones.ver', 'asesor.ver', 'finanzas.ver', 'finanzas.gestionar', 'leads.ver', 'proyectos.ver', 'contenido.ver', 'marketing.ver', 'auditoria.ver'];
 // Cada capítulo con su módulo, para las pruebas que recorren todo el manual.
 const MODULOS: [string, ModuloCapitulo][] = [
   ['finanzas', { lecciones, Portada }],
@@ -43,6 +45,7 @@ const MODULOS: [string, ModuloCapitulo][] = [
   ['inicio', Inicio],
   ['conversaciones', Conversaciones],
   ['aprobaciones', Aprobaciones],
+  ['misiones', Misiones],
 ];
 const todas = () => MODULOS.flatMap(([, m]) => [m.Portada, ...m.lecciones.map((l) => l.Contenido)]);
 // Guion semilargo y guion largo, armados por código para no escribirlos aquí.
@@ -251,6 +254,24 @@ describe('manual del panel', () => {
     cleanup();
     const produccion = con(['proyectos.ver'], <Manual params={[]} />);
     expect(produccion.container.querySelector('a[href="/admin/manual/aprobaciones"]')).not.toBeNull();
+  });
+
+  test('el selector de estados de una actividad dice qué ven los participantes', () => {
+    const { container, getByRole } = render(<EstadosActividadInteractivo />);
+    expect(container.textContent).toContain('entran con el código');
+    const pausa = getByRole('button', { name: 'En pausa' });
+    fireEvent.click(pausa);
+    expect(pausa.getAttribute('aria-pressed')).toBe('true');
+    expect(container.textContent).toContain('Esta actividad está pausada por tu administrador.');
+  });
+
+  test('el capítulo de Misiones solo lo ve quien ve misiones', () => {
+    expect(CAPITULOS.find((c) => c.clave === 'misiones')?.permiso).toBe('misiones.ver');
+    const editor = con(['contenido.ver', 'asesor.ver'], <Manual params={[]} />);
+    expect(editor.container.querySelector('a[href="/admin/manual/misiones"]')).toBeNull();
+    cleanup();
+    const lector = con(['misiones.ver'], <Manual params={[]} />);
+    expect(lector.container.querySelector('a[href="/admin/manual/misiones"]')).not.toBeNull();
   });
 
   test('Admin no ve el capítulo de Contenido y quien ve contenido sí', () => {
