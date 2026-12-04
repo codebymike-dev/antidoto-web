@@ -66,7 +66,12 @@ export default function Conversaciones({ params }: { params: string[] }) {
     <>
       <Cabecera
         titulo="Conversaciones del chat"
-        descripcion="Lo que la gente le pregunta al asistente con IA del sitio. Se guardan 90 días, sin teléfonos ni correos."
+        descripcion={
+          <>
+            Lo que la gente le pregunta al asistente con IA del sitio. Se guardan 90 días, sin teléfonos ni correos.{' '}
+            <a href={vista === 'metricas' ? '/admin/manual/conversaciones/metricas' : '/admin/manual/conversaciones/lista'}>Cómo funciona</a>
+          </>
+        }
         acciones={
           <BotonEnlace href={`/admin/api/conversaciones.csv${location.search}`} download>
             <Icono nombre="descargar" /> Exportar CSV

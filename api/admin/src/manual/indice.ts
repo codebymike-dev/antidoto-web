@@ -52,6 +52,15 @@ export const CAPITULOS: Capitulo[] = [
     cargar: () => import('./capitulos/Solicitudes'),
   },
   {
+    clave: 'conversaciones',
+    titulo: 'Conversaciones del chat',
+    resumen: 'Lo que la gente le pregunta al asistente con IA del sitio: cómo terminó cada conversación, qué se guarda y cuánto cuesta el chat.',
+    icono: 'chat',
+    permiso: 'asesor.ver',
+    pantalla: { href: '/admin/conversaciones', texto: 'Ir a Conversaciones' },
+    cargar: () => import('./capitulos/Conversaciones'),
+  },
+  {
     clave: 'proyectos',
     titulo: 'Proyectos, organizaciones y portal',
     resumen: 'El trabajo con cada cliente después de la venta, la ficha de cada empresa y el portal donde el cliente revisa y aprueba.',
