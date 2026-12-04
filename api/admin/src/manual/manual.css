@@ -4175,6 +4175,125 @@ ol.lista-manual > li::before {
   animation: es-entrar 0.4s var(--curva) 1.6s both;
 }
 
+/* 50. Misiones: el resumen */
+.es-mis-marcha li {
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 34%);
+}
+.es-mis-avance {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.es-mis-avance small {
+  color: var(--suave);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.es-mis-avance .es-gasto-barra {
+  width: 100%;
+}
+.es-mis-avance .es-gasto-barra i {
+  width: var(--p);
+}
+.anima .es-mis-marcha li {
+  animation: es-entrar 0.4s var(--curva) calc(1s + var(--i) * 0.3s) both;
+}
+.anima .es-mis-avance .es-gasto-barra i {
+  animation: es-crecer-x 0.8s var(--curva) calc(1.4s + var(--i) * 0.3s) both;
+}
+
+/* 51. Misiones: enlazar una organización */
+.es-mis-ficha {
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+.es-mis-titulo {
+  font-size: 13px;
+  font-weight: 600;
+}
+.es-mis-par {
+  display: grid;
+}
+.es-mis-par > * {
+  grid-area: 1 / 1;
+}
+.es-mis-vacia {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+}
+.es-mis-vacia p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 12.5px;
+}
+.es-mis-llena {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-size: 13px;
+}
+.es-mis-llena li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--linea);
+}
+.anima .es-mis-ficha .es-acceso-antes {
+  animation: es-desde-1 0.3s ease 1.6s both;
+}
+.anima .es-mis-ficha .es-acceso-despues {
+  animation: es-desde-0 0.3s ease 1.6s both;
+}
+.anima .es-mis-llena li {
+  animation: es-entrar 0.4s var(--curva) calc(1.9s + var(--i) * 0.3s) both;
+}
+
+/* 52. Misiones: si la plataforma no responde */
+.es-mis-caida {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.es-mis-caida .es-ini-tarjeta {
+  justify-items: start;
+  gap: 8px;
+}
+.es-mis-linea {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bruma-2);
+}
+.es-mis-corta {
+  width: 60%;
+}
+.es-mis-falla {
+  background: var(--alerta-fondo);
+  border-color: #d99a00;
+}
+.es-mis-falla p {
+  margin: 0;
+  font-size: 12.5px;
+}
+.es-mis-reintentar {
+  color: var(--hondo);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.anima .es-mis-caida .es-ini-tarjeta {
+  animation: es-entrar 0.4s var(--curva) calc(0.2s + var(--i) * 0.2s) both;
+}
+.anima .es-mis-caida .es-mis-falla {
+  animation:
+    es-entrar 0.4s var(--curva) 1.2s both,
+    es-latir 0.5s ease 1.8s;
+}
+
 /* Escenas en pantallas angostas */
 @media (max-width: 640px) {
   .escena-lienzo {
@@ -4351,6 +4470,8 @@ ol.lista-manual > li::before {
   .es-chat .chat-msg {
     max-width: 100%;
   }
+  .es-mis-marcha li,
+  .es-mis-caida,
   .es-camino-proy.es-recorrido,
   .es-tapado-dias,
   .es-tapado-frases p {
@@ -4362,7 +4483,8 @@ ol.lista-manual > li::before {
   .es-temas li {
     grid-template-columns: minmax(0, 1fr);
   }
-  .es-temas-tema {
+  .es-temas-tema,
+  .es-mis-avance {
     justify-items: start;
   }
 }
