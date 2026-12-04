@@ -4472,7 +4472,7 @@ ol.lista-manual > li::before {
   }
   .es-mis-marcha li,
   .es-mis-caida,
-  .es-camino-proy.es-recorrido,
+  .es-camino-proy.es-camino-uno,
   .es-tapado-dias,
   .es-tapado-frases p {
     grid-template-columns: minmax(0, 1fr);

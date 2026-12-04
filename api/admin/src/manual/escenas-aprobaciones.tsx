@@ -21,7 +21,7 @@ export function EscenaFormulario() {
       titulo="El cliente abre el formulario del sitio con el NIT de su empresa, marca cada uno de los 39 puntos mientras sus respuestas se guardan en su navegador y pulsa Enviar aprobación. El equipo recibe un correo y el envío queda como una fila nueva en Aprobaciones."
       nota="Recorrido de un envío de ejemplo."
     >
-      <ol class="es-camino-proy es-recorrido">
+      <ol class="es-camino-proy es-camino-uno">
         {CAMINO.map((p, i) => (
           <li style={v(i)} class={i === 3 ? 'es-en-portal' : undefined}>
             <small>{p.donde}</small>

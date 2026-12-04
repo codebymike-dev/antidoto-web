@@ -20,7 +20,7 @@ export function EscenaEntrar() {
       titulo="Al pulsar Abrir la plataforma, el panel firma un pase que sirve una sola vez y vence en un minuto. La plataforma de misiones se abre en otra pestaña con la sesión de esa persona, sin pedir otra contraseña, y la entrada queda anotada en la auditoría."
       nota="Entrada de ejemplo. El pase no sirve dos veces."
     >
-      <ol class="es-camino-proy es-recorrido">
+      <ol class="es-camino-proy es-camino-uno">
         {ENTRADA.map((p, i) => (
           <li style={v(i)} class={i === 2 ? 'es-en-portal' : undefined}>
             <small>{p.donde}</small>

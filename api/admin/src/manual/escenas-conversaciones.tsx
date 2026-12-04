@@ -20,7 +20,7 @@ export function EscenaRecorrido() {
       titulo="Una persona pregunta en el chat del sitio, desde la burbuja o desde el facilitador del mundo pixel. El asistente responde con lo que publica el sitio, sin dar precios. Si la persona quiere avanzar, le deja listo WhatsApp o el cotizador y el equipo recibe un aviso por correo. La conversación queda en Conversaciones durante 90 días."
       nota="Recorrido de una conversación de ejemplo."
     >
-      <ol class="es-camino-proy es-recorrido">
+      <ol class="es-camino-proy es-camino-uno">
         {RECORRIDO.map((p, i) => (
           <li style={v(i)} class={i === 3 ? 'es-en-portal' : undefined}>
             <small>{p.donde}</small>
