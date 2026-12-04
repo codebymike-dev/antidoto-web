@@ -76,7 +76,7 @@ function QueEs() {
           ['Comercial, Producción y Contenido', 'No tienen esta pantalla.'],
         ]}
       />
-      <p class="leccion-nota">Sistema está en el menú, en Administración. Arriba dice el entorno: producción es el panel de verdad; local es una copia de pruebas en el equipo de un desarrollador.</p>
+      <p class="leccion-nota">Sistema está en el menú, en Administración. Arriba dice el entorno: Producción es el panel de verdad; Local es una copia de pruebas en el equipo de un desarrollador.</p>
     </>
   );
 }
@@ -116,21 +116,10 @@ function Pendientes() {
         </Punto>
       </Puntos>
       <Sub>Cómo leer la última revisión</Sub>
-      <p class="leccion-nota">La tarjeta Pendientes dice cuándo fue la última revisión y cuántas cosas hizo. Solo salen las que hicieron algo; si no hubo nada, dice nada pendiente.</p>
-      <Tabla
-        cabeza={['Palabra en la tarjeta', 'Qué cuenta']}
-        filas={[
-          ['programadas', 'Campañas programadas que empezaron a salir.'],
-          ['abDecididas', 'Pruebas A/B que eligieron el asunto ganador.'],
-          ['enviados y fallidos', 'Correos de campañas que salieron y que fallaron.'],
-          ['invitaciones', 'Invitaciones a la lista de novedades enviadas.'],
-          ['publicaciones', 'Publicaciones del sitio que se reintentaron.'],
-          ['leadsAvisados', 'Solicitudes sin respuesta que se le avisaron al equipo.'],
-          ['recordatorios', 'Recordatorios a quienes no han confirmado su suscripción.'],
-          ['conversacionesBorradas', 'Conversaciones del chat que cumplieron 90 días.'],
-        ]}
-      />
-      <p class="leccion-nota">Un -1 quiere decir que esa parte falló en esa revisión. Se vuelve a intentar en la siguiente; si se repite, avísale al equipo técnico.</p>
+      <p class="leccion-nota">La tarjeta Pendientes dice cuándo fue la última revisión y, en frases, lo que hizo: por ejemplo, 1 campaña programada empezó a salir o 2 avisos de solicitudes sin respuesta. Solo sale lo que hizo algo; si no había nada, dice No había nada pendiente.</p>
+      <Nota titulo="Si una parte falló">
+        Debajo sale un recuadro naranja con las partes que fallaron, como Enviar los correos de las campañas. Se vuelven a intentar en la siguiente revisión; si se repite, avísale al equipo técnico.
+      </Nota>
     </>
   );
 }
@@ -145,13 +134,13 @@ function Publicacion() {
       <Tabla
         cabeza={['Estado', 'Qué quiere decir']}
         filas={[
-          ['pendiente', 'El pedido llegó y está por enviarse a GitHub. Si se publica otra vez en 2 minutos, se usa el mismo pedido.'],
-          ['disparada', 'GitHub empezó a construir el sitio. Ver en GitHub muestra si terminó bien.'],
-          ['fallida', 'GitHub no recibió el pedido después de 3 intentos. Al lado sale el error.'],
-          ['sin_configurar', 'Falta la configuración para publicar desde el panel.'],
+          ['Por enviar a GitHub', 'El pedido llegó y sale en la siguiente revisión. Si se publica otra vez en 2 minutos, se usa el mismo pedido. Si GitHub no responde, dice cuántos de los 3 intentos lleva.'],
+          ['Enviada a GitHub', 'GitHub empezó a construir el sitio. Ver en GitHub muestra si terminó bien.'],
+          ['Falló', 'GitHub no recibió el pedido después de 3 intentos. Debajo sale el error.'],
+          ['Sin configurar', 'Falta la configuración para publicar desde el panel.'],
         ]}
       />
-      <Nota titulo="Disparada no es lo mismo que publicada">
+      <Nota titulo="Enviada no es lo mismo que publicada">
         El panel sabe cuándo pidió la publicación, pero no cuándo terminó. El sitio suele salir unos minutos después; para confirmarlo, abre Ver en GitHub o mira el sitio.
       </Nota>
       <p class="leccion-nota">Vista previa es la copia de prueba del sitio y la puede publicar Contenido. Producción es el sitio de verdad y hoy solo la publica Desarrollo.</p>
@@ -194,9 +183,9 @@ const DUDAS: [string, string][] = [
   ['No veo Sistema en el menú.', 'Lo ven Admin, Desarrollo y Solo lectura.'],
   ['La campaña programada no ha salido.', 'Sale en la primera revisión después de su hora, cuando alguien usa el panel. Abre cualquier pantalla y espera unos minutos.'],
   ['La última revisión fue hace horas.', 'Nadie ha usado el panel desde entonces. Es normal fuera del horario de trabajo.'],
-  ['Publiqué y el sitio no cambió.', 'Mira el estado. Si dice disparada, espera unos minutos o abre Ver en GitHub. Si dice fallida, avísale al equipo técnico con el error.'],
+  ['Publiqué y el sitio no cambió.', 'Mira el estado. Si dice Enviada a GitHub, espera unos minutos o abre Ver en GitHub. Si dice Falló, avísale al equipo técnico con el error.'],
   ['Un servicio dice Falta.', 'Avísale al equipo técnico con el nombre del servicio. Desde el panel no se arregla.'],
-  ['Arriba dice Entorno: local.', 'Estás en una copia de pruebas, no en el panel de verdad.'],
+  ['Arriba dice Entorno: Local.', 'Estás en una copia de pruebas, no en el panel de verdad.'],
 ];
 
 const ERRORES: [string, string][] = [

@@ -101,21 +101,21 @@ export function EscenaPendientes() {
 }
 
 const ESTADOS_PUB = [
-  { estado: 'pendiente', que: 'El panel recibió el pedido', marca: 'Se agrupan 2 minutos', tono: 'apagado' },
-  { estado: 'disparada', que: 'GitHub empezó a construir el sitio', marca: 'Ver en GitHub', tono: 'info' },
-  { estado: 'listo', que: 'El sitio sale con los cambios', marca: 'Unos minutos después', tono: 'exito' },
+  { donde: 'Por enviar a GitHub', que: 'El panel recibió el pedido', marca: 'Se agrupan 2 minutos', tono: 'info' },
+  { donde: 'Enviada a GitHub', que: 'GitHub empezó a construir el sitio', marca: 'Ver en GitHub', tono: 'exito' },
+  { donde: 'Sitio', que: 'El sitio sale con los cambios', marca: 'Unos minutos después', tono: 'exito' },
 ];
 
 export function EscenaPublicacion() {
   return (
     <Escena
-      titulo="Al publicar el sitio, el pedido entra como pendiente; si llegan varios pedidos en 2 minutos, se juntan en uno. Luego pasa a disparada, cuando GitHub empieza a construir el sitio, y unos minutos después el sitio sale con los cambios. Si GitHub no responde, el panel lo reintenta hasta 3 veces antes de marcarlo como fallida."
-      nota="Disparada quiere decir que la construcción empezó, no que terminó."
+      titulo="Al publicar el sitio, el pedido queda Por enviar a GitHub; si llegan varios pedidos en 2 minutos, se juntan en uno. Luego pasa a Enviada a GitHub, cuando GitHub empieza a construir el sitio, y unos minutos después el sitio sale con los cambios. Si GitHub no responde, el panel lo reintenta hasta 3 veces antes de marcarlo como Falló."
+      nota="Enviada quiere decir que la construcción empezó, no que terminó."
     >
       <ol class="es-camino-proy es-camino-tres es-camino-uno">
         {ESTADOS_PUB.map((p, i) => (
           <li style={v(i)} class={i === 2 ? 'es-en-portal' : undefined}>
-            <small>{p.estado === 'listo' ? 'Sitio' : `Estado: ${p.estado}`}</small>
+            <small>{p.donde}</small>
             <b>{p.que}</b>
             <Insignia tono={p.tono}>{p.marca}</Insignia>
           </li>
@@ -123,7 +123,7 @@ export function EscenaPublicacion() {
       </ol>
       <p class="es-sis-reintento">
         <Insignia tono="alerta">Si GitHub no responde</Insignia>
-        <span>Reintenta en la siguiente revisión, hasta 3 veces. Después queda como fallida, con el error.</span>
+        <span>Reintenta en la siguiente revisión, hasta 3 veces. Después queda como Falló, con el error.</span>
       </p>
     </Escena>
   );
