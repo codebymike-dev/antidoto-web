@@ -95,7 +95,19 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
         <a class="politica" href={rutas.cookies[locale]}>{s.nav.cookies}</a>
         <a class="politica" href={rutas.mapa[locale]}>{s.nav.mapa}</a>
       </div>
-      <p class="credito">{s.footerCredito} <a href="https://codebymike.net" target="_blank" rel="noopener">codebymike.net<span aria-hidden="true"> ↗</span></a></p>
+      <p class="credito">
+        <span class="credito-rol">{s.footerCredito}</span>
+        <a class="firma" href="https://codebymike.net" target="_blank" rel="noopener">
+          <span class="firma-nombre">
+            <span class="firma-base">codebymike<span class="firma-tld">.net</span></span>
+            <span class="firma-dosis" aria-hidden="true">codebymike.net</span>
+          </span>
+          <span class="firma-flecha" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" /></svg>
+            <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" /></svg>
+          </span>
+        </a>
+      </p>
     </div>
   </div>
 </footer>
@@ -127,9 +139,24 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
   .politica { color: var(--color-fg-soft); display: inline-flex; align-items: center; min-height: 44px; }
   .politica:hover { color: var(--color-antidote); }
   .legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
-  .credito { margin: 0; color: var(--color-fg-muted); }
-  .credito a { color: var(--color-fg-soft); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-  .credito a:hover { color: var(--color-antidote); }
+  /* Firma del estudio: callada en reposo; al pasar, el nombre se llena de líquido cian con borde de ola (el mismo gesto de los resaltados) y la flecha sale y vuelve a entrar en diagonal. */
+  .credito { margin: 0; display: inline-flex; align-items: center; gap: 10px; color: var(--color-fg-muted); }
+  .credito-rol { font-size: 13px; letter-spacing: 0.01em; }
+  .firma { --ola: polygon(0 118%, 20% 112%, 40% 120%, 60% 111%, 80% 119%, 100% 113%, 100% 130%, 0 130%); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 2px; color: var(--color-fg-soft); text-decoration: none; }
+  .firma-nombre { position: relative; display: inline-block; font: 400 16px/1.2 var(--font-display); letter-spacing: 0.01em; }
+  .firma-tld { color: var(--color-fg-muted); transition: color var(--t-base) var(--ease-out); }
+  .firma-dosis { position: absolute; inset: 0; color: var(--color-antidote); clip-path: var(--ola); transition: clip-path 0.6s var(--ease-out); pointer-events: none; }
+  .firma-nombre::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; opacity: 0.28; transform-origin: right; transition: transform 0.5s var(--ease-out), opacity var(--t-base) var(--ease-out); }
+  .firma-flecha { position: relative; display: inline-grid; width: 12px; height: 12px; overflow: hidden; color: var(--color-antidote); }
+  .firma-flecha svg { grid-area: 1 / 1; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.45s var(--ease-out); }
+  .firma-flecha svg + svg { transform: translate(-100%, 100%); }
+  .firma:is(:hover, :focus-visible) .firma-dosis { clip-path: polygon(0 -14%, 20% -6%, 40% -16%, 60% -4%, 80% -15%, 100% -7%, 100% 130%, 0 130%); }
+  .firma:is(:hover, :focus-visible) .firma-nombre::after { transform: scaleX(0); }
+  .firma:is(:hover, :focus-visible) .firma-flecha svg:first-child { transform: translate(100%, -100%); }
+  .firma:is(:hover, :focus-visible) .firma-flecha svg + svg { transform: translate(0, 0); transition-delay: 0.08s; }
+  @media (prefers-reduced-motion: reduce) {
+    .firma-dosis, .firma-nombre::after, .firma-flecha svg { transition: none; }
+  }
   .ubicacion { display: flex; align-items: center; min-height: 44px; }
 
   .novedades { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; max-width: 30em; }
