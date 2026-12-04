@@ -1,14 +1,17 @@
 ---
 // Núcleo de motion (GSAP, ScrollTrigger, SplitText y Lenis) y los gestos comunes a todas las
-// páginas: titulares, botones magnéticos, entradas de grupos, dosis de los resaltados y paralaje.
+// páginas: titulares, botones magnéticos, entradas de grupos, dosis de los resaltados, paralaje
+// y las orillas en ola donde cambia el fondo entre secciones.
 ---
 <script>
   import '../lib/motion/core';
   import { titulares, magneticos, entradas, resaltados, paralaje } from '../lib/motion/efectos';
+  import { orillas } from '../lib/motion/orillas';
 
   titulares();
   magneticos();
   entradas();
   resaltados();
   paralaje();
+  orillas();
 </script>

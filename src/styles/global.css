@@ -180,6 +180,17 @@
   .bloque:not(.bloque-mist) + .bloque:not(.bloque-mist) { padding-top: 0; }
   .bloque-mist { background: var(--color-mist); }
   @media (max-width: 760px) { .bloque { padding-block: 56px; } }
+
+  /* Orillas: donde cambia el fondo entre dos bloques seguidos, una ola de dos capas en vez del
+     borde recto (las pone src/lib/motion/orillas.ts). Ocupan cero alto en el flujo y la ola
+     entra solo en el relleno del bloque vecino; `baja` es la misma ola volteada. */
+  .orilla { position: relative; height: 0; pointer-events: none; }
+  .orilla-olas { position: absolute; z-index: 1; left: 0; right: 0; height: var(--alto); overflow: hidden; }
+  .orilla.sube .orilla-olas { bottom: -1px; }
+  .orilla.baja .orilla-olas { top: -1px; transform: scaleY(-1); }
+  .orilla svg { position: absolute; left: 0; bottom: 0; display: block; width: 200%; height: 100%; }
+  .orilla path { fill: var(--color-ola); }
+  .orilla .orilla-fondo { opacity: 0.45; }
   .cab-izq { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; max-width: 760px; }
   .cab-izq h2 { margin: 0; font-size: clamp(30px, 2.8vw + 10px, 44px); line-height: 1.15; }
   .cab-izq .resaltado { white-space: normal; }
